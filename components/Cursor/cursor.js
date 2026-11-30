@@ -37,7 +37,7 @@
     ['idle', ':is(.chapter-bar, .home-bar)[aria-current]'], // the chapter already on screen is nowhere to go
     ['nav', '.chapter-bar, .home-bar'],
     ['linkedin', '.jobs .block__jobDescription'],
-    ['link', 'a[href], button:not(:disabled), summary, label, [role="button"], [role="tab"], img.ui-zoomable-media, [data-zoom-clone], [data-zoom-backdrop]'],
+    ['link', 'a[href], button:not(:disabled), summary, label, [role="button"], [role="tab"], img.ui-zoomable-media, .scrollbar__thumb, [data-zoom-clone], [data-zoom-backdrop]'],
     ['drag', '.photo-card--throwable'],
     ['card', '.project-card'],
   ];

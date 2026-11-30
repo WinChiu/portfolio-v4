@@ -9,7 +9,7 @@
    in one light grey. Components keep reading --sys-color-text / -muted / --sys-border-hairline. */
 /* The recipe drawer and the dish previews live in <body> (utility/kitchenMenu.js), so they are listed here to get the same
    ink and lines. */
-.hero, .chapter-bar, .home-bar, .c-work, .c-about, .c-kitchen, .c-life, .kitchenMenu__overlay, .kitchenMenu__peek, .kitchenMenu__dock {
+.hero, .chapter-bar, .home-bar, .home-menu, .c-work, .c-about, .c-kitchen, .c-life, .kitchenMenu__overlay, .kitchenMenu__peek, .kitchenMenu__dock {
   --tint: var(--sys-color-brand);
   --line-w: 1px;
   --sys-color-text: #2b2926; /* black-grey for all copy and buttons; the chapter colour stays on titles */

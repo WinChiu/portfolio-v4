@@ -368,10 +368,19 @@
   return { away, recall };
   }
 
+  // not on phones or narrow windows: nothing there can be dragged (the hero card and the Life strip alike)
+  const roomy = window.matchMedia('(min-width: 48.0625rem)');
+
   const hero = document.querySelector('.hero');
   const portrait = hero?.querySelector('.photo-card--portrait');
   if (portrait) {
-    throwable(portrait, { area: () => hero.getBoundingClientRect(), rest: 5 });
+    const lying = throwable(portrait, { area: () => hero.getBoundingClientRect(), rest: 5 });
+    const allow = () => {
+      if (!roomy.matches) lying.recall(true);
+      portrait.classList.toggle('photo-card--throwable', roomy.matches);
+    };
+    allow();
+    roomy.addEventListener('change', allow);
     // a handwritten nudge next to it (shown only where it can be dragged, see _photoCard.scss)
     const hint = document.createElement('p');
     hint.className = 'photo-card__hint';
@@ -396,8 +405,7 @@
 
   const life = document.querySelector('.section--life');
   const viewport = life?.querySelector('.life__viewport');
-  // not on phones: there the strip is only swiped (no dragging, no outlines)
-  const roomy = window.matchMedia('(min-width: 48.0625rem)');
+  // on phones the strip is only swiped (no dragging, no outlines)
   function setupLife() {
     // the part of the section on screen; while the strip scrolls by itself it clips, so the strip's box is the limit
     const lifeArea = () => {

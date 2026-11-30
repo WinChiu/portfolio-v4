@@ -1,7 +1,9 @@
 // Touch screens and phones have no hover: the project card or experience row at the reading line gets `is-focus`, which
-// fills it the way hover does elsewhere (_projectCard.scss, home/_about.scss).
+// fills it the way hover does elsewhere (_projectCard.scss, home/_about.scss). Not project cards on phones: they stay
+// as they are while scrolling.
 (() => {
   const touch = window.matchMedia('(hover: none), (max-width: 48rem)');
+  const phone = window.matchMedia('(max-width: 48rem)');
   const GROUPS = ['.project-card', '.jobs .block__jobDescription'];
   let frame = 0;
 
@@ -26,7 +28,8 @@
         const distance = Math.max(0, box.top - line, line - box.bottom);
         if (distance < nearest || (distance === 0 && !best)) { best = item; nearest = distance; }
       });
-      document.querySelectorAll(selector).forEach((item) => item.classList.toggle('is-focus', touch.matches && item === best));
+      const on = touch.matches && !(phone.matches && selector === '.project-card');
+      document.querySelectorAll(selector).forEach((item) => item.classList.toggle('is-focus', on && item === best));
     });
   }
 

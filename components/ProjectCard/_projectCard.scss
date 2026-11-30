@@ -33,7 +33,7 @@
   font-size: var(--sys-font-size-section-number);
   line-height: var(--sys-line-height-tight);
   letter-spacing: var(--sys-letter-spacing-display);
-  color: var(--accent-ink);
+  color: var(--project-ink, var(--accent-ink)); // the project's own color; paper when the card fills
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   /* Line the top of the digits up with the top of the title, not with the tag line above it. */

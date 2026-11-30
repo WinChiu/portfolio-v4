@@ -12,3 +12,39 @@
   border-radius: var(--sys-radius-round);
 }
 ::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--sys-color-text) 55%, transparent); }
+
+// With a mouse the page's own scrollbar is replaced (utility/scrollbar.js): no strip is kept for it, only a handle
+// floats over the page. (The repeated class outranks the page-level scrollbar rules.)
+html.own-scrollbar.own-scrollbar.own-scrollbar { scrollbar-width: none; scrollbar-gutter: auto; }
+html.own-scrollbar::-webkit-scrollbar { display: none; }
+
+.scrollbar {
+  position: fixed;
+  top: var(--sys-space-0);
+  right: var(--sys-space-3xs);
+  bottom: var(--sys-space-0);
+  width: var(--sys-space-3xs);
+  z-index: calc(var(--sys-z-peek) + 1); // over the home page's side bars, under drawers and dialogs
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--sys-motion-duration-standard) var(--sys-motion-ease-smooth);
+
+  &[hidden] { display: none; }
+  &.is-on,
+  &.is-held { opacity: 1; }
+}
+.scrollbar__thumb {
+  position: relative;
+  width: 100%;
+  border-radius: var(--sys-radius-pill);
+  background: color-mix(in srgb, var(--sys-color-text) 35%, transparent);
+}
+// the handle is thin to look at, but is caught a little to either side
+.scrollbar__thumb::before { content: ''; position: absolute; inset: 0 calc(-1 * var(--sys-space-3xs)); }
+.scrollbar.is-on .scrollbar__thumb,
+.scrollbar.is-held .scrollbar__thumb { pointer-events: auto; }
+.scrollbar__thumb:hover,
+.scrollbar.is-held .scrollbar__thumb { background: color-mix(in srgb, var(--sys-color-text) 55%, transparent); }
+@media (prefers-reduced-motion: reduce) {
+  .scrollbar { transition: none; }
+}

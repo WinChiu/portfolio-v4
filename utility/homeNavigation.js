@@ -3,18 +3,63 @@
 // The hero and each chapter are separate pages, one shown at a time. Pushing on past the bottom of a page (past the top,
 // to go back) a little further turns it: the page and its bar slide across by themselves,
 // so a bar ends up on the side reached or the side ahead and never rests in between. Over 1024px the bars are vertical (left
-// and right), below that horizontal (top and bottom). Very short narrow screens keep one long page instead, with the
-// bars stacked by CSS; there this only marks the current one (aria-current).
+// and right), below that horizontal (top and bottom). Phones, and very short narrow screens, keep one long page
+// instead (the sections follow one another and scroll straight through); there this only marks the current one.
 (() => {
   const bars = [...document.querySelectorAll('.chapter-bar')];
   const pages = [document.querySelector('.hero'), ...bars.map((bar) => document.querySelector(bar.getAttribute('href')))];
   if (!bars.length || pages.some((page) => !page)) return;
   const home = document.querySelector('.home-bar'); // "00": back to the hero
 
+  // Phones have one bar instead (style/home/_nav.scss), like the project pages': the section on screen on the right,
+  // and a menu of all of them behind it.
+  const menu = document.querySelector('.home-menu');
+  const menuToggle = menu?.querySelector('.home-menu__toggle');
+  const menuLinks = [home, ...bars].map((bar, i) => {
+    const link = document.createElement('a');
+    link.href = bar.getAttribute('href');
+    const [number, name] = bar.querySelectorAll('span');
+    link.innerHTML = `<span class="n mono">${number.textContent}</span><span class="t">${name.textContent}</span>`;
+    const item = document.createElement('li');
+    item.append(link);
+    menu?.querySelector('.home-menu__list').append(item);
+    return link;
+  });
+  // the section on screen is filled like a project page's index, and the fill slides on (utility/slideFill.js)
+  const menuList = menu?.querySelector('.home-menu__list');
+  const moveFill = menuList && window.slideFill?.(menuLinks, { layerClass: 'home-menu__layer', columnOf: () => menuList, boxOf: (link) => link.parentElement });
+  let filled = -1;
+  const openMenu = (open) => {
+    menu?.classList.toggle('is-open', open);
+    menuToggle?.setAttribute('aria-expanded', String(open));
+  };
+  function markMenu(index) {
+    if (!menu) return;
+    menuLinks.forEach((link, i) => {
+      link.classList.toggle('is-active', i === index);
+      if (i === index) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+    const [number, name] = menuLinks[index].children; // the link's own two parts, not the fill's copy of them
+    menuToggle.textContent = `${number.textContent} ${name.textContent}`;
+    if (moveFill && index !== filled) {
+      filled = index;
+      moveFill(menuLinks[index]);
+    }
+    // the project color of the section on screen
+    const accent = index ? getComputedStyle(pages[index]).getPropertyValue('--accent-ink') : 'var(--comp-hero-accent)';
+    menu.style.setProperty('--menu-ink', accent);
+  }
+  menuToggle?.addEventListener('click', () => openMenu(!menu.classList.contains('is-open')));
+  // the mask under the open menu is part of the bar itself, so a tap there lands on the nav
+  menu?.addEventListener('click', (event) => { if (event.target === menu) openMenu(false); });
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape') openMenu(false); });
+  document.addEventListener('click', (event) => { if (event.target.closest('.home-menu a')) openMenu(false); }, true);
+
   if (window.lenis) window.lenis.options.lerp = 0.2; // the default 0.1 takes long to settle
   const body = document.body;
   const wide = matchMedia('(min-width: 64.0625rem)'); // vertical bars
-  const paged = matchMedia('(min-width: 64.0625rem), (min-height: 30.0625rem)');
+  const paged = matchMedia('(min-width: 64.0625rem), (min-width: 48.0625rem) and (min-height: 30.0625rem)');
   const QUIET_MS = 220; // a pause this long ends a wheel gesture (trackpad momentum keeps sending events)
   const PULL_WHEEL = 200; // wheel travel past an edge that turns the page (about two notches of a mouse wheel)
   const PULL_TOUCH = 110; // finger travel for the same
@@ -67,6 +112,8 @@
     bars.forEach((bar, i) => bar.classList.toggle('is-passed', i < current));
     body.style.setProperty('--passed', current);
     markBar(current - 1);
+    markMenu(current);
+    openMenu(false);
     if (current) home?.removeAttribute('aria-current');
     else home?.setAttribute('aria-current', 'location');
   }
@@ -91,7 +138,8 @@
     if (reduced.matches || !document.startViewTransition) { swap(); clearPull(); return; }
     clearTimeout(release);
     const vertical = wide.matches;
-    const size = vertical ? bars[0].offsetWidth : bars[0].offsetHeight;
+    // on phones the chapter bars are hidden and only the single menu bar stays put
+    const size = vertical ? bars[0].offsetWidth : bars[0].offsetHeight || menu?.offsetHeight || 0;
     root.dataset.turn = index > from ? 'forward' : 'back';
     root.style.setProperty('--turn-gutter', `${Math.max(0, window.innerWidth - body.getBoundingClientRect().right)}px`);
     root.dataset.axis = vertical ? 'x' : 'y';
@@ -131,7 +179,7 @@
   }
   const turn = (direction) => show(current + direction, { end: direction < 0 });
   // Dialogs and zoomed images scroll by themselves.
-  const inOverlay = (target) => Boolean(target.closest?.('.kitchenMenu__overlay, [data-zoom-clone]'));
+  const inOverlay = (target) => Boolean(target.closest?.('.kitchenMenu__overlay, [data-zoom-clone], .home-menu'));
 
   // Only pushes made at the edge count. A gesture that begins there counts at once. The one that scrolled to the edge
   // first has some of its travel soaked up, so a hard spin stops at the bottom with the end of the page in view while a
@@ -243,10 +291,12 @@
     navFrame = 0;
     if (paged.matches) return;
     const mid = innerHeight * 0.5;
-    markBar(pages.slice(1).findIndex((page) => {
+    const inView = pages.slice(1).findIndex((page) => {
       const r = page.getBoundingClientRect();
       return r.top <= mid && r.bottom > mid;
-    }));
+    });
+    markBar(inView);
+    markMenu(inView + 1);
   };
   const schedule = () => { if (!navFrame) navFrame = requestAnimationFrame(update); };
   window.addEventListener('scroll', schedule, { passive: true });
@@ -256,6 +306,7 @@
     body.classList.toggle('is-paged', paged.matches);
     bars.forEach((bar, i) => { bar.style.viewTransitionName = paged.matches ? `chapter-bar-${i}` : ''; });
     if (home) home.style.viewTransitionName = paged.matches ? 'chapter-bar-home' : '';
+    if (menu) menu.style.viewTransitionName = paged.matches ? 'home-menu' : '';
     if (paged.matches) render();
     relayout();
     schedule();

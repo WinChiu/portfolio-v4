@@ -27,7 +27,6 @@
 }
 .index__list a .n { display: none; }
 .index__list a:hover { color: var(--sys-color-text); }
-.index__list a.is-active { color: var(--sys-color-text); }
 .with-nav { margin-left: var(--nav); }
 /* Collapsed rail; expansion overlays the project. */
 .project-page .index { interpolate-size: allow-keywords; width: var(--comp-nav-width-project); gap: var(--sys-space-3xl); padding: var(--sys-space-xl) var(--sys-space-lg); align-items: stretch; overflow: hidden; transition: width var(--sys-motion-duration-standard) var(--sys-motion-ease-smooth); }
@@ -52,9 +51,6 @@
   .project-page .index:not(:hover):not(:focus-within) .t { display: none; }
   .project-page .index:hover, .project-page .index:focus-within { width: fit-content; max-width: var(--comp-nav-width-project-expanded); min-width: var(--comp-nav-width-project); }
 }
-/* numbers: the current section stands out, the rest are pale */
-.project-page .index__list a:not(.is-active) { opacity: .5; }
-.project-page .index__list a.is-active { opacity: 1; font-weight: var(--sys-font-weight-medium); }
 @media (max-width: 48rem) {
   /* ---------- mobile: top bar ---------- */
   .project-page .index { inset: 0 0 auto; width: 100%; height: var(--sys-space-56); padding: var(--sys-space-0) var(--sys-space-md); border: 0; border-bottom: var(--line-w, 1px) solid var(--sys-color-border); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sys-space-md); align-items: center; }
@@ -131,8 +127,39 @@
 @media (max-width: 48rem) {
   .project-page .index .index__list { --index-side: var(--sys-space-md); }
 }
-.project-page .index__list a.is-covered { opacity: 1; }
 .project-page .index__list .project-toc__layer {
   position: absolute; inset: var(--sys-space-0); display: grid; grid-template-columns: inherit; align-items: center; align-content: center;
   padding: inherit; background: var(--accent-ink); color: var(--sys-color-background); pointer-events: none; clip-path: inset(0 0 100% 0);
 }
+
+/* phone menu: number and name sit closer (the same spacing as the home page's menu) */
+@media (max-width: 48rem) {
+  .project-page .index .index__list a { grid-template-columns: var(--sys-space-xl) minmax(0, 1fr); column-gap: var(--sys-space-xs); }
+  .project-page .index .index__list a .n { min-width: var(--sys-space-xl); }
+  .project-page .index .index__list a .t { padding-left: var(--sys-space-0); }
+  .project-page .index .index__list a .project-toc__layer { column-gap: var(--sys-space-xs); }
+}
+
+/* phones: the bar slides away while reading on and back on the way up (utility/navHide.js) */
+@media (max-width: 48rem) {
+  .project-page .index { transition: translate var(--sys-motion-duration-standard) var(--sys-motion-ease-smooth); }
+  html.nav-hidden .project-page .index, html.nav-hidden.project-page .index { translate: 0 -100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-page .index { transition: none; }
+}
+
+/* phone menu: it draws the line under the bar itself (the mask under the open menu would otherwise darken the bar's),
+   and the first row starts right at it */
+@media (max-width: 48rem) {
+  .project-page .index .index__list { top: 100%; border-top: var(--sys-border-hairline); padding-top: var(--sys-space-0); }
+}
+
+/* the section fill's copies reach a pixel into their neighbors, so no hairline shows while it slides (utility/slideFill.js) */
+.project-page .index .index__list a { overflow: visible; }
+.project-page .index .index__list .project-toc__layer { inset: calc(var(--sys-rule-width-thin) * -1) var(--sys-space-0); }
+
+/* the sliding block alone marks the current section: rows are all pale and regular. Only the plain text is dimmed (not
+   the whole row), so the paper copy on the block stays full strength. */
+.project-page .index .index__list a > :is(.n, .t) { opacity: 0.5; }
+.project-page .index .index__list a .project-toc__layer { font-weight: var(--sys-font-weight-medium); }

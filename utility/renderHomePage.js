@@ -108,6 +108,10 @@
     </section>`;
   }
 
+  // phones scroll one long page, so what lies below can wait until it is near; the paged layouts keep loading everything
+  // up front (a turned page must not appear empty, and the Life strip measures its photos)
+  const later = window.matchMedia('(max-width: 48rem)').matches ? 'lazy' : 'eager';
+
   function renderLifeCard(item, index) {
     return UI.PhotoCard({
       variant: 'strip',
@@ -117,7 +121,7 @@
       location: item.location,
       date: item.date,
       index,
-      loading: 'eager', // every Life photo loads up front, so nothing finishes loading (and shifts the strip) mid-scroll
+      loading: later,
     });
   }
 
@@ -148,6 +152,11 @@
   document.body.classList.add('home-page');
   root.innerHTML = `
     <main id="top">
+      <nav class="home-menu" aria-label="${lang === 'zh' ? '章節' : 'Sections'}">
+        <a class="home-menu__home" href="#top">Win Chiu</a>
+        <button type="button" class="home-menu__toggle mono" aria-expanded="false" aria-controls="home-menu-list"></button>
+        <ol class="home-menu__list" id="home-menu-list"></ol>
+      </nav>
       <a class="home-bar" href="#top"><span aria-hidden="true">00</span><span>${lang === 'zh' ? '首頁' : 'Home'}</span></a>
       <section class="hero section--main">
         ${UI.PhotoCard({ variant: 'portrait', src: resolveAssetPath(content.hero.imageSrc), alt: content.hero.imageAlt, caption: content.hero.caption })}
@@ -167,7 +176,7 @@
       ${renderChapterBar(1)}
       <section class="chapter about c-about section--about" id="about">
         <div class="about__body">
-          <figure class="about__photo media--avatar"><img src="${resolveAssetPath(content.about.imageSrc)}" alt="${content.about.imageAlt}" /></figure>
+          <figure class="about__photo media--avatar"><img loading="${later}" src="${resolveAssetPath(content.about.imageSrc)}" alt="${content.about.imageAlt}" /></figure>
           <div class="about__text"><div class="about__intro"><h2 class="chapter__title block__title">${content.about.title}</h2>
             <div class="about__paragraphs">${renderAboutParagraphs(content.about.paragraphs)}</div></div>
           </div>

@@ -152,7 +152,7 @@
   const ui = { digits: [], panels: [], stage: null };
   const startedAt = performance.now();
   const minimumMs = reduceMotion ? 0
-    : arrivedByCover ? ms('--sys-motion-duration-standard', 350) : ms('--sys-motion-duration-loading', 1300);
+    : arrivedByCover ? ms('--sys-motion-duration-standard', 350) : ms('--sys-motion-duration-loading', 600);
   let realProgress = 0;
   let shown = 0;
 
@@ -217,20 +217,24 @@
   }
 
   async function waitForPageAssets() {
-    // Images marked loading="lazy" (e.g. the Kitchen grid's 40+ dish photos)
-    // are deliberately deferred by the browser until they scroll near the
-    // viewport -- waiting for their load/error event here would block the
-    // loading screen for as long as it takes the visitor to scroll down,
-    // sometimes indefinitely. Only gate on eagerly-loaded images.
-    const domImages = Array.from(document.images).filter(
-      (image) => image.loading !== 'lazy',
-    );
+    // Gate only on what the first screen shows: its images and the fonts. Everything further down (or on another page
+    // of the home page) keeps loading behind the lifted curtain. Lazy images are never waited for: the browser may not
+    // start them until the visitor scrolls.
+    const domImages = Array.from(document.images).filter((image) => {
+      if (image.loading === 'lazy') return false;
+      const box = image.getBoundingClientRect();
+      return box.top < window.innerHeight && box.bottom >= 0 && box.left < window.innerWidth && box.right >= 0
+        && getComputedStyle(image).visibility !== 'hidden';
+    });
+    const fonts = document.fonts
+      ? Promise.race([document.fonts.ready, new Promise((resolve) => setTimeout(resolve, 3000))])
+      : Promise.resolve();
 
     let loaded = 0;
-    const total = domImages.length;
-    await Promise.all(domImages.map((image) => waitForImageElement(image).then(() => {
+    const waiting = [fonts, ...domImages.map((image) => waitForImageElement(image))];
+    await Promise.all(waiting.map((item) => item.then(() => {
       loaded += 1;
-      realProgress = loaded / total;
+      realProgress = loaded / waiting.length;
     })));
     realProgress = 1;
   }

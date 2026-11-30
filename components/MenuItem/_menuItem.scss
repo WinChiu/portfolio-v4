@@ -58,7 +58,7 @@
   @include menu-item-inverted;
   background: var(--accent-ink);
   position: absolute;
-  inset: 0;
+  inset: calc(var(--sys-rule-width-thin) * -1) 0; // a pixel into each neighbor (utility/slideFill.js)
   display: flex;
   align-items: center;
   gap: var(--sys-space-xs);

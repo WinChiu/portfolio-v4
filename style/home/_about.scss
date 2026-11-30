@@ -25,7 +25,7 @@
 .jobs .block__jobDescription { position: relative; text-decoration: none; }
 .jobs .block__jobDescription--past.is-covered { opacity: 1; }
 .jobs .job__layer {
-  position: absolute; top: calc(var(--sys-rule-width-thin) * -1); bottom: var(--sys-space-0); left: calc(var(--sys-space-md) * -1); right: calc(var(--sys-space-md) * -1);
+  position: absolute; top: calc(var(--sys-rule-width-thin) * -2); bottom: calc(var(--sys-rule-width-thin) * -1); left: calc(var(--sys-space-md) * -1); right: calc(var(--sys-space-md) * -1);
   display: flex; flex-direction: inherit; align-items: inherit; gap: inherit;
   padding: inherit; padding-inline: var(--sys-space-md);
   background: var(--accent-ink); pointer-events: none; clip-path: inset(0 0 100% 0);

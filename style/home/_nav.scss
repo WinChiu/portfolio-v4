@@ -203,6 +203,106 @@ html:has(.home-page.is-paged) { overscroll-behavior-y: none; }
   }
 }
 
+// ---- phones: one bar at the top, as on the project pages; the section on screen opens a menu of all of them
+.home-menu { display: none; }
+@media (max-width: 48rem) {
+  .home-page,
+  .home-page.is-paged {
+    --home-bar: var(--sys-space-56);
+    --home-stack: var(--home-bar);
+    --home-tabs-top: var(--home-bar);
+    --home-side-bottom: var(--comp-nav-none);
+
+    main { padding-top: var(--home-bar); padding-bottom: var(--sys-space-0); }
+    main > :is(.chapter-bar.chapter-bar, .home-bar.home-bar) { display: none; }
+    :is(#work, #about, #kitchen, #life) { scroll-margin-top: var(--home-bar); }
+    // one long page: each section starts where the one before ends, divided by a line, with no screenful in between
+    section.chapter { border-top: var(--sys-border-hairline); }
+    section.section--about { min-height: 0; }
+  }
+  .home-page.is-paged :is(#work, #about, #kitchen, #life) { scroll-margin-top: var(--sys-space-0); }
+
+  .home-menu {
+    position: fixed;
+    inset: var(--sys-space-0) var(--sys-space-0) auto var(--sys-space-0);
+    z-index: var(--sys-z-overlay);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--sys-space-md);
+    align-items: center;
+    height: var(--sys-space-56);
+    padding: var(--sys-space-0) var(--sys-space-md);
+    border-bottom: var(--sys-border-hairline);
+    background: var(--sys-color-background);
+
+    // the mask behind the open menu (a tap on it closes the menu)
+    &::after {
+      content: ''; position: absolute; top: 100%; left: var(--sys-space-0); right: var(--sys-space-0); height: 100dvh;
+      background: var(--sys-color-scrim); opacity: 0; visibility: hidden; pointer-events: none;
+      transition: opacity var(--sys-motion-duration-standard) var(--sys-motion-ease-smooth), visibility var(--sys-motion-duration-standard);
+    }
+    &.is-open::after { opacity: 1; visibility: visible; pointer-events: auto; }
+  }
+  .home-menu__home { font-size: var(--sys-font-size-small); line-height: var(--sys-line-height-body); color: var(--sys-color-text); text-decoration: none; }
+  .home-menu__toggle {
+    justify-self: end;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding: var(--sys-space-3xs) var(--sys-space-xs);
+    border: var(--line-w) solid var(--menu-ink);
+    background: var(--menu-ink);
+    color: var(--sys-color-background);
+    font-size: var(--sys-font-size-caption);
+    cursor: pointer;
+  }
+  // rolls down from under the bar
+  .home-menu__list {
+    position: absolute;
+    z-index: var(--sys-z-content);
+    top: 100%;
+    left: var(--sys-space-0);
+    right: var(--sys-space-0);
+    margin: var(--sys-space-0);
+    padding: var(--sys-space-xs) var(--sys-space-0);
+    list-style: none;
+    background: var(--sys-color-background);
+    border-bottom: var(--sys-border-hairline);
+    visibility: hidden;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path var(--sys-motion-duration-standard) var(--sys-motion-ease-smooth), visibility var(--sys-motion-duration-standard);
+
+    a {
+      display: grid;
+      grid-template-columns: var(--sys-space-3xl) minmax(0, 1fr);
+      gap: var(--sys-space-sm);
+      align-items: center;
+      min-height: var(--sys-space-4xl);
+      padding: var(--sys-space-0) var(--sys-space-md);
+      font-size: var(--sys-font-size-small);
+      line-height: var(--sys-line-height-body);
+      color: var(--sys-color-text);
+      text-decoration: none;
+      position: relative;
+    }
+    // the sliding block alone marks the section on screen: only the plain text is dimmed, so its paper copy on the
+    // block stays full strength. The copy reaches a pixel into its neighbors (utility/slideFill.js).
+    a > :is(.n, .t) { opacity: 0.5; }
+    .home-menu__layer {
+      position: absolute; inset: calc(var(--sys-rule-width-thin) * -1) var(--sys-space-0);
+      display: grid; grid-template-columns: inherit; column-gap: inherit; align-items: center; padding: inherit;
+      background: var(--menu-ink); color: var(--sys-color-background); font-weight: var(--sys-font-weight-medium);
+      pointer-events: none; clip-path: inset(0 0 100% 0);
+    }
+  }
+  .home-menu.is-open .home-menu__list { visibility: visible; clip-path: inset(0 0 -1px 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-menu::after,
+  .home-menu__list { transition: none; }
+}
+
 // ---- the page turn. The bars are named groups, so each glides to its new side; the rest of the page is the root
 // snapshot. Forward, the new page comes in from the right behind its bar; back, the old one leaves to the right.
 // --turn-distance is how far a bar travels, --turn-clip the bar area cut off the sliding page (both set by the script).
@@ -256,4 +356,30 @@ html[data-turn='back'][data-axis='y']::view-transition-old(root) {
 }
 @keyframes page-turn-out-y {
   to { transform: translateY(var(--turn-distance)); }
+}
+
+// ---- phones: the home bar's type matches the project pages' bar ("Back", the section button and the menu rows)
+@media (max-width: 48rem) {
+  body .home-menu .home-menu__home { font-family: var(--sys-font-family-mono); color: var(--sys-color-text-muted); }
+  body .home-menu .home-menu__toggle { font-family: var(--sys-font-family-mono); font-size: var(--sys-font-size-caption); line-height: var(--sys-line-height-body); letter-spacing: normal; }
+  // number and name sit closer
+  body .home-menu .home-menu__list a { grid-template-columns: var(--sys-space-xl) minmax(0, 1fr); gap: var(--sys-space-xs); }
+  body .home-menu .home-menu__list a .n { letter-spacing: normal; }
+  body .home-menu .home-menu__list a .t { font-size: var(--sys-font-size-caption); }
+}
+
+// ---- phones: the bar slides away while reading on and back on the way up (utility/navHide.js); the Work tabs follow it
+@media (max-width: 48rem) {
+  .home-menu { transition: translate var(--sys-motion-duration-standard) var(--sys-motion-ease-smooth); }
+  .home-page .tabs { transition: top var(--sys-motion-duration-standard) var(--sys-motion-ease-smooth); }
+  html.nav-hidden .home-menu { translate: 0 -100%; }
+  html.nav-hidden .home-page .tabs { top: var(--sys-space-0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-menu, .home-page .tabs { transition: none; }
+}
+
+// ---- phones: the open menu covers the bar's line, so it draws the same one; the first row starts right at it
+@media (max-width: 48rem) {
+  body .home-menu .home-menu__list { border-top: var(--sys-border-hairline); padding-top: var(--sys-space-0); }
 }

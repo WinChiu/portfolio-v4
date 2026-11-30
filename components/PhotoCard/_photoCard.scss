@@ -107,7 +107,8 @@
 .life__head { position: relative; }
 .life__tidy {
   position: absolute;
-  z-index: var(--sys-z-content);
+  // no z-index: the strip comes after it in the page and so paints over it. (A number would lift it above every photo:
+  // the pinned strip is its own layer, so the cards' own z-index does not count out here.)
   margin: var(--sys-space-0) var(--sys-space-0) var(--sys-space-0) var(--sys-space-xl);
   padding: var(--sys-space-xs);
   border: 0;
@@ -128,10 +129,13 @@
   .life__tidy { animation: none; }
 }
 
-// phones: the Life strip is only swiped, so no outlines and nothing to tidy
+// phones and touch screens: nothing can be dragged, so no outlines (and nothing to tidy)
+@media (max-width: 48rem), (pointer: coarse) {
+  .photo-card__spot { display: none; }
+}
 @media (max-width: 48rem) {
-  .life .photo-card__spot,
-  .life__tidy { display: none; }
+  .life__tidy,
+  .photo-card__hint.photo-card__hint { display: none; } // (outranks the mouse rule below that shows the nudge)
 }
 
 // "Drag & Throw!" beside the portrait (placed by utility/heroPortrait.js)

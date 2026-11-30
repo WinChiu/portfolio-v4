@@ -1,8 +1,8 @@
 // Project page entrance animations, in the same language as the home page (utility/landingPageAnimation.js).
 //
 // A shared, editorial base: titles rise from behind a mask, section numbers roll up like a counter, copy fades up
-// lightly, and pictures are laid down (and lifted off their shadow if they have one). Signature moves: pictures shown
-// side by side are dealt in like cards, goal and list icons pop one by one, quotes are written out left to right,
+// lightly, and pictures are laid down (and lifted off their shadow if they have one), those shown side by side one after
+// another. Signature moves: goal and list icons pop one by one, quotes are written out left to right,
 // problem and summary points are ruled off in turn, and the summary's outcome is laid on the page like a sheet.
 // Every move plays once, when it first comes into view. With reduced motion everything is simply there.
 (function () {
@@ -58,12 +58,6 @@
       { autoAlpha: 1, y: 0, scale: 1, duration: duration('long'), ease: 'power3.out', clearProps: 'transform' }, at);
   }
 
-  // pictures shown together arrive from the right one after another, each settling from a slight turn
-  function deal(tl, images, at) {
-    tl.fromTo(images, { autoAlpha: 0, x: 80, rotation: 5 },
-      { autoAlpha: 1, x: 0, rotation: 0, duration: duration('curtain'), stagger: duration('stagger') * 2.5, ease: 'power3.out', clearProps: 'transform' }, at);
-  }
-
   function pop(tl, icons, at) {
     if (!icons.length) return;
     tl.fromTo(icons, { scale: 0, transformOrigin: '50% 100%' },
@@ -82,8 +76,7 @@
     const pictures = element.matches(PICTURES) ? [element] : Array.from(element.querySelectorAll(PICTURES));
     const alone = element.matches(PICTURES);
     if (!alone) fade(tl, element, 0);
-    if (pictures.length > 1) deal(tl, pictures, duration('stagger'));
-    else pictures.forEach((picture) => lay(tl, picture, duration('stagger')));
+    pictures.forEach((picture, index) => lay(tl, picture, duration('stagger') * (1 + index * 2.5)));
     pop(tl, Array.from(element.querySelectorAll(ICONS)), duration('fast'));
     wipe(tl, quotes, duration('fast'), { time: duration('curtain') });
     wipe(tl, points, duration('fast'), { stagger: duration('stagger') * 3 });

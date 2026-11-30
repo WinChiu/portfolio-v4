@@ -112,6 +112,8 @@ function renderHomePage(lang) {
     <script src="${withVersion('utility/homeNavigation.js')}"></script>
     <script src="${withVersion('utility/heroPortrait.js')}"></script>
     <script src="${withVersion('utility/scrollFocus.js')}"></script>
+    <script src="${withVersion('utility/scrollbar.js')}"></script>
+    <script src="${withVersion('utility/navHide.js')}"></script>
     <script src="${withVersion('components/Cursor/cursor.js')}"></script>
     <script src="${withVersion('utility/loadingPage.js')}"></script>
   </body>

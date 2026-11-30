@@ -199,7 +199,7 @@
   --sys-motion-duration-standard: 300ms;
   --sys-motion-duration-long: 600ms;
   --sys-motion-duration-curtain: 800ms;
-  --sys-motion-duration-loading: 1000ms;
+  --sys-motion-duration-loading: 600ms;
   --sys-motion-ease-smooth: cubic-bezier(0.2, 0.7, 0.2, 1);
   --sys-motion-ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
 

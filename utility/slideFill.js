@@ -42,7 +42,19 @@
           const above = Math.max(0, fill.top - offsetTop);
           const below = Math.max(0, offsetTop + height - fill.bottom);
           const hidden = above + below >= height - 0.5;
-          row.lastElementChild.style.clipPath = hidden ? '' : `inset(${above}px 0 ${below}px 0)`;
+          // A copy may reach a pixel past its row (see the styles). Where the block carries on into the neighbor it is
+          // shown whole, so the two copies overlap: meeting edge to edge, they let a hairline of paper through on screens
+          // where the boundary falls inside a device pixel.
+          const layer = row.lastElementChild;
+          let clip = '';
+          if (!hidden) {
+            const box = row.getBoundingClientRect();
+            const copy = layer.getBoundingClientRect();
+            const start = fill.top < offsetTop - 0.5 ? 0 : above + Math.max(0, box.top - copy.top);
+            const end = fill.bottom > offsetTop + height + 0.5 ? 0 : below + Math.max(0, copy.bottom - box.bottom);
+            clip = `inset(${start}px 0 ${end}px 0)`;
+          }
+          layer.style.clipPath = clip;
           row.classList.toggle('is-covered', !hidden);
         });
         if (done && fill.bottom - fill.top < 0.5) fills.delete(column);

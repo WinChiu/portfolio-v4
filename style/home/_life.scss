@@ -33,6 +33,7 @@
 .life__strip .photo-card--strip { height: min(100%, var(--comp-life-card-max-height)); width: auto; max-width: var(--comp-life-card-max-width); aspect-ratio: 0.693; }
 .life__strip .photo-card--strip.photo-card--landscape { width: auto; aspect-ratio: 1.039; }
 .life__strip .photo-card__frame { flex: 1 1 0; min-height: 0; }
+.life__strip .photo-card__note { padding-block: var(--sys-space-xs); } // a little air above and below the handwriting
 .life__strip .photo-card--strip .photo-card__photo { height: 100%; aspect-ratio: auto; }
 /* The heading is spaced like the Kitchen one (shared rule in _kitchen-menu.scss); the strip's own top padding counts
    towards the space under the introduction. */

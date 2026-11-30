@@ -24,6 +24,38 @@
       cards.forEach((card) => card.classList.toggle('is-last-visible', card === shown[shown.length - 1]));
     };
     markLast();
+    // scrolls there frame by frame (one jump of Lenis's own animation can land it at once); a finger or wheel takes over
+    let glide = 0;
+    const glideTo = (target) => {
+      cancelAnimationFrame(glide);
+      window.lenis?.resize();
+      const from = window.scrollY;
+      let elapsed = 0;
+      let before = null; // a frame held up by the new cards counts as one frame, so the scroll never skips to the end
+      const stop = () => cancelAnimationFrame(glide);
+      ['touchstart', 'wheel'].forEach((type) => window.addEventListener(type, stop, { once: true, passive: true }));
+      const step = (time) => {
+        elapsed += before === null ? 0 : Math.min(time - before, 34);
+        before = time;
+        const t = Math.min(1, elapsed / 700);
+        const y = from + (target - from) * (1 - (1 - t) ** 3);
+        if (window.lenis) window.lenis.scrollTo(y, { immediate: true, force: true });
+        else window.scrollTo({ top: y, behavior: 'instant' });
+        if (t < 1) glide = requestAnimationFrame(step);
+      };
+      glide = requestAnimationFrame(step);
+    };
+    // a switch read from further down starts again at the first project, right under the tabs
+    const toFirst = () => {
+      const list = document.getElementById('project-list');
+      const tabs = buttons[0]?.parentElement;
+      if (!list || !tabs) return;
+      // where the tabs will stick: scrolling back brings a hidden phone bar out again (utility/navHide.js)
+      const stuck = document.querySelector('.home-menu')?.offsetHeight || parseFloat(getComputedStyle(tabs).top) || 0;
+      const first = Math.max(0, list.getBoundingClientRect().top + window.scrollY - stuck - tabs.offsetHeight);
+      if (window.scrollY <= first) return;
+      glideTo(first);
+    };
     buttons.forEach((button) => {
       button.addEventListener('click', () => {
         if (button.getAttribute('aria-pressed') === 'true') return;
@@ -42,6 +74,7 @@
         });
         markLast();
         if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+        toFirst();
       });
     });
     buttons.forEach((button, index) => button.addEventListener('keydown', (event) => {
