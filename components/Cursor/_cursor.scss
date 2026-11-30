@@ -1,0 +1,68 @@
+// Cursor: shapes for components/Cursor/cursor.js.
+// `has-cursor` is only set once a mouse has moved, so touch and no-script visitors keep the system cursor.
+html.has-cursor,
+html.has-cursor * { cursor: none !important; }
+
+.cursor {
+  position: fixed;
+  top: var(--sys-space-0);
+  left: var(--sys-space-0);
+  z-index: calc(var(--sys-z-curtain) + 1);
+  pointer-events: none;
+  opacity: 0;
+
+  &.is-visible { opacity: 1; }
+}
+
+// card, drag and linkedin: two copies of one drawing, centred on the pointer (the script draws every frame)
+.cursor__morph { position: absolute; top: var(--sys-space-0); left: var(--sys-space-0); visibility: hidden; }
+// (every shape fits its own box, so nothing is left unrepainted outside it)
+.cursor__shape { position: absolute; top: -50px; left: -50px; width: 100px; height: 100px; overflow: hidden;
+  :is(path) { fill: none; stroke-linejoin: round; }
+}
+.cursor.is-morphing {
+  .cursor__morph { visibility: visible; }
+  // hidden, not just clear: an invisible backdrop filter is still composited and can leave stray pixels behind
+  .cursor__lens { opacity: 0; visibility: hidden; transition: none; }
+}
+
+// Idle and link: not painted shapes but lenses. Each turns what is behind it into black or white (grey, threshold) and
+// remaps that to paper over dark and warm grey over light, so a shape lying across an edge is split exactly along it.
+// The values approximate --sys-color-text-muted and --sys-color-background.
+$lens: grayscale(1) brightness(0.8) contrast(100) invert(1) contrast(0.43) brightness(1.38) sepia(0.08);
+
+.cursor__lens {
+  position: absolute;
+  top: var(--sys-space-0);
+  left: var(--sys-space-0);
+  translate: -50% -50%;
+  border-radius: var(--sys-radius-round);
+  -webkit-backdrop-filter: $lens;
+  backdrop-filter: $lens;
+  transition-property: width, height, opacity;
+  transition-duration: var(--sys-motion-duration-fast);
+  transition-timing-function: var(--sys-motion-ease-smooth);
+}
+
+.cursor__lens--dot { width: 6px; height: 6px; }
+
+.cursor__lens--ring {
+  width: 30px;
+  height: 30px;
+  -webkit-mask: radial-gradient(circle closest-side, transparent calc(100% - 1.6px), #000 calc(100% - 1px));
+  mask: radial-gradient(circle closest-side, transparent calc(100% - 1.6px), #000 calc(100% - 1px));
+}
+
+.cursor[data-state='link'] {
+  .cursor__lens--ring { width: 18px; height: 18px; opacity: 0; }
+  .cursor__lens--dot { width: 18px; height: 18px; }
+}
+
+.cursor.is-down {
+  &[data-state='idle'] .cursor__lens--ring { width: 22px; height: 22px; }
+  &[data-state='link'] .cursor__lens--dot { width: 13px; height: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor__lens { transition: none; }
+}

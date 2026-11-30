@@ -4,7 +4,7 @@
 // https://lenis.darkroom.engineering/ -- GSAP ScrollTrigger integration.
 
 // No scrolling while the loading screen (utility/loadingPage.js) is up: wheel, swipe and scroll keys are stopped here.
-// This script runs first (in <head>), so nothing else -- smooth scroll, page turns -- gets to see them.
+// This script runs before the other page scripts, so nothing else -- smooth scroll, page turns -- gets to see them.
 (function () {
   const KEYS = [' ', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End'];
   const TYPES = ['wheel', 'touchstart', 'touchmove', 'touchend', 'keydown'];

@@ -5,10 +5,10 @@
   padding: var(--sys-space-5xl) var(--gutter) var(--sys-space-80);
 }
 .about__photo { flex: 0 0 min(var(--comp-about-portrait-width), 34%); position: relative; }
-.about__photo img { width: 100%; aspect-ratio: 459 / 689; object-fit: cover; box-shadow: var(--comp-shadow-offset-about); }
+.about__photo img { width: 100%; aspect-ratio: 459 / 689; object-fit: cover; }
 .about__text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: var(--sys-space-4xl); }
 .about__intro { display: flex; flex-direction: column; gap: var(--sys-space-xl); }
-.about__paragraphs { display: flex; flex-direction: column; gap: var(--sys-space-md); color: var(--sys-color-text-muted); font-size: var(--sys-font-size-small); line-height: var(--sys-line-height-relaxed); }
+.about__paragraphs { display: flex; flex-direction: column; gap: var(--sys-space-md); color: var(--sys-color-text-muted); font-size: var(--sys-font-size-small); line-height: var(--sys-line-height-body); }
 .jobs { list-style: none; }
 .jobs .block__jobDescription {
   display: flex; align-items: center; gap: var(--sys-space-xl);
@@ -16,9 +16,51 @@
   border-top: var(--sys-rule-width-thin) solid var(--sys-color-border);
   color: var(--sys-color-text);
 }
-.jobs .job__title { flex: 1 1 0; min-width: 0; font-size: var(--sys-font-size-small); line-height: var(--sys-line-height-relaxed); }
+.jobs .job__title { flex: 1 1 0; min-width: 0; font-size: var(--sys-font-size-small); line-height: var(--sys-line-height-body); }
 .jobs .job__company { flex: 1 1 0; min-width: 0; text-align: right; font-family: var(--sys-font-family-mono); font-size: var(--sys-font-size-small); line-height: var(--sys-line-height-body); overflow-wrap: anywhere; }
 .jobs .block__jobDescription--past { opacity: 0.6; }
+// Each row links to LinkedIn. Hover / keyboard focus: the chapter color slides to the row, a little wider than the text
+// (utility/slideFill.js lays a paper-on-color copy of the row over it and uncovers it where the block is; the cursor
+// splits along it, components/Cursor).
+.jobs .block__jobDescription { position: relative; text-decoration: none; }
+.jobs .block__jobDescription--past.is-covered { opacity: 1; }
+.jobs .job__layer {
+  position: absolute; top: calc(var(--sys-rule-width-thin) * -1); bottom: var(--sys-space-0); left: calc(var(--sys-space-md) * -1); right: calc(var(--sys-space-md) * -1);
+  display: flex; flex-direction: inherit; align-items: inherit; gap: inherit;
+  padding: inherit; padding-inline: var(--sys-space-md);
+  background: var(--accent-ink); pointer-events: none; clip-path: inset(0 0 100% 0);
+  p { color: var(--sys-color-background); }
+}
+// Touch screens and phones: the row being read fills (utility/scrollFocus.js) and an "in" is drawn at its right end:
+// the square pops, then the stem, then the n, as the cursor does with a mouse.
+.job__in { display: none; }
+@media (hover: none), (max-width: 48rem) {
+  .jobs .block__jobDescription { padding-right: var(--sys-space-56); }
+  .jobs .job__layer { padding-right: calc(var(--sys-space-56) + var(--sys-space-md)); }
+  .jobs .job__layer .job__in { right: var(--sys-space-md); }
+  .job__in {
+    display: block; position: absolute; right: var(--sys-space-0); top: 50%; translate: 0 -50%; overflow: visible;
+    width: var(--sys-space-3xl); height: var(--sys-space-3xl); pointer-events: none;
+    opacity: 0; scale: 0.4;
+    transition: opacity var(--sys-motion-duration-fast), scale var(--sys-motion-duration-fast) var(--sys-motion-ease-smooth);
+    rect { fill: var(--sys-color-background); }
+    circle { fill: var(--accent-ink); }
+    path {
+      fill: none; stroke: var(--accent-ink); stroke-width: 5.5; stroke-linejoin: round;
+      stroke-dasharray: 1 1; stroke-dashoffset: 1;
+      transition: stroke-dashoffset var(--sys-motion-duration-long) var(--sys-motion-ease-smooth);
+    }
+  }
+  .jobs .block__jobDescription.is-focus {
+    .job__in { opacity: 1; scale: 1; }
+    .job__in path { stroke-dashoffset: 0; }
+    .job__in-stem { transition-delay: var(--sys-motion-duration-fast); }
+    .job__in-n { transition-delay: var(--sys-motion-duration-standard); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .job__in, .job__in path { transition: none; }
+}
 @media (min-width: 48.0625rem) and (max-width: 72rem) {
   .about__body, .section--about .about__body { flex-direction: column; align-items: stretch; }
   .about__photo { flex-basis: auto; max-width: var(--comp-about-portrait-width); margin-right: var(--sys-space-xs); }
@@ -47,9 +89,9 @@
     row-gap: var(--sys-space-4xl);
     column-gap: var(--sys-space-80);
   }
-  // the title starts level with the photo and the text ends level with its foot; the room between opens up
+  // the title sits right above the text, and the text ends level with the foot of the photo; spare room goes above the title
   .section--about .about__text { align-self: stretch; }
-  .section--about .about__intro { flex: 1 1 auto; justify-content: space-between; }
+  .section--about .about__intro { flex: 1 1 auto; justify-content: flex-end; }
   .section--about .about__paragraphs { margin-bottom: var(--sys-space-pull-xs); } // the last line's leading
   .about__body .jobs { grid-column: 1 / -1; }
   .section--about .about__photo { margin-top: var(--comp-about-photo-offset); }

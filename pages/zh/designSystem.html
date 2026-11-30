@@ -5,8 +5,22 @@
     <!-- paper colour before any stylesheet or script has arrived, so moving between pages never flashes white;
          keep in step with the page background token (style/tokens.css) -->
     <meta name="color-scheme" content="light" />
-    <style>html, body, .ui-loader { background: #fbfbf6; } .ui-loader { position: fixed; inset: 0; z-index: 9999; }</style>
+    <!-- a mouse visitor arriving from another page keeps the custom cursor (components/Cursor) from the first paint -->
+    <style>html.has-cursor, html.has-cursor * { cursor: none !important; }</style>
+    <script>try { if (sessionStorage.getItem('portfolio:cursor')) document.documentElement.classList.add('has-cursor'); } catch (error) {}</script>
+    <style>html, body, .ui-loader { background: #fbfbf6; } .ui-loader { position: fixed; inset: 0; z-index: 9999; } .first-paint { position: fixed; top: 0; left: 0; color: #fbfbf6; pointer-events: none; user-select: none; }</style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>設計系統架構規劃與整理</title>
+    <link rel="icon" href="../../img/favicon.ico" type="image/x-icon" />
+  </head>
+  <body class="project-page project-page--designSystem">
+    <!-- Generated from project content data -->
+    <div class="ui-loader page-loader"></div>
+    <!-- one letter in the paper colour: only a page with something "contentful" on it is shown early -->
+    <span class="first-paint" aria-hidden="true">.</span>
+    <!-- Stylesheets and scripts sit here, after the sheet of paper, on purpose: the browser can then paint the paper at
+         once. With them in the head nothing is painted until they have arrived, and browsers that do not hold the last
+         page meanwhile (Vivaldi) blink their own background. Keep the head free of blocking files. -->
     <script
       src="https://code.jquery.com/jquery-3.7.1.min.js"
       integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
@@ -19,18 +33,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jQuery.dotdotdot/4.1.0/dotdotdot.min.js"></script>
     <link rel="stylesheet" href="../../style/image-zoom.css" />
     <link rel="stylesheet" href="../../style/workStyle.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
-      rel="stylesheet"
-    />
-    <title>設計系統架構規劃與整理</title>
-    <link rel="icon" href="../../img/favicon.ico" type="image/x-icon" />
-  </head>
-  <body class="project-page project-page--designSystem">
-    <!-- Generated from project content data -->
-    <div class="ui-loader page-loader"></div>
 
 <a class="skip-link mono" href="#top">Skip to project</a>
     <main class="with-nav">
@@ -305,8 +307,10 @@
       <div class="index__foot"><a class="mono" href="#top">Top</a></div>
     </nav>
     <script src="../../utility/image-zoom.js"></script>
+    <script src="../../utility/slideFill.js"></script>
     <script src="../../utility/createToc.js"></script>
     <script src="../../utility/projectPageAnimation.js"></script>
     <script src="../../utility/loadingPage.js"></script>
+    <script src="../../components/Cursor/cursor.js"></script>
   </body>
 </html>

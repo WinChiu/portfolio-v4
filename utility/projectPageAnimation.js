@@ -52,17 +52,10 @@
       { clipPath: 'inset(-10% 0% -10% 0%)', yPercent: 0, duration: duration('long'), ease: 'back.out(1.6)', clearProps: 'clipPath,transform' }, at);
   }
 
-  function layAndLift(tl, element, at = 0) {
+  function lay(tl, element, at = 0) {
     if (!element) return;
-    const shadow = getComputedStyle(element).boxShadow;
-    const offset = /(-?[\d.]+)px (-?[\d.]+)px/.exec(shadow);
-    const [x, y] = offset ? [Number(offset[1]), Number(offset[2])] : [0, 0];
-    const flat = offset ? shadow.replace(offset[0], '0px 0px') : 'none';
-    tl.fromTo(element, { autoAlpha: 0, x, y: y - 24, scale: 1.03, ...(offset && { boxShadow: flat }) },
-      { autoAlpha: 1, x, y, scale: 1, duration: duration('long'), ease: 'power3.out', ...(!offset && { clearProps: 'transform' }) }, at);
-    if (offset) {
-      tl.to(element, { x: 0, y: 0, boxShadow: shadow, duration: duration('slow'), ease: 'power2.out', clearProps: 'transform,boxShadow' }, at + duration('long'));
-    }
+    tl.fromTo(element, { autoAlpha: 0, y: -24, scale: 1.03 },
+      { autoAlpha: 1, y: 0, scale: 1, duration: duration('long'), ease: 'power3.out', clearProps: 'transform' }, at);
   }
 
   // pictures shown together arrive from the right one after another, each settling from a slight turn
@@ -90,7 +83,7 @@
     const alone = element.matches(PICTURES);
     if (!alone) fade(tl, element, 0);
     if (pictures.length > 1) deal(tl, pictures, duration('stagger'));
-    else pictures.forEach((picture) => layAndLift(tl, picture, duration('stagger')));
+    else pictures.forEach((picture) => lay(tl, picture, duration('stagger')));
     pop(tl, Array.from(element.querySelectorAll(ICONS)), duration('fast'));
     wipe(tl, quotes, duration('fast'), { time: duration('curtain') });
     wipe(tl, points, duration('fast'), { stagger: duration('stagger') * 3 });
@@ -102,7 +95,7 @@
     const points = Array.from(slide.querySelectorAll('.summary__point'));
     const outcome = points.pop();
     wipe(tl, points, duration('fast'), { stagger: duration('stagger') * 3 });
-    layAndLift(tl, outcome, duration('slow'));
+    lay(tl, outcome, duration('slow'));
   }
 
   // ---------------------------------------------------------------- when they play
@@ -118,7 +111,8 @@
     }
 
     unit(document.querySelector('.project-header'), (tl, header) => {
-      rise(tl, header.querySelector('.project-header__title'), 0);
+      // after "Next project" the title is already in place (utility/loadingPage.js)
+      if (!document.documentElement.classList.contains('arrived-next')) rise(tl, header.querySelector('.project-header__title'), 0);
       fade(tl, header.querySelectorAll('.p-facts__line > span'), duration('fast'), { stagger: duration('stagger') * 2 });
       fade(tl, header.querySelectorAll('.p-scope__list li'), duration('slow'), { stagger: duration('stagger') * 1.5 });
     });
@@ -163,10 +157,19 @@
 
     // nothing starts behind the loading screen
     const start = () => {
-      window.addEventListener('scroll', schedule, { passive: true });
-      window.addEventListener('resize', schedule);
+      const scope = new AbortController();
+      window.addEventListener('scroll', schedule, { passive: true, signal: scope.signal });
+      window.addEventListener('resize', schedule, { signal: scope.signal });
       window.lenis?.on('scroll', schedule);
-      if (window.ResizeObserver) new ResizeObserver(schedule).observe(document.body); // images arriving move things
+      const observer = window.ResizeObserver ? new ResizeObserver(schedule) : null;
+      observer?.observe(document.body); // images arriving move things
+      document.addEventListener('portfolio:page-leave', () => {
+        scope.abort();
+        observer?.disconnect();
+        window.lenis?.off('scroll', schedule);
+        units.forEach((tl) => tl.kill());
+        pending.clear();
+      }, { once: true });
       schedule();
     };
     if (document.querySelector('.page-loader:not(.is-hidden)')) {
@@ -175,6 +178,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', setup);
+  document.addEventListener('portfolio:page-enter', setup);
 })();
 
 // The section number shares a baseline with the chapter title's LAST line. CSS grid can only align the first line
@@ -186,19 +190,19 @@
     const extra = title.offsetHeight - parseFloat(getComputedStyle(title).lineHeight);
     number.style.setProperty('--title-extra', `${Math.max(0, Math.round(extra))}px`);
   };
-  const titles = document.querySelectorAll('.sec__content > h2');
   const observer = new ResizeObserver((entries) => entries.forEach((entry) => apply(entry.target)));
-  titles.forEach((title) => observer.observe(title));
+  const watch = () => document.querySelectorAll('.sec__content > h2').forEach((title) => observer.observe(title));
+  watch();
+  document.addEventListener('portfolio:page-leave', () => observer.disconnect());
+  document.addEventListener('portfolio:page-enter', watch);
 })();
 
 // The "Next project" block fills with its colour on reaching the end of the page, as it does under the mouse.
 (function () {
-  const next = document.querySelector('.next');
-  if (!next) return;
   let frame = 0;
   const update = () => {
     frame = 0;
-    next.classList.toggle('is-reached', window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8);
+    document.querySelector('.next')?.classList.toggle('is-reached', window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8);
   };
   const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
   window.addEventListener('scroll', schedule, { passive: true });

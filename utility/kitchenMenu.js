@@ -18,7 +18,7 @@
     x: '<path d="M18 6l-12 12"/><path d="M6 6l12 12"/>',
   };
   const icon = (name) => `<svg class="kitchenMenu__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[name]}</svg>`;
-  const row = (label, value) => `<div class="kitchenMenu__metaRow"><dt>${escape(label)}</dt><dd>${leader}${value}</dd></div>`;
+  new Image().src = './img/sketch-chef-slicing.svg';
   let current = null;
   let trigger = null;
   let savedScroll;
@@ -28,16 +28,18 @@
     current = (index + items.length) % items.length;
     const item = items[current];
     const course = courses.find((entry) => entry.key === item.course);
-    const ingredients = item.ingredients?.length ? `<div><h3 class="kitchenMenu__h">${escape(labels.ingredients)}</h3><ul class="kitchenMenu__ings">${item.ingredients.map((entry) => `<li class="kitchenMenu__ingRow"><span>${escape(entry.name)}</span>${leader}<span class="kitchenMenu__qty">${escape(entry.qty)}</span></li>`).join('')}</ul></div>` : '';
-    const method = item.steps?.length ? `<div><h3 class="kitchenMenu__h">${escape(labels.method)}</h3><ol class="kitchenMenu__steps">${item.steps.map((step, i) => `<li class="kitchenMenu__step"><div class="kitchenMenu__stepRow"><span class="kitchenMenu__node">${pad(i + 1)}</span><span>${escape(step)}</span></div></li>`).join('')}</ol></div>` : '';
+    const block = (modifier, title, list) => `<div class="kitchenMenu__block kitchenMenu__block--${modifier}"><h3 class="kitchenMenu__h">${escape(title)}</h3>${list}</div>`;
+    const ingredients = item.ingredients?.length ? block('ings', labels.ingredients, `<ul class="kitchenMenu__ings">${item.ingredients.map((entry) => `<li class="kitchenMenu__ingRow"><span>${escape(entry.name)}</span>${leader}<span class="kitchenMenu__qty">${escape(entry.qty)}</span></li>`).join('')}</ul>`) : '';
+    const method = item.steps?.length ? block('method', labels.method, `<ol class="kitchenMenu__steps">${item.steps.map((step, i) => `<li class="kitchenMenu__step"><div class="kitchenMenu__stepRow"><span class="kitchenMenu__node">${pad(i + 1)}</span><span>${escape(step)}</span></div></li>`).join('')}</ol>`) : '';
+    const empty = `<div class="kitchenMenu__block kitchenMenu__empty"><img class="kitchenMenu__emptyArt" src="./img/sketch-chef-slicing.svg" width="160" height="160" alt=""><p class="kitchenMenu__comingSoon">${escape(labels.comingSoon)}</p><p class="kitchenMenu__emptyHint">Cleaning up the kitchen</p></div>`;
     sheet.innerHTML = `<div class="kitchenMenu__sheetIn">
-      <div class="kitchenMenu__sheetTop"><div class="kitchenMenu__nav"><button type="button" class="kitchenMenu__iconBtn" data-go="-1" aria-label="${escape(labels.prev)}">${icon('chevronLeft')}</button><button type="button" class="kitchenMenu__iconBtn" data-go="1" aria-label="${escape(labels.next)}">${icon('chevronRight')}</button></div><button type="button" class="kitchenMenu__iconBtn kitchenMenu__close" aria-label="${escape(labels.close)}">${icon('x')}</button></div>
-      <div class="kitchenMenu__hero"><div class="kitchenMenu__photo"><img src="${escape(item.imageSrc.replace(/^\//, './'))}" alt="${escape(item.imageAlt)}"></div><div>
-        <h2 class="kitchenMenu__sZh" lang="zh-Hant" id="kitchen-recipe-name">${escape(item.nameZh)}</h2><p class="kitchenMenu__sEn">${escape(item.nameEn)}</p>
-        <dl class="kitchenMenu__meta">${row(labels.course, escape(course.en))}${item.time ? row(labels.time, escape(item.time)) : ''}${row(labels.effort, flames(item.effort))}</dl>
-      </div></div>
-      <p class="kitchenMenu__sNote">${escape(item.note)}</p>
-      ${ingredients || method ? `<div class="kitchenMenu__cols">${ingredients}${method}</div>` : `<div class="kitchenMenu__empty"><img class="kitchenMenu__emptyArt" src="./img/sketch-chef-slicing.svg" alt=""><p class="kitchenMenu__comingSoon">${escape(labels.comingSoon)}</p><p class="kitchenMenu__emptyHint">Cleaning up the kitchen</p></div>`}
+      <div class="kitchenMenu__sheetTop"><p class="kitchenMenu__label mono"><span>${pad(current + 1)}</span><span>${escape(course.en)}</span></p><div class="kitchenMenu__nav"><button type="button" class="kitchenMenu__iconBtn" data-go="-1" aria-label="${escape(labels.prev)}">${icon('chevronLeft')}</button><button type="button" class="kitchenMenu__iconBtn" data-go="1" aria-label="${escape(labels.next)}">${icon('chevronRight')}</button><button type="button" class="kitchenMenu__iconBtn kitchenMenu__close" aria-label="${escape(labels.close)}">${icon('x')}</button></div></div>
+      <div class="kitchenMenu__hero">
+        <div class="kitchenMenu__photo"><img src="${escape(item.imageSrc.replace(/^\//, './'))}" alt="${escape(item.imageAlt)}"></div>
+        <header class="kitchenMenu__name"><h2 class="kitchenMenu__sZh" lang="zh-Hant" id="kitchen-recipe-name">${escape(item.nameZh)}</h2><p class="kitchenMenu__sEn">${escape(item.nameEn)}</p></header>
+        <figure class="kitchenMenu__quote">${flames(item.effort)}<p class="kitchenMenu__sNote">${escape(item.note)}</p>${item.time ? `<figcaption class="kitchenMenu__time">${escape(labels.time)} ${escape(item.time)}</figcaption>` : ''}</figure>
+      </div>
+      <div class="kitchenMenu__blocks">${ingredients || method ? ingredients + method : empty}</div>
     </div>`;
     sheet.scrollTop = 0;
     (focusAction ? sheet.querySelector(focusAction) : sheet).focus({ preventScroll: true });
@@ -149,6 +151,9 @@
   document.body.append(dock);
   const dockImg = dock.querySelector('img');
 
+  // the focus fill slides from dish to dish (utility/slideFill.js)
+  const moveFill = window.slideFill(rows, { rowClass: 'menu-item--glide', layerClass: 'menu-item__layer' });
+
   let focused = null;
   let hideTimer = 0;
   function reveal(card, image, row) {
@@ -163,6 +168,7 @@
     if (row === focused) return;
     if (focused) focused.classList.remove('is-focus');
     focused = row;
+    moveFill(row);
     if (!row) return;
     row.classList.add('is-focus');
     preload(row);
@@ -190,7 +196,10 @@
     });
     rowSpots.stale = false;
   }
-  const staleRows = () => { rowSpots.stale = true; };
+  const staleRows = () => {
+    rowSpots.stale = true;
+    if (focused) moveFill(focused); // the rows may have moved under the fill
+  };
   window.addEventListener('resize', staleRows);
   if ('ResizeObserver' in window) { const watcher = new ResizeObserver(staleRows); watcher.observe(menuEl); watcher.observe(document.body); } // the page above may also change height
 

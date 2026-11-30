@@ -1,4 +1,7 @@
-document.addEventListener("DOMContentLoaded", function () {
+function initProjectToc() {
+  // everything this page adds outside its own elements ends when the page is swapped out (utility/loadingPage.js)
+  const scope = new AbortController();
+  const { signal } = scope;
   function applyHighlightMarkers(root = document.body) {
     if (!root) return;
 
@@ -99,6 +102,9 @@ document.addEventListener("DOMContentLoaded", function () {
     toc.append(item);
     return link;
   });
+  // the current section is filled the way the Kitchen menu's dish is, and the fill slides on (utility/slideFill.js)
+  const moveFill = window.slideFill?.(links, { layerClass: 'project-toc__layer', columnOf: () => toc, boxOf: (link) => link.parentElement, signal });
+  let filled = -1;
   const phone = matchMedia('(max-width: 48rem)');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const closeMenu = () => {
@@ -113,13 +119,13 @@ document.addEventListener("DOMContentLoaded", function () {
   document.addEventListener('click', event => {
     // the mask behind the open menu belongs to the bar itself, so a tap on it targets the bar
     if (!navbar.contains(event.target) || event.target === navbar) closeMenu();
-  });
+  }, { signal });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && navbar.classList.contains('is-open')) {
       closeMenu();
       toggle.focus({ preventScroll: true });
     }
-  });
+  }, { signal });
   // Own these anchors so Lenis and native smooth scrolling never compete.
   navbar.addEventListener('click', event => {
     const link = event.target.closest('a[href^="#"]');
@@ -155,6 +161,10 @@ document.addEventListener("DOMContentLoaded", function () {
       if (selected) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
+    if (moveFill && active !== filled) {
+      filled = active;
+      moveFill(links[active] || null);
+    }
     const label = active < 0 ? 'Overview' : `${links[active].firstChild.textContent} ${links[active].title}`;
     if (current.textContent !== label) current.textContent = label;
     if (toggle.textContent !== label) toggle.textContent = label; // the phone button names the current section
@@ -164,17 +174,25 @@ document.addEventListener("DOMContentLoaded", function () {
     scheduled = true;
     requestAnimationFrame(updateProgress);
   }
-  addEventListener('scroll', schedule, { passive: true });
+  addEventListener('scroll', schedule, { passive: true, signal });
   let lastWidth = innerWidth;
   addEventListener('resize', () => {
     // Height-only resizes on phones come from the browser bars; they shouldn't close the section menu.
     if (innerWidth !== lastWidth) closeMenu();
     lastWidth = innerWidth;
     schedule();
-  });
+  }, { signal });
   toc.addEventListener('scroll', schedule, { passive: true });
-  if (window.ResizeObserver) new ResizeObserver(schedule).observe(document.querySelector('.with-nav'));
+  const observer = window.ResizeObserver ? new ResizeObserver(schedule) : null;
+  observer?.observe(document.querySelector('.with-nav'));
   document.fonts?.ready.then(schedule);
   window.lenis?.on('scroll', schedule);
+  document.addEventListener('portfolio:page-leave', () => {
+    scope.abort();
+    observer?.disconnect();
+    window.lenis?.off('scroll', schedule);
+  }, { once: true });
   updateProgress();
-});
+}
+document.addEventListener('DOMContentLoaded', initProjectToc);
+document.addEventListener('portfolio:page-enter', initProjectToc);

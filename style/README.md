@@ -8,7 +8,7 @@
 | --- | --- | --- | --- |
 | Reference | `--ref-*` | Every approved raw value, named for what it **is**: a palette tone (`--ref-palette-neutral-8`), a typeface, a length (`--ref-size-24`). One value, one name. | Only other tokens. Never a component. |
 | System | `--sys-*` | The decisions and roles: `--sys-color-text`, `--sys-space-md`, `--sys-font-size-body`. They point at a reference token wherever the value exists there. | Components. |
-| Component | `--comp-*` | Measures that belong to one element or section: `--comp-hero-card-width`, `--comp-nav-width-project`. They point at system or reference tokens; a one-off length may be written here. | Components. |
+| Component | `--comp-*` | Measures that belong to one element or section: `--comp-hero-portrait-width`, `--comp-nav-width-project`. They point at system or reference tokens; a one-off length may be written here. | Components. |
 
 Rules:
 
@@ -24,11 +24,12 @@ Open `specs/tokens/index.html` (generated) to see all three tiers drawn with the
 
 ## Scales
 
-- **Fonts**: DM Sans, DM Mono, DM Serif Display and Caveat for handwriting. Chinese glyphs fall back to the system CJK font.
-- **Font sizes**: caption 12, small 14, body 16, body-lg 18, title-xs 20, title-sm 24, title-md 32, title-lg 40, display-sm 56, display-md 72, display-lg 96 (px at a 16px root). The `hero`, `chapter`, `section-*` and `project-title` sizes are fluid `clamp()` roles. Do not use a spacing token as a font size.
-- **Line heights**: four unitless steps, tight 1, heading 1.2, body 1.5, relaxed 1.75. Do not set a line height in rem or px.
-- **Letter spacing**: `display` (em) and three tightening steps (`tight` −1px, `tighter` −3px, `tightest` −6px).
-- **Colors** are grouped by purpose: text, surface, border, brand and chapter inks, interactive, emphasis tints, overlay. A color nobody uses does not belong in the file.
+- **Fonts**: ZevHei TC (self-hosted `fonts/zevhei-tc.woff2`, SIL OFL 1.1) for Latin and Chinese, and Caveat (Google Fonts) for handwriting. The file holds only the characters the site uses: after adding text, run `python scripts/subset-fonts.py`.
+- **Font roles**: body and display are normal width; `mono` is condensed 82% (labels and meta); titles are 115% wide, at 500 (`title`: hero, project titles), 600 (`title-strong`: course names) and 800 (`title-heavy`: chapter titles). Big figures are never condensed.
+- **Font sizes**: caption 12, small 14, body 16, title-xs 20, title-sm 24, title-md 32, title-lg 40, display-sm 56 (px at a 16px root). The `chapter`, `section-*` and `project-title` sizes are fluid `clamp()` roles. Do not use a spacing token as a font size.
+- **Line heights**: three unitless steps, tight 1, heading 1.2, body 1.5. Do not set a line height in rem or px.
+- **Letter spacing**: two steps, `tight` −1px for headings and `display` (em) for very large type.
+- **Colors** are grouped by purpose: text, surface, border, brand and chapter inks, focus and notices, overlay. A color nobody uses does not belong in the file.
 
 ## File layout
 
@@ -37,7 +38,7 @@ style/
 ├─ tokens.css                design tokens (source of truth)
 ├─ style.scss                home-page entry: only a @use manifest + token import
 ├─ workStyle.scss            project-page entry: same shape
-├─ _ui-primitives.scss       shared UI primitives (button, link, loader shell, …)
+├─ _ui-primitives.scss       the loader sheet
 ├─ _page-transition.scss     page loader and page-to-page curtain (both entries)
 ├─ _lenis.scss               smooth-scroll hooks (both entries)
 ├─ home/                     one partial per home-page section
@@ -56,6 +57,8 @@ style/
 - There is no separate "restyle" layer, Sass variable shim, or mixin file any more. Use CSS custom properties directly.
 
 ## Commands
+
+`specs/design-system/index.html` is the generated usage preview for foundations and real component renders; open it through a local HTTP server for Hairline modules. `node scripts/generate-design-system-preview.js` (also included in `specs:generate`) compiles the original component Sass into an isolated preview stylesheet without loading home-page layout styles.
 
 - `npm run scss` compiles both stylesheet entry points.
 - `npm run scss:watch` watches and recompiles both entry points.

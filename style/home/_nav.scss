@@ -46,6 +46,28 @@
   &:hover { color: var(--sys-color-text); }
 }
 .home-page .chapter-bar:focus-visible { outline-offset: var(--sys-outline-offset-inset); }
+// the bar of the chapter on screen leads nowhere, so it does not look clickable
+.home-page :is(.chapter-bar, .home-bar)[aria-current] { cursor: default; }
+
+// "00" leads back to the hero. It is not one of the chapter bars: on paged layouts it always holds the first slot, so
+// the reached bars sit one along.
+.home-bar { display: none; }
+.home-page.is-paged .home-bar {
+  position: fixed;
+  z-index: var(--sys-z-sticky);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--sys-color-background);
+  font-size: var(--sys-font-size-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--sys-color-text-muted);
+  text-decoration: none;
+  transition: color var(--sys-motion-duration-fast) var(--sys-motion-ease-smooth);
+
+  &:hover { color: var(--sys-color-text); }
+  &:focus-visible { outline-offset: var(--sys-outline-offset-inset); }
+}
 
 // a bar's link (or any link to a chapter) lands the chapter right under its own bar
 #work { scroll-margin-top: var(--home-bar); }
@@ -75,6 +97,9 @@ html:has(.home-page.is-paged) {
 // no pull-to-refresh or bounce at the edges, where a swipe turns the page
 html:has(.home-page.is-paged) { overscroll-behavior-y: none; }
 .home-page.is-paged {
+  // nothing here scrolls sideways: a fraction of a pixel of overshoot (the pinned Life strip) must not add a scrollbar
+  main { overflow-x: clip; }
+
   // The other pages wait far below the screen: out of sight and of the tab order, adding no scroll height, and too far
   // down for their scroll reveals to fire before they are shown.
   :is(section.hero, section.chapter):not(.is-current) {
@@ -99,8 +124,20 @@ html:has(.home-page.is-paged) { overscroll-behavior-y: none; }
     --home-side-right: calc((4 - var(--passed, 0)) * var(--comp-nav-width-home));
 
     main {
-      padding-left: calc(var(--passed, 0) * var(--comp-nav-width-home));
+      padding-left: calc((var(--passed, 0) + 1) * var(--comp-nav-width-home));
       padding-right: var(--home-side-right);
+    }
+
+    .home-bar {
+      top: var(--sys-space-0);
+      bottom: var(--sys-space-0);
+      left: var(--sys-space-0);
+      width: var(--comp-nav-width-home);
+      flex-direction: column;
+      padding: var(--sys-space-xl) var(--sys-space-0);
+      border-right: var(--sys-border-hairline);
+
+      span:last-child { writing-mode: vertical-rl; }
     }
 
     .chapter-bar {
@@ -121,7 +158,7 @@ html:has(.home-page.is-paged) { overscroll-behavior-y: none; }
 
       &.is-passed {
         right: auto;
-        left: calc(var(--bar) * var(--comp-nav-width-home));
+        left: calc((var(--bar) + 1) * var(--comp-nav-width-home));
         border-left: 0;
         border-right: var(--sys-border-hairline);
       }
@@ -129,27 +166,39 @@ html:has(.home-page.is-paged) { overscroll-behavior-y: none; }
   }
 }
 
-// ---- paged, narrow screens: horizontal bars at the top and bottom
+// ---- paged, narrow screens: horizontal bars, one at the top (the page on screen) and one at the bottom (the next one).
+// Passed bars lie stacked in the top slot and bars still ahead in the bottom one, the one to show on top of its stack
+// (--slot-z and --bottom-rows from utility/homeNavigation.js).
 @media (max-width: 64rem) {
   .home-page.is-paged {
-    --home-tabs-top: calc(var(--passed, 0) * var(--home-bar));
-    --home-side-bottom: calc((4 - var(--passed, 0)) * var(--home-bar));
+    --home-tabs-top: var(--home-bar);
+    --home-side-bottom: calc(var(--bottom-rows, 1) * var(--home-bar));
+    --home-stack: calc((1 + var(--bottom-rows, 1)) * var(--home-bar));
 
     main {
       padding-top: var(--home-tabs-top);
       padding-bottom: var(--home-side-bottom);
     }
 
-    .chapter-bar {
-      top: auto;
-      bottom: calc((3 - var(--bar)) * var(--home-bar));
+    // (the doubled class outranks the positions the bars have on the long page)
+    main > :is(.chapter-bar.chapter-bar, .home-bar) {
+      top: var(--sys-space-0);
+      bottom: auto;
       left: var(--sys-space-0);
       right: var(--sys-space-0);
+      height: var(--home-bar);
+      padding: var(--sys-space-0) var(--gutter);
+      z-index: calc(var(--sys-z-sticky) + var(--slot-z, 0));
 
-      &.is-passed {
-        top: calc(var(--bar) * var(--home-bar));
-        bottom: auto;
-      }
+      &.is-ahead { top: auto; bottom: var(--sys-space-0); }
+    }
+
+    // the home bar's line hangs just below it, like a chapter bar's
+    .home-bar::after {
+      content: '';
+      position: absolute;
+      inset: auto var(--sys-space-0) calc(-1 * var(--line-w)) var(--sys-space-0);
+      border-bottom: var(--sys-border-hairline);
     }
   }
 }

@@ -1,6 +1,7 @@
 // PhotoCard: a photo in a paper frame.
-//   --portrait  the tilted photo on the home hero, with a handwritten caption; utility/heroPortrait.js lets it be
-//               picked up and thrown (--dx --dy --angle --lift --shadow-x --shadow-y)
+//   --portrait  the tilted photo on the home hero, with a handwritten caption
+//   --throwable added by utility/heroPortrait.js to the portrait and the Life cards: they can be picked up and thrown
+//               (--dx --dy --angle --lift --shadow-x --shadow-y; the shadow follows them)
 //   --strip     a card in the Life film strip (note and meta under the photo)
 // A page may hide or place cards from its own stylesheet; the card only styles itself.
 
@@ -9,30 +10,41 @@
   border: var(--sys-border-hairline);
 }
 
+// ---- throwable (--rest is the angle it lies at)
+.photo-card.photo-card--throwable {
+  position: relative;
+  z-index: var(--sys-z-raised);
+  transform: translate(var(--dx, 0), var(--dy, 0)) rotate(var(--angle, var(--rest))) scale(calc(1 + var(--lift, 0) * 0.03));
+  user-select: none;
+
+  // Lying on the table it has no shadow. Off the table (hovered, held or flying) it casts a soft one that the script
+  // moves away from the light (top left); it fades in, spreads and blurs with height.
+  &.is-up {
+    z-index: var(--sys-z-sticky); // above its neighbours
+    box-shadow: var(--shadow-x) var(--shadow-y)
+      calc(var(--comp-portrait-shadow-blur) + var(--lift, 0) * var(--comp-portrait-shadow-blur-lift))
+      color-mix(in srgb, var(--comp-portrait-shadow-cast) calc(min(var(--lift, 0), 1) * 100%), var(--sys-color-transparent));
+  }
+
+  img { pointer-events: none; } // the card is dragged, not the image
+
+  @media (pointer: fine) {
+    cursor: grab;
+
+    &.is-held { cursor: grabbing; }
+  }
+}
+
 // ---- portrait
 .photo-card--portrait {
   margin: var(--sys-space-0);
   padding: var(--sys-space-lg);
   position: relative;
   z-index: var(--sys-z-raised);
-  transform: translate(var(--dx, 0), var(--dy, 0)) rotate(var(--angle, 5deg)) scale(calc(1 + var(--lift, 0) * 0.03));
+  transform: rotate(5deg);
   user-select: none;
 
-  // off the page: a solid shadow, offset by the script so the light always comes from the top left
-  &.is-up {
-    box-shadow: var(--shadow-x) var(--shadow-y) 0 var(--comp-hero-accent);
-  }
-
-  @media (pointer: fine) {
-    cursor: grab;
-
-    &.is-held {
-      cursor: grabbing;
-    }
-  }
-
   .photo-card__photo {
-    pointer-events: none; // the card is dragged, not the image
     display: block;
     width: 100%;
     aspect-ratio: 1;
@@ -48,10 +60,9 @@
   }
 }
 
-// where the portrait lay before it was picked up (sized and placed by utility/heroPortrait.js)
+// where a card lay before it was picked up (sized, turned and placed by utility/heroPortrait.js)
 .photo-card__spot {
   position: absolute;
-  transform: rotate(5deg);
   pointer-events: none;
 
   svg {
@@ -72,6 +83,55 @@
   &.is-near rect {
     stroke: var(--comp-hero-accent);
   }
+}
+
+// the card's note, left in the middle of its empty outline
+.photo-card__spot-note {
+  position: absolute;
+  inset: var(--sys-space-0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: var(--sys-space-0);
+  padding: var(--sys-space-xl);
+  text-align: center;
+  font-family: var(--sys-font-family-hand);
+  font-size: var(--sys-font-size-title-sm);
+  line-height: var(--sys-line-height-heading);
+  color: var(--sys-color-text-muted);
+}
+
+// "Tidy up" beside the Life title (utility/heroPortrait.js): handwriting, not a button shape. It is written out from left
+// to right each time it appears (as "Drag & Throw!" is), and lies under the photos: it stays beside the title.
+@keyframes handwrite { from { clip-path: inset(-30% 100% -30% -5%); } to { clip-path: inset(-30% -5% -30% -5%); } }
+.life__head { position: relative; }
+.life__tidy {
+  position: absolute;
+  z-index: var(--sys-z-content);
+  margin: var(--sys-space-0) var(--sys-space-0) var(--sys-space-0) var(--sys-space-xl);
+  padding: var(--sys-space-xs);
+  border: 0;
+  background: var(--sys-color-transparent);
+  white-space: nowrap;
+  font-family: var(--sys-font-family-hand);
+  font-size: var(--sys-font-size-title-md);
+  line-height: var(--sys-line-height-heading);
+  color: var(--comp-hero-accent);
+  translate: 0 -50%;
+  rotate: -6deg;
+  cursor: pointer;
+  animation: handwrite var(--sys-motion-duration-curtain) linear both;
+
+  &[hidden] { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .life__tidy { animation: none; }
+}
+
+// phones: the Life strip is only swiped, so no outlines and nothing to tidy
+@media (max-width: 48rem) {
+  .life .photo-card__spot,
+  .life__tidy { display: none; }
 }
 
 // "Drag & Throw!" beside the portrait (placed by utility/heroPortrait.js)
@@ -116,7 +176,7 @@
   transform: rotate(1.5deg);
   scroll-snap-align: center;
 
-  &:nth-child(even) {
+  &:nth-child(even):not(.photo-card--throwable) {
     transform: rotate(-1.5deg);
   }
 
@@ -149,7 +209,7 @@
 
 .photo-card__note {
   font-family: var(--sys-font-family-hand);
-  font-size: 1.75rem;
+  font-size: var(--sys-font-size-title-sm);
   line-height: var(--sys-line-height-tight);
   color: #3b3b38;
 }
@@ -177,7 +237,7 @@
   }
 
   .photo-card__note {
-    font-size: 1.375rem;
+    font-size: var(--sys-font-size-title-xs);
   }
 
   .photo-card--strip .photo-card__photo {

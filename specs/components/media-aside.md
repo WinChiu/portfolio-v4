@@ -28,7 +28,7 @@ Do not use when content order would become ambiguous on mobile.
 
 ## 5. Props/API
 
-Media-aside modifier classes under `.project-module`.
+Content module type `mediaAside`, styled by `.media-aside`.
 
 ## 6. States
 
@@ -42,7 +42,7 @@ Media-aside modifier classes under `.project-module`.
 ## 7. Code example
 
 ```html
-<div class="project-module__media-aside"><figure>…</figure><div>Explanation</div></div>
+<div class="project-module project-module--media-aside media-aside"><div class="project-module__media">…</div><div class="project-module__aside"><h3 class="project-module__heading">Title</h3></div></div>
 ```
 
 ## 8. Cross-references

@@ -272,9 +272,76 @@
     if (reduceMotion || !curtain.animate) return go();
     Promise.all(Array.from(curtain.children).map((column, i) => column.animate(
       [{ transform: 'translateY(-101%)' }, { transform: 'translateY(0)' }],
-      { duration: ms('--sys-motion-duration-slow', 420), delay: i * 70, easing: EASE, fill: 'forwards' },
+      { duration: ms('--sys-motion-duration-standard', 300), delay: i * 70, easing: EASE, fill: 'forwards' },
     ).finished)).then(go, go);
   }
+
+  // "Next project": the page is pushed up until the next title sits where a project title sits, then the next page's
+  // content is swapped into this document. Nothing reloads, so there is no frame in which the screen could blink.
+  // The page's own scripts stop on 'portfolio:page-leave' and start again on 'portfolio:page-enter'.
+  let pushing = false;
+  const INPUTS = ['wheel', 'touchmove', 'keydown'];
+  const HOLD = { capture: true, passive: false };
+  const SCROLL_KEYS = [' ', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End'];
+  function hold(event) {
+    if (event.type === 'keydown' && !SCROLL_KEYS.includes(event.key)) return;
+    if (event.cancelable) event.preventDefault();
+    event.stopImmediatePropagation();
+  }
+  function swapIn(next, url) {
+    const root = document.documentElement;
+    document.dispatchEvent(new CustomEvent('portfolio:page-leave'));
+    root.classList.remove('arrived-ready');
+    root.classList.add('arrived-next'); // only the title shows until the entrance animations are in place
+    history.pushState({ swapped: true }, '', url);
+    document.title = next.title;
+    document.body.className = next.body.className;
+    document.querySelector('#navbar').replaceWith(document.adoptNode(next.querySelector('#navbar')));
+    document.querySelector('main').replaceWith(document.adoptNode(next.querySelector('main')));
+    if (window.lenis) {
+      window.lenis.resize();
+      window.lenis.scrollTo(0, { immediate: true, force: true });
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    applyHighlightMarkers();
+    document.dispatchEvent(new CustomEvent('portfolio:page-enter'));
+    document.querySelector('.project-header').focus({ preventScroll: true });
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('arrived-ready')));
+  }
+  async function pushAndGo(link, url) {
+    if (pushing) return;
+    const title = link.querySelector('.p-title');
+    const ownTitle = document.querySelector('.project-header__title');
+    const page = link.closest('main');
+    if (reduceMotion || !title || !ownTitle || !page || !page.animate) return coverAndGo(url);
+    pushing = true;
+    const distance = title.getBoundingClientRect().top - (ownTitle.getBoundingClientRect().top + window.scrollY);
+    window.lenis?.scrollTo(window.scrollY, { immediate: true, force: true }); // end any glide still under way
+    INPUTS.forEach((type) => window.addEventListener(type, hold, HOLD));
+    link.classList.add('is-leaving');
+    const content = fetch(url)
+      .then((response) => (response.ok ? response.text() : Promise.reject(new Error(response.status))))
+      .then((html) => new DOMParser().parseFromString(html, 'text/html'));
+    const push = page.animate(
+      [{ transform: 'translateY(0)' }, { transform: `translateY(${-distance}px)` }],
+      { duration: ms('--sys-motion-duration-curtain', 800), easing: EASE, fill: 'forwards' },
+    );
+    try {
+      const [next] = await Promise.all([content, push.finished]);
+      swapIn(next, url);
+    } catch (error) {
+      window.location.href = url; // anything unexpected: load the page the ordinary way
+    } finally {
+      pushing = false;
+      INPUTS.forEach((type) => window.removeEventListener(type, hold, HOLD));
+    }
+  }
+  // Back / forward between swapped pages loads the address for real.
+  window.addEventListener('popstate', () => {
+    if (window.location.pathname !== shownPath) window.location.reload();
+  });
+  let shownPath = window.location.pathname;
+  document.addEventListener('portfolio:page-enter', () => { shownPath = window.location.pathname; });
 
   document.addEventListener('click', (event) => {
     if (event.defaultPrevented || event.button !== 0 ||
@@ -285,7 +352,8 @@
     if (url.origin !== window.location.origin || !/^https?:$/.test(url.protocol)) return;
     if (url.pathname === window.location.pathname) return; // in-page anchors and same-page links
     event.preventDefault();
-    coverAndGo(url.href);
+    if (link.classList.contains('next')) pushAndGo(link, url.href);
+    else coverAndGo(url.href);
   });
 
   // Back/forward can restore a page frozen mid-cover from the bfcache.

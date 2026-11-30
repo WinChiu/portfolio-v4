@@ -21,7 +21,7 @@ Do not use as a generic rating; it has no interaction.
 
 - `--sys-space-hairline`
 - `--sys-space-sm`
-- `--sys-space-14`
+- `--sys-space-sm`
 
 ## 5. Props/API
 

@@ -26,14 +26,12 @@ Do not use as a looping carousel or hijack page scrolling.
 - `--sys-color-text-muted`
 - `--sys-color-background`
 - `--sys-color-border`
-- `--sys-color-border`
-- `--sys-color-interactive`
 - `--sys-color-scrim`
 - `--sys-space-*`
 - `--sys-font-size-*`
 - `--sys-font-family-mono`
 - `--sys-motion-duration-*`
-- `--motion-ease-*`
+- `--sys-motion-ease-*`
 - `--sys-z-modal`
 
 ## 5. Props/API
@@ -59,4 +57,4 @@ CSS block `.kitchenMenu` in `.section--kitchenMenu#kitchen`; rendered by `render
 
 ## 8. Cross-references
 
-- [Rating](./rating.md)
+

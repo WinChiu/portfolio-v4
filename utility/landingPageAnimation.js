@@ -73,7 +73,7 @@
     }
   }
 
-  // uncovered from left to right, with room for an offset shadow
+  // uncovered from left to right
   function wipe(tl, targets, at, { time = duration('long'), stagger = 0 } = {}) {
     const items = list(targets);
     if (items.length) {
@@ -82,20 +82,11 @@
     }
   }
 
-  // A picture is laid down, then picked up a little: it moves up and to the left while its solid shadow opens by the
-  // same amount, so the shadow stays where the picture lay. `element` is whatever carries the shadow; one without a
-  // shadow is only laid down.
-  function layAndLift(tl, element, at = 0) {
+  // a picture is laid down onto the page
+  function lay(tl, element, at = 0) {
     if (!element) return;
-    const shadow = getComputedStyle(element).boxShadow;
-    const offset = /(-?[\d.]+)px (-?[\d.]+)px/.exec(shadow);
-    const [x, y] = offset ? [Number(offset[1]), Number(offset[2])] : [0, 0];
-    const flat = offset ? shadow.replace(offset[0], '0px 0px') : 'none';
-    tl.fromTo(element, { autoAlpha: 0, x, y: y - 28, scale: 1.04, ...(offset && { boxShadow: flat }) },
-      { autoAlpha: 1, x, y, scale: 1, duration: duration('long'), ease: 'power3.out' }, at);
-    const lift = { x: 0, y: 0, duration: duration('slow'), ease: 'power2.out', clearProps: offset ? 'transform,boxShadow' : 'transform' };
-    if (offset) lift.boxShadow = shadow;
-    tl.to(element, lift, at + duration('long'));
+    tl.fromTo(element, { autoAlpha: 0, y: -28, scale: 1.04 },
+      { autoAlpha: 1, y: 0, scale: 1, duration: duration('long'), ease: 'power3.out', clearProps: 'transform' }, at);
   }
 
   // ---------------------------------------------------------------- hero
@@ -169,7 +160,7 @@
       tl.fromTo(number, { clipPath: 'inset(0% 0% 100% 0%)', yPercent: 100 },
         { clipPath: 'inset(-10% 0% -10% 0%)', yPercent: 0, duration: duration('long'), ease: 'back.out(1.6)', clearProps: 'clipPath,transform' }, duration('stagger'));
     }
-    layAndLift(tl, card.querySelector('.project-card__cover'));
+    lay(tl, card.querySelector('.project-card__cover'));
     fade(tl, card.querySelectorAll('.project-card__tags, .project-card__title, .project-card__description, .project-card__links'), duration('stagger'));
   }
 
@@ -225,7 +216,7 @@
         rise(tl, root.querySelector('.chapter__title'), 0);
         fade(tl, root.querySelectorAll('.about__paragraphs p'), duration('fast'), { stagger: duration('stagger') * 2 });
       });
-      unit(about.querySelector('.about__photo'), (tl, figure) => layAndLift(tl, figure.querySelector('img')));
+      unit(about.querySelector('.about__photo'), (tl, figure) => lay(tl, figure.querySelector('img')));
       // the experience list is ruled off one line at a time
       unit(about.querySelector('.jobs'), (tl, root) => {
         wipe(tl, root.querySelectorAll('.block__jobDescription'), 0, { stagger: duration('stagger') * 2 });

@@ -8,39 +8,41 @@
 
 ## 2. Overview
 
-Use for highlighted research quotes or key statements.
+Use for confidentiality notices and for large statements that break up a case study.
 
 Do not use as a generic decorative card.
 
 ## 3. Anatomy
 
-- Quote text
-- Optional citation
+- Container
+- Notice paragraph, or optional icon and statement heading
 
 ## 4. Tokens used
 
-- `--sys-color-accent-subtle`
-- `--sys-color-interactive-subtle`
+- `--sys-color-confidential`
+- `--sys-color-text-muted`
+- `--sys-border-width-accent`
+- `--sys-font-size-title-md`
 - `--sys-space-*`
-- `--sys-font-family-display`
+- `--comp-measure-quote`
 
 ## 5. Props/API
 
-Use `.ui-quote`; project content retains `.project-module` modifiers for layout variants.
+Content module types `quote` (the `.nda` notice) and `bigQuote` (`.big-quote`), rendered by `templates/projectBlocks.js`. `.ui-quote` is the animation hook and carries no style of its own.
 
 ## 6. States
 
-- Default: highlighted quotation
+- Default: tinted notice with a left rule (red when confidential, otherwise the project ink), or an unboxed large statement
 - Hover: none
 - Active: none
-- Focus: linked citations retain focus
+- Focus: links retain focus
 - Disabled: not applicable
-- Error: omit an empty citation element
+- Error: omit an empty notice
 
 ## 7. Code example
 
 ```html
-<blockquote class="ui-quote project-module--quote"><p>Research quote</p></blockquote>
+<div class="ui-quote project-module project-module--quote nda nda--confidential"><p class="project-module__text body">Confidential work</p></div>
 ```
 
 ## 8. Cross-references

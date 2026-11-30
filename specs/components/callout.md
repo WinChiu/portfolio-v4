@@ -8,30 +8,30 @@
 
 ## 2. Overview
 
-Use for supplementary findings, warnings, and key supporting information.
+Use for parallel findings, problems and key supporting points.
 
 Do not use as a quotation or generic decoration.
 
 ## 3. Anatomy
 
 - Container
-- Optional title
-- Content
+- Title
+- Text
 
 ## 4. Tokens used
 
-- `--sys-color-interactive-subtle`
-- `--sys-color-interactive`
-- `--sys-color-text`
-- `--sys-space-md`
+- `--sys-color-border`
+- `--sys-color-background`
+- `--sys-font-size-title-xs`
+- `--sys-space-*`
 
 ## 5. Props/API
 
-Use `.ui-callout`; project content keeps `.project-module__callout` for its layout variant.
+Content item type `callOut`, styled by `.callout`. Inside a dark problem band (`.problems`) only the top rule remains. `.ui-callout` carries no style of its own.
 
 ## 6. States
 
-- Default: emphasized supporting content
+- Default: hairline box, or a top rule inside a dark band
 - Hover: none
 - Active: none
 - Focus: links retain focus
@@ -41,7 +41,7 @@ Use `.ui-callout`; project content keeps `.project-module__callout` for its layo
 ## 7. Code example
 
 ```html
-<aside class="ui-callout"><strong>Finding</strong><p>Supporting information</p></aside>
+<div class="ui-callout project-module__callout callout"><p class="project-module__callout-title">Finding</p><p class="project-module__text body">Supporting information</p></div>
 ```
 
 ## 8. Cross-references

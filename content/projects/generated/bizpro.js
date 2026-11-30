@@ -122,12 +122,6 @@ const project = {
             "type": "pureText",
             "items": [
               {
-                "type": "button",
-                "href": "https://www.bizpro-taipei.com",
-                "target": "_blank",
-                "label": "View Website"
-              },
-              {
                 "type": "paragraph",
                 "className": "project-module__text",
                 "html": "Based on the information needs of two user groups, I defined four\n                                                                                                      key pillars to guide the website's content and structure:"
@@ -284,12 +278,6 @@ const project = {
           {
             "type": "pureText",
             "items": [
-              {
-                "type": "button",
-                "href": "https://www.bizpro-taipei.com",
-                "target": "_blank",
-                "label": "網站連結"
-              },
               {
                 "type": "paragraph",
                 "className": "project-module__text",

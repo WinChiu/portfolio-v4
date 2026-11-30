@@ -26,12 +26,12 @@ Do not combine with Main Navigation on the same page.
 - `--sys-space-*`
 - `--sys-font-size-*`
 - `--sys-font-weight-*`
-- `--sys-transition-opacity`
+- `--sys-motion-duration-standard`
 - `--sys-z-sticky`
 
 ## 5. Props/API
 
-CSS block `.project-nav`; navigation composes Link and generated TOC Item components.
+CSS block `.project-nav.index`; `utility/createToc.js` generates one `.project-toc` link per section.
 
 ## 6. States
 
@@ -45,12 +45,10 @@ CSS block `.project-nav`; navigation composes Link and generated TOC Item compon
 ## 7. Code example
 
 ```html
-<nav class="project-nav"><a class="ui-link ui-toc-item" href="#overview">Overview</a></nav>
+<nav class="project-nav index" aria-label="Project sections"><a class="index__back mono" href="/#work">Back</a></nav>
 ```
 
 ## 8. Cross-references
 
-- [Link](./link.md)
 - [Project Header](./project-header.md)
 - [Main Navigation](./main-navigation.md)
-- [TOC Item](./toc-item.md)

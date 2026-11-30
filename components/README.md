@@ -42,7 +42,7 @@ A component that is made of others lists them as arguments of its wrapper (`Menu
 
 | Component | Where it is used | Status |
 | --- | --- | --- |
-| Button (`outline`, `bordered`, `solid`, `secondary`, `text`) | home project links, project-page content button | done |
+| Button (`outline`, `bordered`) | home project links, project-page content button | done |
 | MenuItem | Kitchen menu (62 dishes) | done |
 | EffortMeter | menu item, recipe sheet | done |
 | Leader | menu item, recipe sheet rows, ingredient rows | done |

@@ -45,7 +45,7 @@ CSS block `.project-module` with modifier classes for existing content arrangeme
 ## 7. Code example
 
 ```html
-<section class="project-module"><h2 class="project-module__title">Research</h2><p>Findings</p></section>
+<div class="project-module project-module--section-title"><h3 class="project-module__heading">Research</h3></div>
 ```
 
 ## 8. Cross-references
@@ -53,4 +53,3 @@ CSS block `.project-module` with modifier classes for existing content arrangeme
 - [Quote](./quote.md)
 - [Media Aside](./media-aside.md)
 - [Icon List](./icon-list.md)
-- [Process Flow](./process-flow.md)

@@ -11,7 +11,7 @@
 .ui-loader.pl {
   display: block;
   background: var(--sys-color-transparent);
-  transition: var(--sys-transition-none);
+  transition: none;
   --pl-ink: #2b2926;
   --pl-muted: #85827b;
   --pl-line: #dcdcd6;
@@ -59,7 +59,7 @@
     text-align: center;
     white-space: nowrap;
     font-family: var(--sys-font-family-mono);
-    font-size: 0.75rem;
+    font-size: var(--sys-font-size-caption);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     line-height: var(--sys-line-height-body);
@@ -82,8 +82,8 @@
     display: inline-flex;
     font-family: var(--comp-loader-count-font);
     font-weight: var(--sys-font-weight-regular);
-    font-size: 3rem;
-    line-height: 1;
+    font-size: var(--sys-font-size-title-lg);
+    line-height: var(--sys-line-height-tight);
     letter-spacing: 0;
     color: var(--pl-ink);
 

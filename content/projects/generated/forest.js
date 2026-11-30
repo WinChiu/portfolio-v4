@@ -111,17 +111,6 @@ const project = {
             html: 'Outcome',
           },
           {
-            type: 'pureText',
-            items: [
-              {
-                type: 'button',
-                href: 'https://forest-life.onrender.com',
-                target: '_blank',
-                label: 'View Website',
-              },
-            ],
-          },
-          {
             type: 'singleImage',
             image: {
               src: '../../img/projects/forest/image-forest-demo1.webp',
@@ -220,17 +209,6 @@ const project = {
           {
             type: 'bgTitle',
             html: '成果展示',
-          },
-          {
-            type: 'pureText',
-            items: [
-              {
-                type: 'button',
-                href: 'https://forest-life.onrender.com',
-                target: '_blank',
-                label: '網站連結',
-              },
-            ],
           },
           {
             type: 'singleImage',

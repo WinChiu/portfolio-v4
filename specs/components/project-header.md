@@ -14,25 +14,22 @@ Do not use on the landing page.
 
 ## 3. Anatomy
 
-- Artwork
 - Title
-- Subtitle
-- Metadata tags
-- Introduction
+- Facts line
+- Scope tags
 
 ## 4. Tokens used
 
-- `--sys-color-background`
-- `--sys-color-background`
 - `--sys-color-text`
+- `--sys-font-size-project-title`
+- `--sys-font-size-body`
+- `--sys-radius-pill`
 - `--sys-space-*`
-- `--sys-font-size-*`
-- `--sys-shadow-floating`
-- `--sys-z-raised`
+- `--comp-measure-lead`
 
 ## 5. Props/API
 
-CSS block `.project-header`; metadata composes Metadata Item and categories compose Tag. Design System and KeepWell use the shared `<hairline-cover>` in `.project-header__image--hairline` with their original image as fallback; the existing header image breakpoint remains in effect.
+CSS block `.project-header`, rendered by `templates/projectPage.js`.
 
 ## 6. States
 
@@ -41,17 +38,15 @@ CSS block `.project-header`; metadata composes Metadata Item and categories comp
 - Active: not applicable
 - Focus: interactive descendants retain focus
 - Disabled: not applicable
-- Error: artwork is optional; text structure remains required
+- Error: omit a missing fact or scope list
 
 ## 7. Code example
 
 ```html
-<header class="project-header"><span class="ui-tag">UX</span><div class="ui-metadata-item">Role</div></header>
+<header class="project-header p-head"><h1 class="project-header__title p-title">Project</h1><p class="p-facts__line project-header__meta-item"><span>Role</span></p></header>
 ```
 
 ## 8. Cross-references
 
-- [Metadata Item](./metadata-item.md)
 - [Project Navigation](./project-navigation.md)
 - [Project Module](./project-module.md)
-- [Tag](./tag.md)

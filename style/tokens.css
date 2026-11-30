@@ -9,6 +9,17 @@
  * Components consume --sys-* and --comp-* only.
  */
 
+/*
+ * ZevHei TC (SIL OFL 1.1): one variable file, split into voices that fix its width and weight range.
+ * A fixed weight here wins over the element's font-weight. Rebuild the file after adding text:
+ * scripts/subset-fonts.py
+ */
+@font-face { font-family: 'Zev'; src: url('../fonts/zevhei-tc.woff2') format('woff2'); font-weight: 300 800; font-stretch: 100%; font-display: swap; }
+@font-face { font-family: 'Zev Condensed'; src: url('../fonts/zevhei-tc.woff2') format('woff2'); font-weight: 300 700; font-stretch: 82%; font-display: swap; }
+@font-face { font-family: 'Zev Wide'; src: url('../fonts/zevhei-tc.woff2') format('woff2'); font-weight: 500; font-stretch: 115%; font-display: swap; }
+@font-face { font-family: 'Zev Wide Strong'; src: url('../fonts/zevhei-tc.woff2') format('woff2'); font-weight: 600; font-stretch: 115%; font-display: swap; }
+@font-face { font-family: 'Zev Wide Heavy'; src: url('../fonts/zevhei-tc.woff2') format('woff2'); font-weight: 800; font-stretch: 115%; font-display: swap; }
+
 :root {
   /* ======== Reference tokens ======== */
 
@@ -16,10 +27,8 @@
   --ref-palette-neutral-0: #000000;
   --ref-palette-neutral-8: #1d1712;
   --ref-palette-neutral-35: #5a5048;
-  --ref-palette-neutral-81: #c8c8c8;
   --ref-palette-neutral-97: #f8f6ed;
   --ref-palette-neutral-98: #fbfbf6;
-  --ref-palette-neutral-100: #ffffff;
   --ref-palette-green-55: #449449;
   --ref-palette-brown-45: #945f44;
   --ref-palette-slate-46: #5a6f7d;
@@ -27,54 +36,41 @@
   --ref-palette-rust-46: #a95342;
   --ref-palette-sage-48: #6a7758;
   --ref-palette-plum-48: #8a6882;
-  --ref-palette-orange-41: #a63e03;
-  --ref-palette-orange-47: #c14804;
   --ref-palette-red-45: #b74343;
-  --ref-palette-sand-77: #cabd8a;
-  --ref-palette-sand-89: #f5dead;
-  --ref-palette-gold-73: #d1b129;
 
   /* Reference: typefaces */
-  --ref-typeface-dm-serif-display: 'DM Serif Display', serif;
-  --ref-typeface-dm-sans: 'DM Sans', system-ui, sans-serif;
-  --ref-typeface-dm-mono: 'DM Mono', monospace;
+  --ref-typeface-zev: 'Zev', system-ui, sans-serif;
+  --ref-typeface-zev-condensed: 'Zev Condensed', system-ui, sans-serif;
+  --ref-typeface-zev-wide: 'Zev Wide', system-ui, sans-serif;
+  --ref-typeface-zev-wide-strong: 'Zev Wide Strong', system-ui, sans-serif;
+  --ref-typeface-zev-wide-heavy: 'Zev Wide Heavy', system-ui, sans-serif;
   --ref-typeface-caveat: 'Caveat', cursive;
 
   /* Reference: font weights */
   --ref-font-weight-400: 400;
   --ref-font-weight-500: 500;
-  --ref-font-weight-600: 600;
-  --ref-font-weight-700: 700;
 
   /* Reference: line heights (percent of font size) */
   --ref-line-height-100: 1;
   --ref-line-height-120: 1.2;
   --ref-line-height-150: 1.5;
-  --ref-line-height-175: 1.75;
 
   /* Reference: letter spacing */
   --ref-letter-spacing-neg-1px: -1px;
-  --ref-letter-spacing-neg-3px: -3px;
-  --ref-letter-spacing-neg-6px: -6px;
-  --ref-letter-spacing-neg-0-04em: -0.04em;
+  --ref-letter-spacing-neg-0-015em: -0.015em;
 
   /* Reference: sizes (px at a 16px root; used for space, type, radius and shared measures) */
-  --ref-size-neg-16: -1rem;
   --ref-size-neg-12: -0.75rem;
   --ref-size-neg-6: -0.375rem;
-  --ref-size-neg-4: -0.25rem;
   --ref-size-0: 0;
   --ref-size-2: 0.125rem;
   --ref-size-4: 0.25rem;
-  --ref-size-6: 0.375rem;
   --ref-size-8: 0.5rem;
   --ref-size-12: 0.75rem;
   --ref-size-14: 0.875rem;
   --ref-size-16: 1rem;
-  --ref-size-18: 1.125rem;
   --ref-size-20: 1.25rem;
   --ref-size-24: 1.5rem;
-  --ref-size-28: 1.75rem;
   --ref-size-32: 2rem;
   --ref-size-40: 2.5rem;
   --ref-size-48: 3rem;
@@ -82,7 +78,6 @@
   --ref-size-64: 4rem;
   --ref-size-72: 4.5rem;
   --ref-size-80: 5rem;
-  --ref-size-88: 5.5rem;
   --ref-size-96: 6rem;
   --ref-size-128: 8rem;
   --ref-size-160: 10rem;
@@ -94,8 +89,6 @@
   /* System: Color: text */
   --sys-color-text: var(--ref-palette-neutral-8); /* Ink: body copy and headings */
   --sys-color-text-muted: var(--ref-palette-neutral-35); /* secondary copy, captions, labels */
-  --sys-color-text-disabled: var(--ref-palette-neutral-81);
-  --sys-color-text-inverse: var(--ref-palette-neutral-100); /* on filled buttons */
 
   /* System: Color: surface */
   --sys-color-background: var(--ref-palette-neutral-98); /* page paper */
@@ -113,18 +106,9 @@
   --sys-color-project-sage: var(--ref-palette-sage-48);
   --sys-color-project-plum: var(--ref-palette-plum-48);
 
-  /* System: Color: interactive (design-system buttons and links) */
-  --sys-color-link: var(--ref-palette-orange-47);
-  --sys-color-link-hover: var(--ref-palette-orange-41);
-  --sys-color-interactive: var(--ref-palette-red-45);
-  --sys-color-interactive-hover: var(--ref-palette-sand-77);
-  --sys-color-interactive-subtle: color-mix(in srgb, var(--ref-palette-red-45) 16%, transparent); /* tint and disabled fill */
+  /* System: Color: focus and notices */
   --sys-color-focus: color-mix(in srgb, var(--ref-palette-red-45) 50%, transparent);
   --sys-color-confidential: var(--ref-palette-red-45); /* NDA notices */
-
-  /* System: Color: emphasis tints */
-  --sys-color-highlight: color-mix(in srgb, var(--ref-palette-sand-89) 28%, transparent);
-  --sys-color-accent-subtle: color-mix(in srgb, var(--ref-palette-gold-73) 20%, transparent);
 
   /* System: Color: overlay */
   --sys-color-scrim: color-mix(in srgb, var(--ref-palette-neutral-8) 50%, transparent); /* behind modals, recipe sheet and zoomed images */
@@ -135,76 +119,59 @@
 
   /* System: Opacity */
   --sys-opacity-hidden: 0;
-  --sys-opacity-muted: 0.5;
 
   /* System: Spacing */
   --sys-space-0: var(--ref-size-0);
   --sys-space-hairline: var(--ref-size-2);
   --sys-space-3xs: var(--ref-size-4);
-  --sys-space-2xs: var(--ref-size-6);
   --sys-space-xs: var(--ref-size-8);
   --sys-space-sm: var(--ref-size-12);
-  --sys-space-14: var(--ref-size-14);
   --sys-space-md: var(--ref-size-16);
   --sys-space-lg: var(--ref-size-20);
   --sys-space-xl: var(--ref-size-24);
-  --sys-space-2xl: var(--ref-size-28);
   --sys-space-3xl: var(--ref-size-32);
   --sys-space-4xl: var(--ref-size-40);
   --sys-space-5xl: var(--ref-size-48);
   --sys-space-56: var(--ref-size-56);
   --sys-space-6xl: var(--ref-size-64);
-  --sys-space-72: var(--ref-size-72);
   --sys-space-80: var(--ref-size-80);
-  --sys-space-88: var(--ref-size-88);
   --sys-space-7xl: var(--ref-size-96);
-  --sys-space-8xl: var(--ref-size-128);
   --sys-space-160: var(--ref-size-160);
-  --sys-space-pull-2xs: var(--ref-size-neg-4);
   --sys-space-pull-xs: var(--ref-size-neg-6);
   --sys-space-pull-sm: var(--ref-size-neg-12);
-  --sys-space-pull-md: var(--ref-size-neg-16);
   --sys-space-auto: auto;
 
   /* System: Typography */
-  --sys-font-family-display: var(--ref-typeface-dm-serif-display);
-  --sys-font-family-body: var(--ref-typeface-dm-sans);
-  --sys-font-family-mono: var(--ref-typeface-dm-mono);
+  --sys-font-family-display: var(--ref-typeface-zev);
+  --sys-font-family-body: var(--ref-typeface-zev);
+  --sys-font-family-mono: var(--ref-typeface-zev-condensed); /* labels and meta: condensed, not monospaced */
+  --sys-font-family-title: var(--ref-typeface-zev-wide); /* hero and project titles, 500 */
+  --sys-font-family-title-strong: var(--ref-typeface-zev-wide-strong); /* kitchen course names, 600 */
+  --sys-font-family-title-heavy: var(--ref-typeface-zev-wide-heavy); /* chapter titles, 800 */
   --sys-font-family-hand: var(--ref-typeface-caveat);
   --sys-font-size-caption: var(--ref-size-12);
   --sys-font-size-small: var(--ref-size-14);
   --sys-font-size-body: var(--ref-size-16);
-  --sys-font-size-body-lg: var(--ref-size-18);
   --sys-font-size-title-xs: var(--ref-size-20);
   --sys-font-size-title-sm: var(--ref-size-24);
   --sys-font-size-title-md: var(--ref-size-32);
   --sys-font-size-title-lg: var(--ref-size-40);
   --sys-font-size-display-sm: var(--ref-size-56);
-  --sys-font-size-display-md: var(--ref-size-72);
-  --sys-font-size-display-lg: var(--ref-size-96);
   --sys-font-size-section-title: clamp(var(--sys-font-size-title-md), 4vw, var(--sys-font-size-title-lg));
-  --sys-font-size-section-number: clamp(var(--sys-font-size-display-sm), 8vw, var(--sys-font-size-display-lg));
-  --sys-font-size-project-title: clamp(var(--sys-font-size-title-lg), 5vw, var(--sys-font-size-display-md));
+  --sys-font-size-section-number: clamp(var(--sys-font-size-display-sm), 8vw, var(--ref-size-96));
+  --sys-font-size-project-title: clamp(var(--sys-font-size-title-lg), 5vw, var(--ref-size-72));
   --sys-font-size-chapter: clamp(var(--ref-size-96), 12vw, var(--ref-size-160));
-  --sys-font-size-hero: clamp(var(--ref-size-72), 16vw, var(--ref-size-160));
   --sys-font-weight-regular: var(--ref-font-weight-400);
   --sys-font-weight-medium: var(--ref-font-weight-500);
-  --sys-font-weight-semibold: var(--ref-font-weight-600);
-  --sys-font-weight-bold: var(--ref-font-weight-700);
   --sys-font-weight-inherit: inherit;
   --sys-line-height-tight: var(--ref-line-height-100);
   --sys-line-height-heading: var(--ref-line-height-120);
   --sys-line-height-body: var(--ref-line-height-150);
-  --sys-line-height-relaxed: var(--ref-line-height-175);
   --sys-letter-spacing-tight: var(--ref-letter-spacing-neg-1px);
-  --sys-letter-spacing-tighter: var(--ref-letter-spacing-neg-3px);
-  --sys-letter-spacing-tightest: var(--ref-letter-spacing-neg-6px);
-  --sys-letter-spacing-display: var(--ref-letter-spacing-neg-0-04em);
+  --sys-letter-spacing-display: var(--ref-letter-spacing-neg-0-015em);
 
   /* System: Radius */
-  --sys-radius-none: var(--ref-size-0);
   --sys-radius-sm: var(--ref-size-4);
-  --sys-radius-lg: var(--ref-size-8);
   --sys-radius-round: 50%;
   --sys-radius-pill: 999px; /* fully rounded ends on any width: capsule tags */
 
@@ -216,7 +183,6 @@
   --sys-z-content: 1;
   --sys-z-raised: 2;
   --sys-z-sticky: 10;
-  --sys-z-zoom-image: 800;
   --sys-z-zoom-backdrop: 900;
   --sys-z-modal: 1000;
   --sys-z-modal-control: 1001;
@@ -231,51 +197,39 @@
   --sys-motion-duration-stagger: 50ms;
   --sys-motion-duration-fast: 200ms;
   --sys-motion-duration-standard: 300ms;
-  --sys-motion-duration-slow: 400ms;
   --sys-motion-duration-long: 600ms;
   --sys-motion-duration-curtain: 800ms;
   --sys-motion-duration-loading: 1000ms;
-  --sys-motion-ease-standard: ease;
   --sys-motion-ease-smooth: cubic-bezier(0.2, 0.7, 0.2, 1);
   --sys-motion-ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
-  --sys-transition-color: color var(--sys-motion-duration-fast) var(--sys-motion-ease-standard);
-  --sys-transition-opacity: opacity var(--sys-motion-duration-standard) var(--sys-motion-ease-standard);
-  --sys-transition-zoom-opacity: opacity var(--sys-motion-duration-slow) var(--sys-motion-ease-standard);
-  --sys-transition-zoom-transform: transform var(--sys-motion-duration-slow) var(--sys-motion-ease-standard);
-  --sys-transition-none: none;
 
   /* System: Root size: 16px up to a 1440px-wide screen, then it grows with the screen so the whole (rem-based) layout scales up instead of looking tiny on large displays. */
   --sys-font-size-root-fluid: clamp(1rem, calc(100vw / 90), 2.5rem);
 
   /* System: Border and rules */
   --sys-rule-width-thin: 1px;
-  --sys-text-stroke-width: var(--sys-space-hairline);
   --sys-border-width-accent: var(--sys-space-3xs);
   --sys-border-hairline: var(--sys-space-hairline) solid var(--sys-color-border);
-  --sys-outline-offset-inset: calc(-1 * var(--sys-space-2xs));
+  --sys-outline-offset-inset: calc(-1 * var(--sys-space-xs));
   --sys-rule-nudge: calc(var(--sys-rule-width-thin) / -2);
 
   /* ======== Component tokens ======== */
 
-  /* Component: Shadows */
-  --comp-shadow-offset-about: var(--sys-space-xs) var(--sys-space-xs) 0 var(--sys-color-chapter-about);
-  --comp-shadow-offset-kitchen: var(--sys-space-xs) var(--sys-space-xs) 0 var(--sys-color-chapter-kitchen);
-  --comp-shadow-offset-kitchen-phone: var(--sys-space-2xs) var(--sys-space-2xs) 0 var(--sys-color-chapter-kitchen);
-  --comp-shadow-offset-work: var(--sys-space-xs) var(--sys-space-xs) 0 var(--sys-color-chapter-work);
-  --comp-shadow-offset-work-phone: var(--sys-space-2xs) var(--sys-space-2xs) 0 var(--sys-color-chapter-work);
+  /* Component: Portrait shadow (soft; only while the card is off the table) */
+  --comp-portrait-shadow-cast: color-mix(in srgb, var(--sys-color-text) 22%, transparent);
+  --comp-portrait-shadow-blur: var(--sys-space-md);
+  --comp-portrait-shadow-blur-lift: var(--sys-space-3xl); /* added per unit of height */
 
   /* Component: Navigation */
   --comp-nav-width-home: var(--sys-space-56);
   --comp-nav-none: 0px; /* no bar space: a length, so it still works inside calc() */
   --comp-nav-height-home: var(--sys-space-56);
   --comp-nav-height-home-phone: 2.75rem;
-  --comp-nav-width-project: var(--sys-space-72);
+  --comp-nav-width-project: var(--ref-size-72);
   --comp-nav-width-project-expanded: var(--ref-size-272);
-  --comp-loader-count-font: serif; /* the loading percentage, thin on every page */
+  --comp-loader-count-font: var(--sys-font-family-body); /* the loading percentage, the same on every page */
   --comp-skip-link-offset: calc(-1 * var(--sys-space-80));
   --comp-project-index-list-top: var(--sys-space-56);
-  --comp-page-progress-offset: calc(-1 * var(--sys-space-hairline));
-  --comp-section-scroll-margin: var(--sys-space-80);
 
   /* Component: Hero */
   --comp-hero-portrait-width: 25.5rem;
@@ -293,21 +247,20 @@
   --comp-hero-narrow-portrait: 0.32;
   --comp-hero-narrow-portrait-max: 78vw;
   --comp-hero-narrow-caption: 0.085;
-  --comp-hero-narrow-title: 0.15;
-  --comp-hero-narrow-title-max: 17.5vw;
-  --comp-hero-title-fit: 9.5cqw; /* keeps the headline inside its column */
+  --comp-hero-narrow-title: 0.129;
+  --comp-hero-narrow-title-max: 15vw;
+  --comp-hero-title-fit: 8.17cqw; /* keeps the headline inside its column */
+  --comp-chapter-title-fit-phone: 21.5vw; /* the longest chapter name stays inside a phone screen */
 
   /* Component: Home sections */
-  --comp-project-cover-bleed: calc(-1 * var(--sys-space-72));
+  --comp-project-cover-bleed: calc(-1 * var(--ref-size-72));
   --comp-project-cover-width: var(--ref-size-512);
   --comp-about-portrait-width: 29rem;
   --comp-about-photo-offset: calc(var(--sys-font-size-chapter) * 0.155); /* drops the photo to the top of the letters in "About" */
-  --comp-chapter-title-padding-top: var(--sys-space-3xl);
   --comp-menu-item-padding-block: var(--sys-space-sm);
   --comp-kitchen-peek-hint-padding-block: var(--sys-space-xs);
   --comp-kitchen-peek-width: var(--ref-size-272);
   --comp-kitchen-recipe-width: 46rem;
-  --comp-kitchen-recipe-name-size: var(--ref-size-28); /* the Chinese dish name in the recipe drawer */
   --comp-life-card-width: 22rem;
   --comp-life-card-width-landscape: 33rem;
   --comp-life-photo-height: 24rem;
@@ -319,9 +272,7 @@
   --comp-measure-lead: 44rem;
 
   /* Component: Project pages */
-  --comp-goal-icon-fluid: 18vw; /* icon circle grows with the window between its min and max */
   --comp-goal-icon-fill: 0.8; /* artwork share of the circle */
-  --comp-goal-icon-art-size: var(--sys-space-8xl);
-  --comp-text-link-underline-offset: 0.2em;
+  --comp-goal-icon-art-size: var(--ref-size-128);
   --comp-media-placeholder-min-height: 12rem;
 }

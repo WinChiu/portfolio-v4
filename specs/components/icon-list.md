@@ -28,7 +28,7 @@ Do not use for long prose or ordered procedures.
 
 ## 5. Props/API
 
-Icon-list modifier classes under `.project-module`.
+Content module types `horizontalIconList` and `verticalIconList`, styled by `.goals`.
 
 ## 6. States
 
@@ -42,10 +42,9 @@ Icon-list modifier classes under `.project-module`.
 ## 7. Code example
 
 ```html
-<ul class="project-module__icon-list"><li><img alt=""><span>Fast</span></li></ul>
+<div class="project-module project-module--icon-list-horizontal goals"><article class="project-module__item"><div class="goal-icon"><img alt=""></div><div class="project-module__item-content"><h6 class="project-module__item-title">Fast</h6></div></article></div>
 ```
 
 ## 8. Cross-references
 
 - [Project Module](./project-module.md)
-- [Process Flow](./process-flow.md)

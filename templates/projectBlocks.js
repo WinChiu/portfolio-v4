@@ -220,32 +220,6 @@ ${paragraphs}
 </div>`;
 }
 
-function renderProcessFlow(module) {
-  const steps = (module.steps || [])
-    .map((step) => {
-      const description = step.description
-        ? `<p class="project-module__process-description">${step.description}</p>`
-        : '';
-
-      return `<li class="project-module__process-step">
-<div class="project-module__process-content">
-<div class="project-module__process-heading">
-<span class="project-module__process-number">${step.number}</span>
-<h3 class="project-module__process-title">${step.title}</h3>
-</div>
-${description}
-</div>
-</li>`;
-    })
-    .join('\n');
-
-  return `<div class="project-module project-module--process-flow" aria-label="${module.label || ''}">
-<ol class="project-module__process-list">
-${steps}
-</ol>
-</div>`;
-}
-
 function renderCaptionedMediaGrid(module) {
   const items = (module.items || [])
     .map((item) => {
@@ -267,24 +241,6 @@ ${items}
 </div>`;
 }
 
-function renderMethodList(module) {
-  const items = (module.items || [])
-    .map(
-      (item) => `<li class="project-module__method-item">
-<span class="project-module__method-icon" aria-hidden="true">${item.icon}</span>
-<div>
-<h6 class="project-module__method-title">${item.title}</h6>
-<p class="project-module__method-text">${item.content}</p>
-</div>
-</li>`,
-    )
-    .join('\n');
-
-  return `<ul class="project-module project-module--method-list">
-${items}
-</ul>`;
-}
-
 function renderModule(module) {
   switch (module.type) {
     case 'bgTitle': {
@@ -298,8 +254,6 @@ ${line}
       return `<div class="project-module project-module--eyebrow">
 <h6 class="project-module__eyebrow">${module.html || module.text}</h6>
 </div>`;
-    case 'mediaCaption':
-      return `<p class="project-module project-module__media-caption">${module.html || module.text}</p>`;
     case 'pureTitle':
       return `<div class="project-module project-module--subsection-title">
 <h6 class="project-module__subheading">${module.html || module.text}</h6>
@@ -322,12 +276,8 @@ ${module.images.map((image) => renderImage(image)).join('\n')}
       return renderBigQuote(module);
     case 'mediaAside':
       return renderMediaAside(module);
-    case 'processFlow':
-      return renderProcessFlow(module);
     case 'captionedMediaGrid':
       return renderCaptionedMediaGrid(module);
-    case 'methodList':
-      return renderMethodList(module);
     case 'verticalIconList':
       return renderVerticalIconList(module);
     case 'horizontalIconList':
@@ -361,7 +311,12 @@ ${points}
     </section>\n`;
 }
 
-function renderSections(sections, summary) {
+function renderSiteLink(url) {
+  return `<a class="site-link" href="${url}" target="_blank" rel="noopener noreferrer"><span>View Website</span><span class="site-link__icon" aria-hidden="true">↗</span></a>
+`;
+}
+
+function renderSections(sections, summary, siteUrl) {
   const chapters = [];
   let current = null;
   let preamble = '';
@@ -378,7 +333,7 @@ function renderSections(sections, summary) {
       }
     }
   }
-  return indent((preamble ? `<div class="p-preamble">${preamble}</div>` : '') + (summary ? renderSummary(summary) : '') + chapters.map((chapter, index) => {
+  return indent((preamble ? `<div class="p-preamble">${preamble}</div>` : '') + (summary ? renderSummary(summary) : '') + (siteUrl ? renderSiteLink(siteUrl) : '') + chapters.map((chapter, index) => {
     const id = `toc${index + 1}`;
     return `<section class="project-page__section sec${chapter.dark ? ' sec--problem' : ''}" id="${id}" aria-labelledby="${id}-title">
       <div class="sec__grid">

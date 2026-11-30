@@ -116,8 +116,7 @@ function systemLayers() {
 function systemMotion() {
   const durations = take(startsWith('--sys-motion-duration-', sys)).map((token) => wide(token, `<span class="track"><span class="run" style="animation-duration:min(var(${token.name}), 4s)"></span></span>`));
   const eases = take(startsWith('--sys-motion-ease-', sys)).map((token) => wide(token, `<span class="track"><span class="dot" style="animation-timing-function:var(${token.name})"></span></span>`));
-  const transitions = take(startsWith('--sys-transition-', sys)).map((token) => wide(token, ''));
-  return `<h3>Durations</h3>${list(durations)}<h3>Easing</h3>${list(eases)}<h3>Composed transitions</h3>${list(transitions)}`;
+  return `<h3>Durations</h3>${list(durations)}<h3>Easing</h3>${list(eases)}`;
 }
 function systemRest() {
   const rest = sys.filter((token) => !used.has(token.name));
@@ -192,14 +191,14 @@ const html = `<!doctype html>
 <title>Design tokens</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000&family=DM+Serif+Display&family=Caveat:wght@400&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../../style/tokens.css" />
 <style>
   /* Page chrome only; it uses system tokens. Everything inside a demo is drawn with the live token. */
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--sys-color-background); color: var(--sys-color-text); font-family: var(--sys-font-family-body); font-size: var(--sys-font-size-small); line-height: var(--sys-line-height-body); }
   code { font-family: var(--sys-font-family-mono); font-size: var(--sys-font-size-caption); }
-  .shell { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: var(--sys-space-5xl); max-width: 84rem; margin: 0 auto; padding: var(--sys-space-5xl) var(--sys-space-3xl) var(--sys-space-8xl); }
+  .shell { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: var(--sys-space-5xl); max-width: 84rem; margin: 0 auto; padding: var(--sys-space-5xl) var(--sys-space-3xl) var(--sys-space-7xl); }
   nav { position: sticky; top: var(--sys-space-5xl); align-self: start; display: flex; flex-direction: column; gap: var(--sys-space-xs); font-family: var(--sys-font-family-mono); font-size: var(--sys-font-size-caption); max-height: calc(100vh - 6rem); overflow: auto; }
   nav a { color: var(--sys-color-text-muted); text-decoration: none; padding: var(--sys-space-3xs) 0; }
   nav a:hover { color: var(--sys-color-text); }
@@ -218,7 +217,7 @@ const html = `<!doctype html>
   .grid--swatch { grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); }
   .grid--roomy { grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: var(--sys-space-4xl) var(--sys-space-3xl); }
   .list { display: flex; flex-direction: column; }
-  .tk { display: flex; flex-direction: column; gap: var(--sys-space-2xs); min-width: 0; }
+  .tk { display: flex; flex-direction: column; gap: var(--sys-space-xs); min-width: 0; }
   .tk--wide { display: grid; grid-template-columns: minmax(0, 1fr) 17rem 12rem; align-items: center; gap: var(--sys-space-xs) var(--sys-space-lg); padding: var(--sys-space-sm) var(--sys-space-0); border-bottom: var(--sys-space-hairline) solid color-mix(in srgb, var(--sys-color-text) 10%, transparent); }
   .tk--wide .tk__demo { grid-column: 1; grid-row: 1 / span 2; min-width: 0; }
   .tk--wide .tk__name { grid-column: 2; grid-row: 1; }
@@ -230,7 +229,7 @@ const html = `<!doctype html>
   .tk__alias code { color: var(--sys-color-text); }
   .arrow { color: var(--sys-color-text-muted); margin-right: var(--sys-space-3xs); }
   .tk__uses { font-size: var(--sys-font-size-caption); color: var(--sys-color-text-muted); cursor: default; }
-  .tk__uses--none { color: var(--sys-color-interactive); }
+  .tk__uses--none { color: var(--sys-color-confidential); }
   .tk__note { color: var(--sys-color-text-muted); font-size: var(--sys-font-size-caption); line-height: var(--sys-line-height-body); }
   .swatch { display: block; height: 4rem; border: var(--sys-space-hairline) solid color-mix(in srgb, var(--sys-color-text) 14%, transparent); }
   .bar { display: block; height: var(--sys-space-sm); background: var(--sys-color-text); max-width: 100%; }
@@ -238,7 +237,7 @@ const html = `<!doctype html>
   .box--card { width: 100%; height: 4.5rem; background: var(--sys-color-background); border: var(--sys-space-hairline) solid color-mix(in srgb, var(--sys-color-text) 8%, transparent); }
   .z { font-family: var(--sys-font-family-mono); }
   .track { display: block; position: relative; height: var(--sys-space-md); background: color-mix(in srgb, var(--sys-color-text) 8%, transparent); }
-  .run { position: absolute; inset: 0 auto 0 0; background: var(--sys-color-text); animation: run 1.6s var(--sys-motion-ease-standard) infinite alternate; }
+  .run { position: absolute; inset: 0 auto 0 0; background: var(--sys-color-text); animation: run 1.6s var(--sys-motion-ease-smooth) infinite alternate; }
   .dot { position: absolute; top: 0; width: var(--sys-space-md); height: var(--sys-space-md); background: var(--sys-color-text); animation: slide 1.6s linear infinite alternate; }
   @keyframes run { from { width: 0; } to { width: 100%; } }
   @keyframes slide { from { left: 0; } to { left: calc(100% - var(--sys-space-md)); } }
@@ -250,7 +249,7 @@ const html = `<!doctype html>
   details code { display: inline-block; margin: var(--sys-space-3xs) var(--sys-space-xs) var(--sys-space-3xs) var(--sys-space-0); }
   .status { display: inline-block; padding: var(--sys-space-3xs) var(--sys-space-xs); border: var(--sys-space-hairline) solid currentColor; font-family: var(--sys-font-family-mono); font-size: var(--sys-font-size-caption); }
   .status--ok { color: var(--ref-palette-green-55); }
-  .status--warn { color: var(--sys-color-interactive); }
+  .status--warn { color: var(--sys-color-confidential); }
   .status--note { color: var(--sys-color-text-muted); }
   @media (max-width: 52rem) {
     .shell { grid-template-columns: 1fr; gap: var(--sys-space-3xl); padding: var(--sys-space-3xl) var(--sys-space-lg) var(--sys-space-7xl); }

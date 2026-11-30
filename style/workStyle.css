@@ -46,7 +46,7 @@ html.lenis body {
 .ui-loader.pl {
   display: block;
   background: var(--sys-color-transparent);
-  transition: var(--sys-transition-none);
+  transition: none;
   --pl-ink: #2b2926;
   --pl-muted: #85827b;
   --pl-line: #dcdcd6;
@@ -87,7 +87,7 @@ html.lenis body {
   text-align: center;
   white-space: nowrap;
   font-family: var(--sys-font-family-mono);
-  font-size: 0.75rem;
+  font-size: var(--sys-font-size-caption);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   line-height: var(--sys-line-height-body);
@@ -108,8 +108,8 @@ html.lenis body {
   display: inline-flex;
   font-family: var(--comp-loader-count-font);
   font-weight: var(--sys-font-weight-regular);
-  font-size: 3rem;
-  line-height: 1;
+  font-size: var(--sys-font-size-title-lg);
+  line-height: var(--sys-line-height-tight);
   letter-spacing: 0;
   color: var(--pl-ink);
 }
@@ -200,82 +200,101 @@ html.lenis body {
   color: var(--sys-color-text);
 }
 
-.button--solid,
-.button--secondary,
-.button--text {
-  align-items: center;
-  justify-content: center;
-  gap: var(--sys-space-xs);
-  min-height: var(--sys-space-4xl);
-  padding: var(--sys-space-xs) var(--sys-space-md);
-  border: var(--sys-space-hairline) solid var(--sys-color-interactive);
-  font: inherit;
-  font-weight: var(--sys-font-weight-medium);
-  line-height: var(--sys-line-height-body);
-  transition: background-color var(--sys-motion-duration-fast) var(--sys-motion-ease-standard), border-color var(--sys-motion-duration-fast) var(--sys-motion-ease-standard), color var(--sys-motion-duration-fast) var(--sys-motion-ease-standard), transform var(--sys-motion-duration-fast) var(--sys-motion-ease-standard);
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
 }
-.button--solid > *,
-.button--secondary > *,
-.button--text > * {
-  color: var(--sys-color-inherit);
-}
-.button--solid:focus-visible,
-.button--secondary:focus-visible,
-.button--text:focus-visible {
-  outline: var(--sys-space-hairline) solid var(--sys-color-focus);
-  outline-offset: var(--sys-space-hairline);
-}
-.button--solid:disabled, .button--solid[aria-disabled=true], .button--solid.is-disabled,
-.button--secondary:disabled,
-.button--secondary[aria-disabled=true],
-.button--secondary.is-disabled,
-.button--text:disabled,
-.button--text[aria-disabled=true],
-.button--text.is-disabled {
-  color: var(--sys-color-text-disabled);
-  background-color: var(--sys-color-interactive-subtle);
-  border-color: var(--sys-color-interactive-subtle);
-  cursor: default;
-  opacity: var(--sys-opacity-muted);
-  transform: none;
+
+.cursor {
+  position: fixed;
+  top: var(--sys-space-0);
+  left: var(--sys-space-0);
+  z-index: calc(var(--sys-z-curtain) + 1);
   pointer-events: none;
+  opacity: 0;
+}
+.cursor.is-visible {
+  opacity: 1;
 }
 
-.button--solid {
-  color: var(--sys-color-text-inverse);
-  background-color: var(--sys-color-interactive);
-  border-color: var(--sys-color-interactive);
-}
-.button--solid:hover, .button--solid:active {
-  color: var(--sys-color-text-inverse);
-  background-color: var(--sys-color-interactive-hover);
-  border-color: var(--sys-color-interactive-hover);
+.cursor__morph {
+  position: absolute;
+  top: var(--sys-space-0);
+  left: var(--sys-space-0);
+  visibility: hidden;
 }
 
-.button--secondary {
-  color: var(--sys-color-text-muted);
-  background-color: var(--sys-color-transparent);
-  border-color: var(--sys-color-text-muted);
+.cursor__shape {
+  position: absolute;
+  top: -50px;
+  left: -50px;
+  width: 100px;
+  height: 100px;
+  overflow: hidden;
 }
-.button--secondary:hover, .button--secondary:active {
-  color: var(--sys-color-interactive-hover);
-  background-color: var(--sys-color-transparent);
-  border-color: var(--sys-color-interactive-hover);
-}
-
-.button--text {
-  min-height: auto;
-  padding: var(--sys-space-0);
-  color: var(--sys-color-link);
-  background-color: var(--sys-color-transparent);
-  border-color: var(--sys-color-transparent);
-}
-.button--text:hover, .button--text:active {
-  color: var(--sys-color-link-hover);
-  background-color: var(--sys-color-transparent);
-  border-color: var(--sys-color-transparent);
+.cursor__shape :is(path) {
+  fill: none;
+  stroke-linejoin: round;
 }
 
+.cursor.is-morphing .cursor__morph {
+  visibility: visible;
+}
+.cursor.is-morphing .cursor__lens {
+  opacity: 0;
+  visibility: hidden;
+  transition: none;
+}
+
+.cursor__lens {
+  position: absolute;
+  top: var(--sys-space-0);
+  left: var(--sys-space-0);
+  translate: -50% -50%;
+  border-radius: var(--sys-radius-round);
+  -webkit-backdrop-filter: grayscale(1) brightness(0.8) contrast(100) invert(1) contrast(0.43) brightness(1.38) sepia(0.08);
+  backdrop-filter: grayscale(1) brightness(0.8) contrast(100) invert(1) contrast(0.43) brightness(1.38) sepia(0.08);
+  transition-property: width, height, opacity;
+  transition-duration: var(--sys-motion-duration-fast);
+  transition-timing-function: var(--sys-motion-ease-smooth);
+}
+
+.cursor__lens--dot {
+  width: 6px;
+  height: 6px;
+}
+
+.cursor__lens--ring {
+  width: 30px;
+  height: 30px;
+  -webkit-mask: radial-gradient(circle closest-side, transparent calc(100% - 1.6px), #000 calc(100% - 1px));
+  mask: radial-gradient(circle closest-side, transparent calc(100% - 1.6px), #000 calc(100% - 1px));
+}
+
+.cursor[data-state=link] .cursor__lens--ring {
+  width: 18px;
+  height: 18px;
+  opacity: 0;
+}
+.cursor[data-state=link] .cursor__lens--dot {
+  width: 18px;
+  height: 18px;
+}
+
+.cursor.is-down[data-state=idle] .cursor__lens--ring {
+  width: 22px;
+  height: 22px;
+}
+.cursor.is-down[data-state=link] .cursor__lens--dot {
+  width: 13px;
+  height: 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor__lens {
+    transition: none;
+  }
+}
 /* The drawn (Hairline) covers fill their plates with the page paper instead of white, so they sit flush on the page. */
 :root {
   --hairline-plate: var(--sys-color-background);
@@ -297,7 +316,7 @@ body {
   color: var(--sys-color-text);
   font-family: var(--sys-font-family-body);
   font-size: var(--sys-font-size-small);
-  line-height: var(--sys-line-height-relaxed); /* 24 / 14 */
+  line-height: var(--sys-line-height-body); /* 24 / 14 */
   -webkit-font-smoothing: antialiased;
 }
 
@@ -350,7 +369,7 @@ a:focus-visible, button:focus-visible {
 
 .project-page .highlight {
   color: var(--accent-ink);
-  font-weight: var(--sys-font-weight-semibold);
+  font-weight: var(--sys-font-weight-medium);
 }
 
 .skip-link {
@@ -370,12 +389,12 @@ a:focus-visible, button:focus-visible {
 .body {
   color: var(--sys-color-text-muted);
   font-size: var(--sys-font-size-body);
-  line-height: var(--sys-line-height-relaxed);
+  line-height: var(--sys-line-height-body);
 }
 
 .project-page :is(.project-module__text, .project-module__item-text) {
   font-size: var(--sys-font-size-body);
-  line-height: var(--sys-line-height-relaxed);
+  line-height: var(--sys-line-height-body);
 }
 
 .body + .body {
@@ -451,7 +470,7 @@ a:focus-visible, button:focus-visible {
   position: relative;
   display: block;
   font-size: var(--sys-font-size-small);
-  line-height: var(--sys-line-height-relaxed);
+  line-height: var(--sys-line-height-body);
   color: var(--sys-color-text-muted);
   white-space: nowrap;
   transition: color var(--sys-motion-duration-fast) var(--sys-motion-ease-smooth);
@@ -476,9 +495,9 @@ a:focus-visible, button:focus-visible {
 /* Collapsed rail; expansion overlays the project. */
 .project-page .index {
   interpolate-size: allow-keywords;
-  width: var(--sys-space-72);
+  width: var(--comp-nav-width-project);
   gap: var(--sys-space-3xl);
-  padding: var(--sys-space-2xl) var(--sys-space-lg);
+  padding: var(--sys-space-xl) var(--sys-space-lg);
   align-items: stretch;
   overflow: hidden;
   transition: width var(--sys-motion-duration-standard) var(--sys-motion-ease-smooth);
@@ -530,7 +549,7 @@ a:focus-visible, button:focus-visible {
   padding: var(--sys-space-xs) var(--sys-space-0);
   min-height: var(--sys-space-4xl);
   font-size: var(--sys-font-size-small);
-  line-height: var(--sys-line-height-relaxed);
+  line-height: var(--sys-line-height-body);
   white-space: normal;
 }
 
@@ -539,19 +558,19 @@ a:focus-visible, button:focus-visible {
   display: block;
   font-family: var(--sys-font-family-mono);
   font-variant-numeric: tabular-nums;
-  line-height: var(--sys-line-height-relaxed);
+  line-height: var(--sys-line-height-body);
 }
 
 .project-page .index__list a .t {
   font-size: var(--sys-font-size-caption);
-  line-height: var(--sys-line-height-relaxed);
+  line-height: var(--sys-line-height-body);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .project-page .index__list a::after {
-  left: var(--sys-space-2xs);
+  left: var(--sys-space-xs);
   right: auto;
   width: var(--sys-space-lg);
   bottom: var(--sys-space-3xs);
@@ -575,7 +594,7 @@ a:focus-visible, button:focus-visible {
   .project-page .index:hover, .project-page .index:focus-within {
     width: fit-content;
     max-width: var(--comp-nav-width-project-expanded);
-    min-width: var(--sys-space-72);
+    min-width: var(--comp-nav-width-project);
   }
 }
 /* numbers: the current section stands out, the rest are pale */
@@ -606,7 +625,7 @@ a:focus-visible, button:focus-visible {
     display: none;
   }
   .project-page .index__back {
-    line-height: var(--sys-line-height-relaxed);
+    line-height: var(--sys-line-height-body);
   }
   .mobile-current {
     display: none;
@@ -618,7 +637,7 @@ a:focus-visible, button:focus-visible {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    line-height: var(--sys-line-height-relaxed);
+    line-height: var(--sys-line-height-body);
     text-align: center;
     color: var(--sys-color-background);
     padding: var(--sys-space-3xs) var(--sys-space-xs);
@@ -722,7 +741,7 @@ a:focus-visible, button:focus-visible {
   .project-page .index.is-open .index__list {
     visibility: visible;
     clip-path: inset(0 0 calc(-1 * var(--sys-space-hairline)) 0);
-    transition: clip-path var(--sys-motion-duration-slow) var(--sys-motion-ease-smooth), visibility calc(var(--sys-motion-duration-stagger) * 0);
+    transition: clip-path var(--sys-motion-duration-standard) var(--sys-motion-ease-smooth), visibility calc(var(--sys-motion-duration-stagger) * 0);
   }
   .project-page .index__list li {
     opacity: 0;
@@ -795,6 +814,67 @@ a:focus-visible, button:focus-visible {
     transition: opacity var(--sys-motion-duration-standard) var(--sys-motion-ease-smooth), visibility calc(var(--sys-motion-duration-stagger) * 0);
   }
 }
+/* The current section: a block of the project color that slides on as the page is read (utility/slideFill.js lays a
+   paper-on-color copy of the row over it). It runs from one edge of the rail (or the phone menu) to the other: the list
+   takes the full width, with no scrollbar to eat into it, and the rows carry the side room themselves. */
+.project-page .index .index__list {
+  --index-side: var(--sys-space-lg);
+  padding-inline: var(--sys-space-0);
+  scrollbar-width: none;
+  gap: var(--sys-space-0);
+} /* rows touch: no stripe across the sliding block */
+.project-page .index .index__list::-webkit-scrollbar {
+  display: none;
+}
+
+.project-page .index .index__list a {
+  width: 100%;
+  padding-inline: var(--index-side);
+}
+
+@media (min-width: 48.001rem) {
+  .project-page .index .index__list {
+    margin-inline: calc(var(--sys-space-lg) * -1);
+  }
+  /* the number column is exactly the collapsed rail's visible width (up to its edge line), so each number sits in its
+     middle whatever the side paddings come to; expanding only adds the label to its right */
+  .project-page .index .index__list a {
+    grid-template-columns: calc(var(--comp-nav-width-project) - var(--line-w, var(--sys-rule-width-thin))) minmax(0, 1fr);
+    padding-left: var(--sys-space-0);
+  }
+  .project-page .index .index__list a .n {
+    width: 100%;
+  }
+  .project-page .index .index__list a .t {
+    padding-left: var(--sys-space-0);
+  }
+  .project-page .index:not(:hover):not(:focus-within) .index__list a {
+    padding-inline: var(--sys-space-0);
+  }
+}
+@media (max-width: 48rem) {
+  .project-page .index .index__list {
+    --index-side: var(--sys-space-md);
+  }
+}
+.project-page .index__list a.is-covered {
+  opacity: 1;
+}
+
+.project-page .index__list .project-toc__layer {
+  position: absolute;
+  inset: var(--sys-space-0);
+  display: grid;
+  grid-template-columns: inherit;
+  align-items: center;
+  align-content: center;
+  padding: inherit;
+  background: var(--accent-ink);
+  color: var(--sys-color-background);
+  pointer-events: none;
+  clip-path: inset(0 0 100% 0);
+}
+
 /* ---------- header ---------- */
 .p-head {
   padding: var(--sys-space-6xl) var(--gutter) var(--sys-space-0);
@@ -818,6 +898,7 @@ a:focus-visible, button:focus-visible {
 
 /* the project title is plain Ink; the accent color is only used by the "next project" title */
 .p-head .p-title {
+  font-family: var(--sys-font-family-title);
   color: var(--sys-color-text);
 }
 
@@ -831,7 +912,7 @@ a:focus-visible, button:focus-visible {
 .p-facts {
   display: flex;
   flex-direction: column;
-  gap: var(--sys-space-2xl);
+  gap: var(--sys-space-xl);
   padding: var(--sys-space-0) var(--sys-space-0) var(--sys-space-3xl);
 }
 
@@ -839,9 +920,9 @@ a:focus-visible, button:focus-visible {
   margin: var(--sys-space-0);
 }
 
-.p-facts__line, .p-facts__resp {
+.p-facts__line {
   font-size: var(--sys-font-size-body);
-  line-height: var(--sys-line-height-relaxed);
+  line-height: var(--sys-line-height-body);
   color: var(--sys-color-text);
 }
 
@@ -856,10 +937,6 @@ a:focus-visible, button:focus-visible {
   content: "·";
   margin: var(--sys-space-0) var(--sys-space-sm);
   color: var(--sys-color-text-muted);
-}
-
-.p-facts__resp {
-  max-width: var(--comp-measure-lead);
 }
 
 /* Scope: what I worked on, as a row of outlined tags (they are parallel items, not steps). */
@@ -881,7 +958,7 @@ a:focus-visible, button:focus-visible {
   border: var(--sys-border-hairline);
   border-radius: var(--sys-radius-pill);
   font-size: var(--sys-font-size-small);
-  line-height: var(--sys-line-height-relaxed);
+  line-height: var(--sys-line-height-body);
   color: var(--sys-color-text);
 }
 
@@ -954,10 +1031,10 @@ a:focus-visible, button:focus-visible {
 }
 
 .sec__num {
-  font-family: var(--sys-font-family-mono);
+  font-family: var(--sys-font-family-body);
   font-size: var(--sys-font-size-section-number);
   line-height: var(--sys-line-height-tight);
-  letter-spacing: var(--sys-letter-spacing-tightest);
+  letter-spacing: var(--sys-letter-spacing-display);
   color: var(--accent-ink);
   font-variant-numeric: tabular-nums;
 }
@@ -983,7 +1060,7 @@ a:focus-visible, button:focus-visible {
   .sec {
     --tight: var(--sys-space-xl);
     --flow-gap: var(--sys-space-5xl);
-    --block: var(--sys-space-8xl);
+    --block: var(--sys-space-7xl);
   }
 }
 .sec__content > :is(.project-module--subsection-title, .project-module--eyebrow) {
@@ -994,9 +1071,9 @@ a:focus-visible, button:focus-visible {
   margin-top: calc(var(--tight) - var(--flow-gap));
 }
 
-/* whatever sits straight under the chapter title (eyebrow, sub-heading, image, text) starts a new block, so it gets the block gap, not the tight one */
+/* whatever sits straight under the chapter title (eyebrow, sub-heading, image, text) keeps the plain flow gap: the title belongs to it */
 .sec__content > .project-module__chapter-title + * {
-  margin-top: calc(var(--block) - var(--flow-gap));
+  margin-top: var(--sys-space-0);
 }
 
 .sec h2 {
@@ -1014,11 +1091,13 @@ a:focus-visible, button:focus-visible {
   margin-bottom: var(--sys-space-md);
 }
 
+/* the "Problem n" label opens a block, so it reads as a small heading: condensed, but large and medium enough to stay clear */
 .project-page .project-module__eyebrow {
   color: var(--accent-ink);
-  font-size: var(--sys-font-size-small);
+  font-family: var(--sys-font-family-mono);
+  font-size: var(--sys-font-size-title-xs);
   line-height: var(--sys-line-height-body);
-  font-weight: var(--sys-font-weight-regular);
+  font-weight: var(--sys-font-weight-medium);
 }
 
 .nda {
@@ -1029,9 +1108,9 @@ a:focus-visible, button:focus-visible {
 
 .nda p {
   color: var(--sys-color-text-muted);
-  font-weight: var(--sys-font-weight-semibold);
+  font-weight: var(--sys-font-weight-medium);
   font-size: var(--sys-font-size-small);
-  line-height: var(--sys-line-height-relaxed);
+  line-height: var(--sys-line-height-body);
 }
 
 .nda.nda--confidential {
@@ -1043,8 +1122,57 @@ a:focus-visible, button:focus-visible {
   color: var(--sys-color-confidential);
 }
 
+/* live site: one filled button across the whole column, in the project color, where the summary would sit */
+.site-link {
+  position: sticky;
+  top: var(--sys-space-0);
+  z-index: var(--sys-z-sticky);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sys-space-xl);
+  padding: var(--sys-space-xl) var(--gutter);
+  background: var(--accent-ink);
+  color: var(--sys-color-background);
+  font-size: var(--sys-font-size-title-xs);
+  font-weight: var(--sys-font-weight-medium);
+  line-height: var(--sys-line-height-heading);
+  text-decoration: none;
+  transition: background-color var(--sys-motion-duration-fast) var(--sys-motion-ease-smooth);
+}
+
+.site-link:hover, .site-link:focus-visible {
+  background: color-mix(in srgb, var(--accent-ink) 78%, var(--sys-color-text));
+}
+
+.site-link:focus-visible {
+  outline-offset: calc(-1 * var(--sys-space-xs));
+  outline-color: var(--sys-color-background);
+}
+
+.site-link__icon {
+  transition: translate var(--sys-motion-duration-fast) var(--sys-motion-ease-smooth);
+}
+
+.site-link:hover .site-link__icon, .site-link:focus-visible .site-link__icon {
+  translate: var(--sys-space-xs) 0;
+}
+
+@media (max-width: 48rem) {
+  /* phones: stay under the 56px bar */
+  .site-link {
+    top: var(--sys-space-56);
+    padding-block: var(--sys-space-lg);
+  }
+}
+/* the pinned section numbers stop below the pinned button instead of behind it */
+@media (min-width: 48.001rem) {
+  .site-link ~ .sec .sec__num {
+    top: calc(var(--sys-space-80) + var(--sys-space-xl));
+  }
+}
 /* 00 summary: a one-page slide, deliberately unlike the numbered chapters. Solid project color, full width,
-   small label instead of the big number, and the last point (the outcome) lifted onto paper. */
+   a small paper card instead of the big number, and the last point (the outcome) lifted onto paper. */
 .project-page .sec--summary {
   display: flex;
   flex-direction: column;
@@ -1055,21 +1183,32 @@ a:focus-visible, button:focus-visible {
   border: 0;
 }
 
+/* the label is a paper card set inside the color, number and name split by a rule */
 .sec--summary .summary__label {
   display: flex;
+  align-self: flex-start;
+  justify-self: start;
   gap: var(--sys-space-md);
   margin: var(--sys-space-0);
-  color: var(--sys-color-background);
-  font-size: var(--sys-font-size-small);
+  padding: var(--sys-space-sm) var(--sys-space-lg);
+  background: var(--sys-color-background);
+  color: var(--accent-ink);
+  font-size: var(--sys-font-size-title-xs);
+  font-weight: var(--sys-font-weight-medium);
+}
+
+.summary__label > span + span {
+  border-left: var(--line-w, 1px) solid var(--accent-ink);
+  padding-left: var(--sys-space-md);
 }
 
 .sec--summary .sec__num {
   position: static;
   translate: none;
-  font-size: var(--sys-font-size-small);
-  line-height: var(--sys-line-height-body);
+  font-size: inherit;
+  line-height: inherit;
   letter-spacing: normal;
-  color: var(--sys-color-background);
+  color: var(--sys-color-inherit);
 }
 
 .project-page .sec--summary h2 {
@@ -1157,9 +1296,18 @@ a:focus-visible, button:focus-visible {
   .project-page .sec--summary h2 {
     font-size: var(--sys-font-size-title-md);
   }
+  /* the label card shrinks with the headline */
+  .sec--summary .summary__label {
+    gap: var(--sys-space-sm);
+    padding: var(--sys-space-xs) var(--sys-space-md);
+    font-size: var(--sys-font-size-body);
+  }
+  .summary__label > span + span {
+    padding-left: var(--sys-space-sm);
+  }
   /* on phones the headline leads; the outcome heading is set like the other two points */
   .project-page .summary__point:last-child h3 {
-    font-size: var(--sys-font-size-body-lg);
+    font-size: var(--sys-font-size-title-xs);
     line-height: var(--sys-line-height-body);
   }
   .summary {
@@ -1212,11 +1360,6 @@ a:focus-visible, button:focus-visible {
   gap: var(--sys-space-md);
 }
 
-.problems .callout h3 {
-  color: var(--sys-color-background);
-  margin: var(--sys-space-0);
-}
-
 .problems .body {
   color: var(--sys-color-background);
 }
@@ -1252,6 +1395,16 @@ a:focus-visible, button:focus-visible {
 }
 
 /* next project */
+/* Arriving through it (utility/loadingPage.js), only the title is there at first, where the push left it; the rest
+   then fades in around it. */
+.arrived-next :is(.project-header__metadata, .project-page__content, .project-page .next, .project-nav__toc) {
+  transition: opacity var(--sys-motion-duration-long) var(--sys-motion-ease-smooth);
+}
+
+.arrived-next:not(.arrived-ready) :is(.project-header__metadata, .project-page__content, .project-page .next, .project-nav__toc) {
+  opacity: var(--sys-opacity-hidden);
+}
+
 .next {
   display: flex;
   flex-direction: column;
@@ -1273,11 +1426,12 @@ a:focus-visible, button:focus-visible {
 }
 
 .next:hover .mono::after, .next:focus-visible .mono::after, .next.is-reached .mono::after {
-  translate: var(--sys-space-2xs) 0;
+  translate: var(--sys-space-xs) 0;
 }
 
 .next .p-title {
   margin: var(--sys-space-0);
+  font-family: var(--sys-font-family-title);
   color: var(--sys-color-text);
 }
 
@@ -1288,15 +1442,24 @@ a:focus-visible, button:focus-visible {
   overflow: hidden;
 }
 
-.next::before {
+/* two sheets behind the text, each swept in from the left: ::before is the project color on hover, ::after (on top) the
+   paper, used only when the block is clicked */
+.next::before, .next::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--accent-ink);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform var(--sys-motion-duration-long) var(--sys-motion-ease-smooth);
+}
+
+.next::before {
+  background: var(--accent-ink);
+}
+
+.next::after {
+  background: var(--sys-color-background);
 }
 
 .next .mono, .next .p-title {
@@ -1320,8 +1483,42 @@ a:focus-visible, button:focus-visible {
     color: var(--sys-color-background);
   }
 }
+.next:focus-visible {
+  outline-color: var(--sys-color-background);
+  outline-offset: calc(-1 * var(--sys-space-xs));
+}
+
+/* clicked: the block turns into the top of the next page (paper, ink title) while the page is pushed up */
+.project-page .next.is-leaving {
+  border-top-color: var(--sys-color-transparent);
+}
+
+.project-page .next.is-leaving::after {
+  transform: scaleX(1);
+}
+
+.project-page .next.is-leaving .p-title {
+  color: var(--sys-color-text);
+}
+
+.project-page .next.is-leaving .mono {
+  color: var(--sys-color-transparent);
+}
+
+/* the color sheet underneath would show as a hairline at the paper's edge */
+.project-page .next.is-leaving::before {
+  opacity: var(--sys-opacity-hidden);
+  transition: opacity var(--sys-motion-duration-long) var(--sys-motion-ease-smooth);
+}
+
+/* this page's section numbers leave with it; the next page's fade in */
+.project-page:has(.next.is-leaving) .project-nav__toc {
+  opacity: var(--sys-opacity-hidden);
+  transition: opacity var(--sys-motion-duration-long) var(--sys-motion-ease-smooth);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .next::before, .next .mono, .next .p-title {
+  .next::before, .next::after, .next .mono, .next .p-title {
     transition: none;
   }
 }
@@ -1372,7 +1569,7 @@ a:focus-visible, button:focus-visible {
     margin-inline: var(--sys-space-auto);
   }
   .big-quote > img {
-    width: var(--sys-space-8xl);
+    width: var(--comp-goal-icon-art-size);
   }
   .big-quote h3 {
     font-size: var(--sys-font-size-title-sm);
@@ -1417,22 +1614,8 @@ a:focus-visible, button:focus-visible {
     margin-bottom: var(--sys-space-0);
   }
 }
-.figure img, .media-grid img {
+.media-grid img {
   width: 100%;
-}
-
-.zoom-trigger {
-  display: block;
-  width: 100%;
-  padding: var(--sys-space-0);
-  background: var(--sys-color-transparent);
-  border: 0;
-  cursor: zoom-in;
-}
-
-.zoom-trigger img {
-  width: 100%;
-  height: auto;
 }
 
 .media-grid {
@@ -1442,7 +1625,7 @@ a:focus-visible, button:focus-visible {
   align-items: start;
 }
 
-figcaption, .media-caption {
+figcaption {
   font-family: var(--sys-font-family-mono);
   color: var(--sys-color-text-muted);
   font-size: var(--sys-font-size-small);
@@ -1461,15 +1644,6 @@ figcaption, .media-caption {
   border: var(--line-w, 1px) solid var(--sys-color-border);
 }
 
-.media-placeholder {
-  min-height: var(--comp-media-placeholder-min-height);
-  background: var(--sys-color-background-soft);
-  display: grid;
-  place-items: center;
-  padding: var(--sys-space-md);
-  border: var(--line-w, 1px) solid var(--sys-color-border);
-}
-
 .media-aside {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1478,10 +1652,6 @@ figcaption, .media-caption {
 }
 
 /* image on top, text below */
-.media-aside--text {
-  grid-template-columns: 1fr;
-}
-
 /* image with titled entries beside it (design system page): picture left, entries right; stacked on phones by the rule in _lists.scss */
 @media (min-width: 48.0625rem) {
   .media-aside:has(> img + .project-module__content) {
@@ -1489,10 +1659,6 @@ figcaption, .media-caption {
     gap: var(--sys-space-4xl);
   }
 }
-.media-aside article + article {
-  margin-top: var(--sys-space-3xl);
-}
-
 .project-module--image img, .project-module__media img, .media-aside > img {
   width: 100%;
   height: auto;
@@ -1510,13 +1676,6 @@ figcaption, .media-caption {
 
 .project-module--media-aside-text-only {
   grid-template-columns: 1fr;
-}
-
-.project-module__media-caption {
-  font-family: var(--sys-font-family-mono);
-  color: var(--sys-color-text-muted);
-  font-size: var(--sys-font-size-small);
-  line-height: var(--sys-line-height-body);
 }
 
 @media (max-width: 48rem) {
@@ -1576,17 +1735,6 @@ figcaption, .media-caption {
   object-fit: contain;
 }
 
-.goals h3 {
-  font-size: var(--sys-font-size-body-lg);
-  line-height: var(--sys-line-height-body);
-  margin: var(--sys-space-0);
-}
-
-.goals .mono {
-  color: var(--accent-ink);
-  margin-bottom: var(--sys-space-pull-2xs);
-}
-
 /* a single item is not a list: no rule on top; with an icon, icon and text sit side by side */
 .goals:has(> article:only-child) {
   grid-template-columns: minmax(0, 1fr);
@@ -1628,40 +1776,9 @@ figcaption, .media-caption {
   margin-bottom: var(--sys-space-sm);
 }
 
-.project-list {
-  padding-left: var(--sys-space-2xl);
-}
-
-.project-list li + li {
-  margin-top: var(--sys-space-sm);
-}
-
-.project-list li::marker {
-  font-family: var(--sys-font-family-mono);
-  color: var(--accent-ink);
-}
-
 .callout {
   border: var(--line-w, 1px) solid var(--sys-color-border);
   padding: var(--sys-space-xl);
-}
-
-.text-link {
-  color: var(--accent-ink);
-  text-decoration: underline;
-  text-underline-offset: var(--comp-text-link-underline-offset);
-}
-
-.process-flow, .method-list {
-  list-style: none;
-}
-
-.process-flow li, .method-list li {
-  display: grid;
-  grid-template-columns: var(--sys-space-3xl) minmax(0, 1fr);
-  gap: var(--sys-space-md);
-  border-top: var(--line-w, 1px) solid var(--sys-color-border);
-  padding: var(--sys-space-xl) var(--sys-space-0);
 }
 
 @media (max-width: 48rem) {
@@ -1696,9 +1813,6 @@ figcaption, .media-caption {
     max-width: calc(var(--goal-icon) * var(--comp-goal-icon-fill));
     max-height: calc(var(--goal-icon) * var(--comp-goal-icon-fill));
   }
-  .goals .mono {
-    margin-bottom: var(--sys-space-0);
-  }
   .goals {
     border-top: 0;
   }
@@ -1724,7 +1838,7 @@ figcaption, .media-caption {
   }
 }
 .project-page .goals .project-module__item-title {
-  font-size: var(--sys-font-size-body-lg);
+  font-size: var(--sys-font-size-title-xs);
   line-height: var(--sys-line-height-body);
 }
 
@@ -1735,10 +1849,10 @@ figcaption, .media-caption {
 }
 
 .project-module__list {
-  padding-left: var(--sys-space-2xl);
+  padding-left: var(--sys-space-xl);
   color: var(--sys-color-text-muted);
   font-size: var(--sys-font-size-body);
-  line-height: var(--sys-line-height-relaxed);
+  line-height: var(--sys-line-height-body);
 }
 
 .project-module__list li + li {
@@ -1748,30 +1862,6 @@ figcaption, .media-caption {
 .project-module__list li::marker {
   font-family: var(--sys-font-family-mono);
   color: var(--accent-ink);
-}
-
-.project-module--process-flow ol, .project-module--method-list {
-  list-style: none;
-  padding: var(--sys-space-0);
-}
-
-.project-module__process-step, .project-module__method-item {
-  border-top: var(--line-w, 1px) solid var(--sys-color-border);
-  padding: var(--sys-space-xl) var(--sys-space-0);
-}
-
-.project-module__process-heading, .project-module__method-item {
-  display: flex;
-  gap: var(--sys-space-md);
-}
-
-.project-module__process-number, .project-module__method-icon {
-  font-family: var(--sys-font-family-mono);
-  color: var(--accent-ink);
-}
-
-.project-module__process-description, .project-module__method-text {
-  color: var(--sys-color-text-muted);
 }
 
 .project-page .goals article > .project-module__item-content {
@@ -1790,7 +1880,11 @@ figcaption, .media-caption {
   --accent-ink: var(--sys-color-chapter-kitchen);
 }
 
-.project-page--childcare, .project-page--forest {
+.project-page--childcare {
+  --accent-ink: var(--sys-color-project-sage);
+}
+
+.project-page--forest {
   --accent-ink: var(--sys-color-project-sage);
 }
 
@@ -1798,7 +1892,15 @@ figcaption, .media-caption {
   --accent-ink: var(--sys-color-project-plum);
 }
 
-.project-page--keepwell, .project-page--rfid, .project-page--ba {
+.project-page--keepwell {
+  --accent-ink: var(--sys-color-chapter-about);
+}
+
+.project-page--rfid {
+  --accent-ink: var(--sys-color-chapter-about);
+}
+
+.project-page--ba {
   --accent-ink: var(--sys-color-chapter-about);
 }
 
@@ -1824,9 +1926,9 @@ figcaption, .media-caption {
 
 /* Type roles, big to small: chapter title (h2, 32-40) > sub-heading / statement h3 (24, medium) > card & item titles (18, semibold) > body (16). */
 .project-page .project-module__item-title, .project-module__callout-title {
-  font-size: var(--sys-font-size-body-lg);
+  font-size: var(--sys-font-size-title-xs);
   line-height: var(--sys-line-height-body);
-  font-weight: var(--sys-font-weight-semibold);
+  font-weight: var(--sys-font-weight-medium);
 }
 
 .project-page .project-module__subheading {
@@ -1855,11 +1957,11 @@ figcaption, .media-caption {
 }
 
 .project-module__content:has(> .project-module__entry) {
-  gap: var(--sys-space-2xl);
+  gap: var(--sys-space-xl);
 }
 
 .project-page .project-module__entry .project-module__item-title {
-  font-size: var(--sys-font-size-body-lg);
+  font-size: var(--sys-font-size-title-xs);
   line-height: var(--sys-line-height-body);
 }
 

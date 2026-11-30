@@ -1,3 +1,5 @@
+@use '../../style/project-colors' as *;
+
 // The layout follows the width of the list, not of the window (the home page's side bars narrow it), so the list
 // that holds the cards is the query container.
 // ProjectCard: a case study on the Work list. Number, then copy, then the cover; the cover drops below the copy
@@ -27,10 +29,10 @@
 }
 
 .project-card__number {
-  font-family: var(--sys-font-family-mono);
+  font-family: var(--sys-font-family-body); // big figures are never condensed
   font-size: var(--sys-font-size-section-number);
   line-height: var(--sys-line-height-tight);
-  letter-spacing: var(--sys-letter-spacing-tightest);
+  letter-spacing: var(--sys-letter-spacing-display);
   color: var(--accent-ink);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -53,6 +55,7 @@
 }
 
 .project-card__title {
+  font-family: var(--sys-font-family-title);
   font-weight: var(--sys-font-weight-medium);
   font-size: var(--sys-font-size-title-lg);
   line-height: var(--sys-line-height-tight);
@@ -64,7 +67,7 @@
 .project-card__description {
   color: var(--sys-color-text-muted);
   font-size: var(--sys-font-size-small);
-  line-height: var(--sys-line-height-relaxed);
+  line-height: var(--sys-line-height-body);
 }
 
 .project-card__links {
@@ -77,8 +80,6 @@
   aspect-ratio: 504 / 378;
   overflow: hidden;
   background: var(--sys-color-background);
-
-  &:has(> img) { box-shadow: var(--comp-shadow-offset-work); }
 
   img {
     width: 100%;
@@ -93,6 +94,101 @@
     --sys-color-focus: var(--accent-ink);
     --sys-space-xs: var(--sys-space-3xs);
   }
+}
+
+// Hover / keyboard focus, as on the project pages' "Next project": the project's own color sweeps in from the left,
+// the text turns to paper and the drawn covers are redrawn in paper lines on that color.
+.project-card {
+  isolation: isolate;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--project-ink, var(--accent-ink));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--sys-motion-duration-long) var(--sys-motion-ease-smooth);
+  }
+}
+
+@each $slug, $color in $project-colors {
+  .project-card[data-project='#{$slug}'] { --project-ink: #{$color}; }
+}
+
+.project-card :is(.project-card__number, .project-card__tags, .project-card__title, .project-card__description, .button),
+.project-card__cover {
+  transition-property: color, background-color, border-color;
+  transition-duration: var(--sys-motion-duration-long);
+  transition-timing-function: var(--sys-motion-ease-smooth);
+}
+
+// Drawn covers: their faces hide the lines behind them and are paper, so they read as unfilled. The filled version is a
+// second copy of the drawing that components/HairlineCover uncovers along the edge of the sweep.
+.project-card__cover:has(hairline-cover) { background: var(--sys-color-transparent); }
+.project-card hairline-cover { --hairline-plate: var(--sys-color-background); }
+
+@mixin filled {
+  &::before { transform: scaleX(1); }
+
+  :is(.project-card__number, .project-card__tags, .project-card__title, .project-card__description) {
+    color: var(--sys-color-background);
+  }
+
+  .button--outline {
+    --accent-ink: var(--project-ink);
+    background: var(--sys-color-background);
+    border-color: var(--sys-color-background);
+    color: var(--accent-ink);
+  }
+
+  .button--outline:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--sys-color-background) 85%, var(--accent-ink));
+  }
+
+  hairline-cover { --sys-color-focus: var(--sys-color-background); }
+
+  :focus-visible { outline-color: var(--sys-color-background); }
+}
+
+@media (hover: hover) {
+  .project-card:hover { @include filled; }
+}
+
+// Touch screens and phones: no hover, so the card being read fills (utility/scrollFocus.js sets is-focus), and
+// "View project" wears the project's color on the unfilled cards.
+@media (hover: none), (max-width: 48rem) {
+  .project-card .button--outline {
+    background: var(--project-ink, var(--accent-ink));
+    border-color: var(--project-ink, var(--accent-ink));
+  }
+
+  .project-card.is-focus { @include filled; }
+}
+
+.project-card:has(:focus-visible) { @include filled; }
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card::before,
+  .project-card :is(.project-card__number, .project-card__tags, .project-card__title, .project-card__description, .button),
+  .project-card__cover { transition: none; }
+}
+
+// With a mouse on a wide screen the whole card is the link (utility/renderHomePage.js), so "View project" is not shown.
+// It stays in the page for keyboard and screen readers and appears when it has focus.
+@media (hover: hover) and (pointer: fine) and (min-width: 48.001rem) {
+  .project-card { cursor: pointer; }
+
+  .project-card__links > .button:not(:focus-visible) {
+    position: absolute;
+    width: var(--sys-space-hairline);
+    height: var(--sys-space-hairline);
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .project-card__links:not(:has(:focus-visible)) { position: absolute; }
 }
 
 #project-list { container-type: inline-size; }
@@ -113,9 +209,9 @@
   }
 
   .project-card__number {
-    font-size: var(--sys-font-size-display-md);
+    font-size: var(--sys-font-size-display-sm);
     line-height: var(--sys-line-height-tight);
-    letter-spacing: var(--sys-letter-spacing-tightest);
+    letter-spacing: var(--sys-letter-spacing-display);
   }
 
   .project-card__cover {
@@ -139,7 +235,7 @@
   .project-card__number {
     font-size: var(--sys-font-size-display-sm);
     line-height: var(--sys-line-height-tight);
-    letter-spacing: var(--sys-letter-spacing-tighter);
+    letter-spacing: var(--sys-letter-spacing-display);
   }
 
   .project-card__body {
@@ -156,10 +252,5 @@
   .project-card__cover {
     grid-column: auto;
     margin-top: var(--sys-space-xs);
-
-    &:has(> img) {
-      box-shadow: var(--comp-shadow-offset-work-phone);
-      margin-right: var(--sys-space-2xs);
-    }
   }
 }

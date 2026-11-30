@@ -304,5 +304,7 @@
     }
   }
 
-  document.querySelectorAll("[data-zoom-image]").forEach((image) => new Viewer(image));
+  const wire = () => document.querySelectorAll("[data-zoom-image]").forEach((image) => new Viewer(image));
+  wire();
+  document.addEventListener("portfolio:page-enter", wire);
 })();

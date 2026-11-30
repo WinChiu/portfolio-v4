@@ -1,15 +1,18 @@
-// Hero portrait: a card lying on a table that can be picked up, swung round and tossed. It is a flat rigid body with a
-// height above the table: held off-centre it swings round the held point as that point speeds up or slows down; let go,
-// it flies (the harder the throw, the higher and longer), keeping its speed and spin, falls under gravity, and once it
-// lands friction stops it quickly. Hitting an edge of the screen area the hero fills (the chapter bars count as walls)
-// bounces it and changes both. Close to where it came from (the dashed outline) it snaps back into place. While off
-// the table it casts a solid shadow as far away as it is high, lit from the top left at 45 degrees however it is turned.
-// Mouse and pen only: on touch screens a swipe has to scroll the page. With reduced motion it can only be moved: no
-// turning and no throw.
+// Photo cards lying on a table that can be picked up, swung round and tossed: the hero portrait and the Life cards.
+// Each is a flat rigid body with a height above the table: held off-centre it swings round the held point as that point
+// speeds up or slows down; let go, it flies (the harder the throw, the higher and longer), keeping its speed and spin,
+// falls under gravity, and once it lands friction stops it quickly. Hitting an edge of its area bounces it and changes
+// both (the hero: the screen area it fills; Life: the section on screen). Close to where it came from (the dashed
+// outline) it snaps back into place. While off the table its soft shadow falls as far away as it is high, lit from the
+// top left at 45 degrees however it is turned. Mouse and pen only: on touch screens a swipe has to scroll the page.
+// With reduced motion it can only be moved: no turning and no throw. Positions are screen coordinates measured from the
+// outline, so they hold while the page or the Life strip scrolls.
 (() => {
-  const hero = document.querySelector('.hero');
-  const card = hero?.querySelector('.photo-card--portrait');
-  if (!card) return;
+  // the card picked up last lies on top: each pick-up takes the next layer, starting above any merely hovered card
+  let layer = 10; // --sys-z-sticky
+
+  // area() gives the walls as a screen rectangle; rest is the angle the card lies at, in degrees
+  function throwable(card, { area, rest, changed }) {
 
   const SPOT_INSET = 6; // px the outline sits inside the card's edge
   // A dashed outline lies where the card came from, a little smaller than it, so the card covers it while it is home.
@@ -18,36 +21,30 @@
   spot.setAttribute('aria-hidden', 'true');
   // drawn as SVG: a CSS dashed border cannot set the length of its dashes
   spot.innerHTML = '<svg><rect width="100%" height="100%"/></svg>';
-  card.before(spot);
-  // a handwritten nudge next to it (shown only where it can be dragged, see _photoCard.scss)
-  const hint = document.createElement('p');
-  hint.className = 'photo-card__hint';
-  hint.setAttribute('aria-hidden', 'true');
-  hint.textContent = 'Drag & Throw!';
-  card.before(hint);
-  // above the card's right half; beside it when there is no room above
-  function placeHint() {
-    const gap = 12;
-    const above = card.offsetTop - hint.offsetHeight - gap;
-    const beside = card.offsetLeft + card.offsetWidth + gap;
-    const fitsBeside = above < 0 && beside + hint.offsetWidth <= hero.clientWidth;
-    const left = fitsBeside ? beside : card.offsetLeft + card.offsetWidth - hint.offsetWidth * 0.8;
-    hint.style.left = `${Math.max(0, Math.min(hero.clientWidth - hint.offsetWidth, left))}px`;
-    hint.style.top = `${fitsBeside ? card.offsetTop + gap : Math.max(0, above)}px`;
+  // a Life card leaves its note written where it lay
+  const note = card.querySelector('.photo-card__note');
+  if (note) {
+    const left = document.createElement('p');
+    left.className = 'photo-card__spot-note';
+    left.textContent = note.textContent.trim();
+    spot.append(left);
   }
+  card.before(spot);
+  spot.style.transform = `rotate(${rest}deg)`;
+  card.classList.add('photo-card--throwable');
+  card.style.setProperty('--rest', `${rest}deg`);
   const place = () => Object.assign(spot.style, {
     left: `${card.offsetLeft + SPOT_INSET}px`,
     top: `${card.offsetTop + SPOT_INSET}px`,
     width: `${card.offsetWidth - SPOT_INSET * 2}px`,
     height: `${card.offsetHeight - SPOT_INSET * 2}px`,
   });
-  const resized = new ResizeObserver(() => { place(); placeHint(); });
-  document.fonts?.ready.then(placeHint);
+  const resized = new ResizeObserver(place);
   resized.observe(card);
-  resized.observe(hero);
+  if (card.offsetParent) resized.observe(card.offsetParent); // neighbours changing size move the card too
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const REST_ANGLE = (5 * Math.PI) / 180; // the tilt set in components/PhotoCard/_photoCard.scss
+  const REST_ANGLE = (rest * Math.PI) / 180;
   const FOLLOW = 900; // how tightly the held point tracks the pointer
   const HELD_SPIN_DRAG = 3.5; // per second: how fast swinging dies down in the hand
   const AIR_DRAG = 0.5; // per second, in the air: speed and spin carry almost unchanged
@@ -74,6 +71,7 @@
   // while held: the held point in the card's own directions, and that point's smoothed position and velocity
   let held = null;
   let snapping = false;
+  let returning = false; // called back from anywhere: the walls do not stop it on the way
   const raised = { by: 0 }; // 0 to 1: how far the mouse or pen over the card has picked it up
   let frame = 0;
   let last = 0;
@@ -82,27 +80,28 @@
     x: x * Math.cos(angle) - y * Math.sin(angle),
     y: x * Math.sin(angle) + y * Math.cos(angle),
   });
-  const home = () => ({ x: card.offsetLeft + card.offsetWidth / 2, y: card.offsetTop + card.offsetHeight / 2 });
-  const inertia = () => (card.offsetWidth ** 2 + card.offsetHeight ** 2) / 12; // per unit of mass
-  const local = (clientX, clientY) => {
-    const box = hero.getBoundingClientRect();
-    return { x: clientX - box.left, y: clientY - box.top };
+  // the middle of the outline, on screen: where the card's middle is when it is home
+  const home = () => {
+    const box = spot.getBoundingClientRect();
+    return { x: box.left + box.width / 2, y: box.top + box.height / 2 };
   };
+  const inertia = () => (card.offsetWidth ** 2 + card.offsetHeight ** 2) / 12; // per unit of mass
 
-  // Keeps the four corners inside the hero. A moving card gets an impulse at the corner that hit, so a glancing or
+  // Keeps the four corners inside the area. A moving card gets an impulse at the corner that hit, so a glancing or
   // off-centre hit changes its spin as well as its direction.
   function walls() {
     const origin = home();
+    const bounds = area();
     const halfW = card.offsetWidth / 2;
     const halfH = card.offsetHeight / 2;
     const corners = () => [[-halfW, -halfH], [halfW, -halfH], [halfW, halfH], [-halfW, halfH]]
       .map(([x, y]) => turn(x, y, state.angle));
     // inward normal of each edge and how far a point at (x, y) is past it
     [
-      { nx: 1, ny: 0, past: (x) => -x },
-      { nx: -1, ny: 0, past: (x) => x - hero.clientWidth },
-      { nx: 0, ny: 1, past: (x, y) => -y },
-      { nx: 0, ny: -1, past: (x, y) => y - hero.clientHeight },
+      { nx: 1, ny: 0, past: (x) => bounds.left - x },
+      { nx: -1, ny: 0, past: (x) => x - bounds.right },
+      { nx: 0, ny: 1, past: (x, y) => bounds.top - y },
+      { nx: 0, ny: -1, past: (x, y) => y - bounds.bottom },
     ].forEach(({ nx, ny, past }) => {
       let deepest = 0;
       let contact = null;
@@ -148,6 +147,7 @@
     card.style.setProperty('--shadow-x', `${shadow.x.toFixed(2)}px`);
     card.style.setProperty('--shadow-y', `${shadow.y.toFixed(2)}px`);
     card.classList.toggle('is-up', height > 0);
+    changed?.();
   }
 
   // One small time step of the card in the hand: the held point chases the pointer, and the card, which has its weight
@@ -215,6 +215,7 @@
   function snapped() {
     Object.assign(state, { x: 0, y: 0, vx: 0, vy: 0, angle: REST_ANGLE, spin: 0, z: 0, vz: 0 });
     snapping = false;
+    returning = false;
   }
 
   function step(now) {
@@ -228,7 +229,9 @@
         fly(elapsed / parts);
         snapping = !reduced.matches && nearHome() && Math.hypot(state.vx, state.vy) < SNAP_SPEED;
       }
-      walls();
+      // the outline may reach past an edge: a card that is snapping to it (or held or sliding close enough to) goes there
+      const docking = snapping || (nearHome() && (held || Math.hypot(state.vx, state.vy) < SNAP_SPEED));
+      if (!returning && !docking) walls();
     }
     if (snapping && Math.hypot(state.x, state.y) < 0.5 && Math.abs(restAngle() - state.angle) < 0.005
       && Math.hypot(state.vx, state.vy) < 5) snapped();
@@ -249,7 +252,7 @@
   // Under the pointer it is picked up a little: the card eases up and to the left, away from the light, and its shadow
   // opens up to the lower right.
   const hover = (over) => (event) => {
-    if (event.pointerType === 'touch') return;
+    if (event.pointerType === 'touch' || !card.classList.contains('photo-card--throwable')) return;
     const to = over ? 1 : 0;
     if (!window.gsap || reduced.matches) {
       raised.by = to;
@@ -260,12 +263,15 @@
   card.addEventListener('pointerleave', hover(false));
 
   card.addEventListener('pointerdown', (event) => {
-    if (event.button > 0 || event.pointerType === 'touch') return;
+    if (event.button > 0 || event.pointerType === 'touch' || !card.classList.contains('photo-card--throwable')) return;
     event.preventDefault();
     card.setPointerCapture(event.pointerId);
+    layer += 1;
+    card.style.zIndex = layer;
     place();
     snapping = false;
-    const point = local(event.clientX, event.clientY);
+    returning = false;
+    const point = { x: event.clientX, y: event.clientY };
     const origin = home();
     const grip = turn(point.x - origin.x - state.x, point.y - origin.y - state.y, -state.angle);
     held = {
@@ -287,7 +293,7 @@
   });
   card.addEventListener('pointermove', (event) => {
     if (!held || event.pointerId !== held.id) return;
-    const point = local(event.clientX, event.clientY);
+    const point = { x: event.clientX, y: event.clientY };
     held.targetX = point.x;
     held.targetY = point.y;
   });
@@ -314,10 +320,137 @@
   card.addEventListener('pointercancel', release);
   card.addEventListener('lostpointercapture', release);
 
+  // The Life strip slides sideways under the table: a card that has been moved off its outline stays where it is on screen.
+  if (note) {
+    let lastX = null;
+    const stay = () => {
+      const hidden = document.body.classList.contains('is-paged') && !card.closest('section').classList.contains('is-current');
+      if (held || snapping || hidden || Math.abs(state.x) + Math.abs(state.y) < 0.5) {
+        lastX = null;
+        return;
+      }
+      const x = home().x;
+      if (lastX !== null && x !== lastX) {
+        state.x -= x - lastX;
+        paint();
+      }
+      lastX = x;
+    };
+    if (window.gsap) window.gsap.ticker.add(stay); // after the strip has been moved for this frame
+    else card.closest('.life__viewport').addEventListener('scroll', stay, { passive: true });
+  }
+
+  const away = () => Math.abs(state.x) + Math.abs(state.y) > 0.5;
+  // back to its outline: pulled there as when dropped close to it, or at once
+  function recall(atOnce) {
+    if (held || !away()) return;
+    if (atOnce || reduced.matches) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      snapped();
+      state.z = 0;
+      card.style.zIndex = '';
+      paint();
+      return;
+    }
+    returning = true;
+    snapping = true;
+    run();
+  }
+
   // a smaller window must not leave the card outside it
   window.addEventListener('resize', () => {
-    if (!card.style.getPropertyValue('--dx')) return;
+    if (!card.style.getPropertyValue('--dx') || !away()) return; // a card at home stays there, on screen or not
     walls();
     paint();
   });
+
+  return { away, recall };
+  }
+
+  const hero = document.querySelector('.hero');
+  const portrait = hero?.querySelector('.photo-card--portrait');
+  if (portrait) {
+    throwable(portrait, { area: () => hero.getBoundingClientRect(), rest: 5 });
+    // a handwritten nudge next to it (shown only where it can be dragged, see _photoCard.scss)
+    const hint = document.createElement('p');
+    hint.className = 'photo-card__hint';
+    hint.setAttribute('aria-hidden', 'true');
+    hint.textContent = 'Drag & Throw!';
+    portrait.before(hint);
+    // above the card's right half; beside it when there is no room above
+    const placeHint = () => {
+      const gap = 12;
+      const above = portrait.offsetTop - hint.offsetHeight - gap;
+      const beside = portrait.offsetLeft + portrait.offsetWidth + gap;
+      const fitsBeside = above < 0 && beside + hint.offsetWidth <= hero.clientWidth;
+      const left = fitsBeside ? beside : portrait.offsetLeft + portrait.offsetWidth - hint.offsetWidth * 0.8;
+      hint.style.left = `${Math.max(0, Math.min(hero.clientWidth - hint.offsetWidth, left))}px`;
+      hint.style.top = `${fitsBeside ? portrait.offsetTop + gap : Math.max(0, above)}px`;
+    };
+    const watch = new ResizeObserver(placeHint);
+    document.fonts?.ready.then(placeHint);
+    watch.observe(portrait);
+    watch.observe(hero);
+  }
+
+  const life = document.querySelector('.section--life');
+  const viewport = life?.querySelector('.life__viewport');
+  // not on phones: there the strip is only swiped (no dragging, no outlines)
+  const roomy = window.matchMedia('(min-width: 48.0625rem)');
+  function setupLife() {
+    // the part of the section on screen; while the strip scrolls by itself it clips, so the strip's box is the limit
+    const lifeArea = () => {
+      const section = life.getBoundingClientRect();
+      const box = getComputedStyle(viewport).overflowX === 'visible' ? section : viewport.getBoundingClientRect();
+      return {
+        left: Math.max(box.left, section.left),
+        right: Math.min(box.right, section.right),
+        top: Math.max(box.top, 0),
+        bottom: Math.min(box.bottom, window.innerHeight),
+      };
+    };
+    // "Tidy up", handwritten beside the title like the hero's nudge: only there while some card is off its outline
+    const head = life.querySelector('.life__head');
+    const title = life.querySelector('.life__title');
+    const tidy = document.createElement('button');
+    tidy.type = 'button';
+    tidy.className = 'life__tidy';
+    tidy.textContent = document.documentElement.lang === 'zh' ? '收一收 ↺' : 'Tidy up ↺';
+    tidy.hidden = true;
+    head.append(tidy);
+
+    const cards = [];
+    const show = () => {
+      const messy = cards.some((card) => card.away());
+      if (tidy.hidden !== !messy) tidy.hidden = !messy;
+      if (!messy) return;
+      const words = document.createRange(); // the title's box spans the page; its letters do not
+      words.selectNodeContents(title);
+      tidy.style.left = `${words.getBoundingClientRect().right - head.getBoundingClientRect().left}px`;
+      tidy.style.top = `${title.offsetTop + title.offsetHeight / 2}px`;
+    };
+    life.querySelectorAll('.photo-card--strip').forEach((card, index) => {
+      // the tilts set in _photoCard.scss
+      cards.push(throwable(card, { area: lifeArea, rest: index % 2 ? -1.5 : 1.5, changed: () => cards.length && show() }));
+    });
+    // one after another, as if gathering them off the table
+    tidy.addEventListener('click', () => {
+      cards.filter((card) => card.away()).forEach((card, index) => setTimeout(() => card.recall(), index * 90));
+    });
+    // leaving Life tidies up quietly
+    document.addEventListener('home:page', () => {
+      if (!life.classList.contains('is-current')) cards.forEach((card) => card.recall(true));
+    });
+    // a window narrowed to phone width puts everything back and turns the dragging off
+    roomy.addEventListener('change', () => {
+      if (!roomy.matches) cards.forEach((card) => card.recall(true));
+      life.querySelectorAll('.photo-card--strip').forEach((card) => card.classList.toggle('photo-card--throwable', roomy.matches));
+    });
+  }
+
+  if (viewport) {
+    if (roomy.matches) setupLife();
+    else roomy.addEventListener('change', setupLife, { once: true });
+  }
 })();

@@ -22,8 +22,8 @@ Do not repeat inside case studies.
 
 - `--sys-color-text`
 - `--comp-hero-accent`
-- `--sys-font-size-hero`
-- `--sys-font-size-body-lg`
+- `--sys-font-size-chapter`
+- `--sys-font-size-title-xs`
 - `--sys-space-*`
 - `--comp-hero-portrait-width`
 - `--comp-hero-copy-width`
@@ -51,4 +51,3 @@ CSS section `.section--main` with `.hero__big` and `.hero__text`; the entrance i
 ## 8. Cross-references
 
 - [Main Navigation](./main-navigation.md)
-- [Work Switcher](./work-switcher.md)

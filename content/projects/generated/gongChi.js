@@ -102,12 +102,6 @@ const project = {
                 className: 'project-module__text',
                 html: "This website is specifically designed for touchscreens, and to\n                                                                                                      ensure a good user experience, it is designed with a resolution of\n                                                                                                      1366x768 to avoid making the interactive areas too small for easy\n                                                                                                      operation. If using a computer, please simulate touch mode using\n                                                                                                      Chrome's Developer Tools.",
               },
-              {
-                type: 'button',
-                href: 'https://ntust-music-project.onrender.com',
-                target: '_blank',
-                label: 'View Website',
-              },
             ],
           },
           {
@@ -176,12 +170,6 @@ const project = {
                 type: 'paragraph',
                 className: 'project-module__text',
                 html: '因本網站專為觸控式螢幕做設計，且為保持使用者良好的體驗，僅以\n                                                                                                      1366*768 做設計，以避操作操作區過小造成使用者操作上的不便。\n                                                                                                      若以電腦操作，請以 chrome 開發者工具中模擬觸控模式進行操作。',
-              },
-              {
-                type: 'button',
-                href: 'https://ntust-music-project.onrender.com',
-                target: '_blank',
-                label: '網站連結',
               },
             ],
           },

@@ -36,21 +36,24 @@
         lang,
         type: project.type,
         projectUrl: project.projectUrl,
-        siteUrl: project.siteUrl,
       }))
       .join('\n');
   }
+
+  // every experience row opens the LinkedIn profile
+  const LINKEDIN = 'https://www.linkedin.com/in/wei-chen-win-chiu/';
 
   function renderJobs(jobs) {
     return jobs
       .map((job) => {
         const pastClass = job.isPast ? ' block__jobDescription--past' : '';
         return `
-            <div class="block__jobDescription${pastClass}">
+            <a class="block__jobDescription${pastClass}" href="${LINKEDIN}" target="_blank" rel="noopener noreferrer">
               <p class="job__title block__jobDescription--title">${job.title}</p>
               <div class="block__jobDescription--dotLine"></div>
               <p class="job__company block__jobDescription--company">${job.company}</p>
-            </div>`;
+              <svg class="job__in" viewBox="-21 -21 42 42" aria-hidden="true"><rect x="-21" y="-21" width="42" height="42" rx="7"/><circle cx="-9" cy="-9.5" r="3.6"/><path class="job__in-stem" d="M-9-3.5v16" pathLength="1"/><path class="job__in-n" d="M0 12.5V-3.5M0 2C1-5 12-6 12 3V12.5" pathLength="1"/></svg>
+            </a>`;
       })
       .join('\n');
   }
@@ -145,6 +148,7 @@
   document.body.classList.add('home-page');
   root.innerHTML = `
     <main id="top">
+      <a class="home-bar" href="#top"><span aria-hidden="true">00</span><span>${lang === 'zh' ? '首頁' : 'Home'}</span></a>
       <section class="hero section--main">
         ${UI.PhotoCard({ variant: 'portrait', src: resolveAssetPath(content.hero.imageSrc), alt: content.hero.imageAlt, caption: content.hero.caption })}
         <div class="hero__text">
@@ -177,7 +181,16 @@
     </main>
   `;
 
-  root
-    .querySelectorAll('.block__descriptionLink')
-    .forEach((link) => link.classList.add('ui-link'));
+  // With a mouse on a wide screen a click anywhere on a project card follows its "View project" link
+  // (components/ProjectCard/_projectCard.scss hides that button there).
+  const wholeCard = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 48.001rem)');
+  function openCard(event) {
+    if (!wholeCard.matches || event.button > 1 || event.target.closest('a, button')) return;
+    const link = event.target.closest('.project-card')?.querySelector('.project-card__links a');
+    if (!link || String(window.getSelection())) return;
+    if (event.button === 1 || event.ctrlKey || event.metaKey || event.shiftKey) window.open(link.href, '_blank', 'noopener');
+    else link.click();
+  }
+  document.addEventListener('click', openCard);
+  document.addEventListener('auxclick', openCard);
 })();

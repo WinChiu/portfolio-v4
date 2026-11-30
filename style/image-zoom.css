@@ -12,7 +12,7 @@
 	z-index: var(--sys-z-zoom-backdrop);
 	background-color: var(--sys-color-scrim);
 	opacity: 0;
-	transition: var(--sys-transition-zoom-opacity);
+	transition: opacity var(--sys-motion-duration-standard) var(--sys-motion-ease-smooth);
 	pointer-events: none;
 	touch-action: none;
 	overscroll-behavior: contain;
@@ -59,7 +59,7 @@
 	cursor: pointer;
 	opacity: 0;
 	pointer-events: none;
-	transition: opacity var(--sys-motion-duration-fast) var(--sys-motion-ease-standard);
+	transition: opacity var(--sys-motion-duration-fast) var(--sys-motion-ease-smooth);
 }
 
 [data-zoom-close='active'] {

@@ -56,7 +56,10 @@ function renderHomePage(lang) {
     <!-- paper colour before any stylesheet or script has arrived, so moving between pages never flashes white;
          keep in step with the page background token (style/tokens.css) -->
     <meta name="color-scheme" content="light" />
-    <style>html, body, .ui-loader { background: #fbfbf6; } .ui-loader { position: fixed; inset: 0; z-index: 9999; }</style>
+    <!-- a mouse visitor arriving from another page keeps the custom cursor (components/Cursor) from the first paint -->
+    <style>html.has-cursor, html.has-cursor * { cursor: none !important; }</style>
+    <script>try { if (sessionStorage.getItem('portfolio:cursor')) document.documentElement.classList.add('has-cursor'); } catch (error) {}</script>
+    <style>html, body, .ui-loader { background: #fbfbf6; } .ui-loader { position: fixed; inset: 0; z-index: 9999; } .first-paint { position: fixed; top: 0; left: 0; color: #fbfbf6; pointer-events: none; user-select: none; }</style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta property="og:url" content="https://winchiuwc.com" />
     <meta property="og:image" content="https://i.imgur.com/boUdes1.jpg" />
@@ -68,10 +71,20 @@ function renderHomePage(lang) {
     />
     <title>Win's Portfolio</title>
     <link rel="icon" href="./img/favicon.ico" type="image/x-icon" />
-    <link rel="stylesheet" href="${withVersion('style/style.css')}" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <script type="module" src="${withVersion('./components/components.js')}"></script>
+  </head>
+  <body>
+    <!-- Loading Mask -->
+    <div class="ui-loader loading-mask"></div>
+    <!-- one letter in the paper colour: only a page with something "contentful" on it is shown early -->
+    <span class="first-paint" aria-hidden="true">.</span>
+    <!-- Stylesheets and scripts sit here, after the sheet of paper, on purpose: the browser can then paint the paper at
+         once. With them in the head nothing is painted until they have arrived, and browsers that do not hold the last
+         page meanwhile (Vivaldi) blink their own background. Keep the head free of blocking files. -->
+    <link rel="stylesheet" href="${withVersion('style/style.css')}" />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Serif+Display:ital@0;1&family=Caveat:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
@@ -81,11 +94,6 @@ function renderHomePage(lang) {
     <script src="./utility/SplitText.min.js"></script>
     <script src="./utility/lenis.min.js"></script>
     <script src="${withVersion('./utility/smoothScroll.js')}"></script>
-    <script type="module" src="${withVersion('./components/components.js')}"></script>
-  </head>
-  <body>
-    <!-- Loading Mask -->
-    <div class="ui-loader loading-mask"></div>
     <div id="home-page-root"></div>
     <script src="${withVersion('components/escape.js')}"></script>
     <script src="${withVersion('components/Leader/leader.js')}"></script>
@@ -97,11 +105,14 @@ function renderHomePage(lang) {
     <script src="${withVersion('content/kitchenMenuData.js')}"></script>
     <script src="${withVersion('content/homeContent.js')}"></script>
     <script src="${withVersion('utility/renderHomePage.js')}"></script>
+    <script src="${withVersion('utility/slideFill.js')}"></script>
     <script src="${withVersion('utility/kitchenMenu.js')}"></script>
     <script src="${withVersion('utility/lifeStrip.js')}"></script>
     <script src="${withVersion('utility/landingPageAnimation.js')}"></script>
     <script src="${withVersion('utility/homeNavigation.js')}"></script>
     <script src="${withVersion('utility/heroPortrait.js')}"></script>
+    <script src="${withVersion('utility/scrollFocus.js')}"></script>
+    <script src="${withVersion('components/Cursor/cursor.js')}"></script>
     <script src="${withVersion('utility/loadingPage.js')}"></script>
   </body>
 </html>

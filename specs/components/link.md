@@ -8,43 +8,40 @@
 
 ## 2. Overview
 
-Use for navigation to another location or resource.
+Use for a linked paragraph inside a case study.
 
 Do not use a link for an action that does not navigate.
 
 ## 3. Anatomy
 
 - Anchor
-- Label
-- Optional icon
+- Paragraph
 
 ## 4. Tokens used
 
-- `--sys-color-link`
-- `--sys-color-link-hover`
-- `--sys-color-focus`
-- `--sys-motion-duration-fast`
+- `--sys-font-size-body`
+- `--sys-line-height-body`
 
 ## 5. Props/API
 
-Use `.ui-link`; add `.ui-link--nav` for navigation chrome and `.is-active` for the current destination.
+Content item type `linkParagraph`. `.ui-link` takes the project ink (`style/work/_theme.scss`).
 
 ## 6. States
 
-- Default: link color
-- Hover: stronger link color
-- Active: current destination or activation
-- Focus: tokenized focus outline
-- Disabled: omit the href and use a non-link element
+- Default: project ink
+- Hover: no custom change
+- Active: browser default
+- Focus: browser default outline
+- Disabled: omit the href
 - Error: empty destinations are invalid
 
 ## 7. Code example
 
 ```html
-<a class="ui-link" href="/work">Work</a>
+<a class="ui-link" href="https://example.com"><p class="project-module__text body">Read the reflection</p></a>
 ```
 
 ## 8. Cross-references
 
 - [Button](./button.md)
-- [Main Navigation](./main-navigation.md)
+- [Project Module](./project-module.md)

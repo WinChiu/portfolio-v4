@@ -14,8 +14,9 @@ Do not use for short in-page actions.
 
 ## 3. Anatomy
 
-- Full-page mask
-- Lottie indicator
+- Full-page sheet
+- Percentage counter
+- Labels
 
 ## 4. Tokens used
 
@@ -40,7 +41,7 @@ Use `.ui-loader` with the legacy page-specific class; add `.is-hidden` after rea
 ## 7. Code example
 
 ```html
-<div class="ui-loader page-loader"><dotlottie-wc aria-label="Loading"></dotlottie-wc></div>
+<div class="ui-loader page-loader"></div>
 ```
 
 ## 8. Cross-references

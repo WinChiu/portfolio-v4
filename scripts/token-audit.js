@@ -20,9 +20,9 @@ const tokenSuggestions = new Map([
   ['#b74343', '--color-interactive'], ['#4f4b43', '--color-surface-inverse'],
   ['#f5dead', '--color-highlight'], ['#ffffff', '--color-text-inverse'],
   ['#cabd8a', '--color-interactive-hover'], ['#fbfbf6', '--color-background'],
-  ['#555', '--color-text-strong'], ['400ms', '--motion-duration-slow'],
+  ['#555', '--color-text-strong'], ['400ms', '--motion-duration-standard'],
   ['0.2s', '--motion-duration-fast'],
-  ['0.3s', '--motion-duration-standard'], ['0.4s', '--motion-duration-slow'],
+  ['0.3s', '--motion-duration-standard'], ['0.4s', '--motion-duration-standard'],
   ['1s', '--motion-duration-loading'], ['1.5s', '--motion-duration-entrance'],
 ]);
 
@@ -43,7 +43,7 @@ const categorySuggestions = {
   'font sizes': new Map([
     ['0.75rem', '--font-size-caption'], ['0.8rem', '--font-size-small'], ['0.875rem', '--font-size-small'],
     ['0.9rem', '--font-size-small'], ['0.95rem', '--font-size-body'], ['1rem', '--font-size-body'],
-    ['1.05rem', '--font-size-body'], ['1.125rem', '--font-size-body-lg'], ['1.2', '--font-size-label'],
+    ['1.05rem', '--font-size-body'], ['1.125rem', '--font-size-title-xs'], ['1.2', '--font-size-label'],
     ['1.2rem', '--font-size-label'], ['1.25rem', '--font-size-label'], ['1.375rem', '--font-size-title-sm'],
     ['1.5rem', '--font-size-title-sm'], ['1.75rem', '--font-size-title-md'], ['1.875rem', '--font-size-title-md'],
     ['2rem', '--font-size-title-lg'], ['2.25rem', '--font-size-title-lg'], ['2.5rem', '--font-size-heading'],
@@ -53,8 +53,8 @@ const categorySuggestions = {
   ]),
   'font weights': new Map([
     ['300', '--font-weight-light'], ['400', '--font-weight-regular'], ['normal', '--font-weight-regular'],
-    ['500', '--font-weight-medium'], ['600', '--font-weight-semibold'], ['700', '--font-weight-bold'],
-    ['bold', '--font-weight-bold'], ['inherit', '--font-weight-inherit'],
+    ['500', '--font-weight-medium'], ['600', '--font-weight-medium'], ['700', '--font-weight-medium'],
+    ['bold', '--font-weight-medium'], ['inherit', '--font-weight-inherit'],
   ]),
   'border radii': new Map([
     ['0', '--radius-none'], ['0.125rem', '--radius-xs'], ['0.25rem', '--radius-sm'],

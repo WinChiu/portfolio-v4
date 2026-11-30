@@ -1,15 +1,14 @@
 // Home page / chapters
 
 .chapter__title {
-  font-family: var(--sys-font-family-display);
+  font-family: var(--sys-font-family-title-heavy);
   font-weight: var(--sys-font-weight-regular);
   font-size: var(--sys-font-size-chapter); 
   line-height: var(--sys-line-height-tight);                    
   letter-spacing: var(--sys-letter-spacing-display);             
   color: var(--accent-ink);
 }
-.work .chapter__title { padding: var(--comp-chapter-title-padding-top) var(--gutter) var(--sys-space-0); margin-left: var(--sys-space-pull-sm); margin-bottom: var(--sys-space-xl); }
-@media (max-width: 48rem) {
-  .work .chapter__title { margin-left: var(--sys-space-pull-xs); padding-top: var(--sys-space-xl); margin-bottom: var(--sys-space-md); }
-}
 .chapter { position: relative; }
+@media (max-width: 48rem) {
+  .chapter__title { font-size: min(var(--sys-font-size-chapter), var(--comp-chapter-title-fit-phone)); }
+}

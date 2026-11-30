@@ -9,6 +9,7 @@
   const bars = [...document.querySelectorAll('.chapter-bar')];
   const pages = [document.querySelector('.hero'), ...bars.map((bar) => document.querySelector(bar.getAttribute('href')))];
   if (!bars.length || pages.some((page) => !page)) return;
+  const home = document.querySelector('.home-bar'); // "00": back to the hero
 
   if (window.lenis) window.lenis.options.lerp = 0.2; // the default 0.1 takes long to settle
   const body = document.body;
@@ -40,12 +41,34 @@
     window.scrollTo({ top, behavior: 'instant' });
   };
 
+  // Narrow screens save height: one bar at the top (the page on screen) and one at the bottom (the next one). The rest
+  // lie stacked under those two (style/home/_nav.scss reads --slot-z and is-ahead), so a turning page leaves the right
+  // bar showing behind the one that moves; a covered bar is out of the tab order.
+  const narrow = matchMedia('(max-width: 64rem)');
+  const bottomRows = (index) => (index < bars.length ? 1 : 0);
+  function group() {
+    [home, ...bars].forEach((bar, i) => {
+      if (!bar) return;
+      const ahead = i > current;
+      bar.style.setProperty('--slot-z', ahead ? bars.length - i : i);
+      bar.classList.toggle('is-ahead', ahead);
+      const covered = narrow.matches && paged.matches && i !== current && i !== current + 1;
+      if (covered) bar.setAttribute('tabindex', '-1');
+      else bar.removeAttribute('tabindex');
+      bar.toggleAttribute('aria-hidden', covered);
+    });
+    body.style.setProperty('--bottom-rows', bottomRows(current));
+  }
+
   // Marks the page being shown.
   function render() {
+    group();
     pages.forEach((page, i) => page.classList.toggle('is-current', i === current));
     bars.forEach((bar, i) => bar.classList.toggle('is-passed', i < current));
     body.style.setProperty('--passed', current);
     markBar(current - 1);
+    if (current) home?.removeAttribute('aria-current');
+    else home?.setAttribute('aria-current', 'location');
   }
   // Tells the scripts that measure the layout.
   function relayout() {
@@ -72,8 +95,11 @@
     root.dataset.turn = index > from ? 'forward' : 'back';
     root.style.setProperty('--turn-gutter', `${Math.max(0, window.innerWidth - body.getBoundingClientRect().right)}px`);
     root.dataset.axis = vertical ? 'x' : 'y';
-    root.style.setProperty('--turn-distance', `${(vertical ? body.getBoundingClientRect().right : window.innerHeight) - bars.length * size}px`);
-    root.style.setProperty('--turn-clip', `${Math.max(from, index) * size}px`);
+    // a horizontal bar crosses the whole screen from one slot to the other; vertical ones stop beside the stack
+    const barsTaken = vertical ? bars.length + 1 : 1;
+    const clipped = vertical ? Math.max(from, index) + 1 : 1;
+    root.style.setProperty('--turn-distance', `${(vertical ? body.getBoundingClientRect().right : window.innerHeight) - barsTaken * size}px`);
+    root.style.setProperty('--turn-clip', `${clipped * size}px`);
     turning = true;
     const done = () => { turning = false; delete root.dataset.turn; clearPull(); };
     document.startViewTransition(swap).finished.then(done, done);
@@ -229,12 +255,14 @@
   function setMode() {
     body.classList.toggle('is-paged', paged.matches);
     bars.forEach((bar, i) => { bar.style.viewTransitionName = paged.matches ? `chapter-bar-${i}` : ''; });
+    if (home) home.style.viewTransitionName = paged.matches ? 'chapter-bar-home' : '';
     if (paged.matches) render();
     relayout();
     schedule();
   }
   paged.addEventListener('change', setMode);
   wide.addEventListener('change', relayout);
+  narrow.addEventListener('change', group);
   // arriving on a chapter link (the project pages' "Back" goes to /#work)
   current = Math.max(0, indexOfHash(location.hash));
   setMode();

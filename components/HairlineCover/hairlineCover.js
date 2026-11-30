@@ -11,6 +11,11 @@ class HairlineCover extends HTMLElement {
       /* Crop the original canvas, keeping its coordinates and pointer hit
          testing intact. The visible artwork sits below the SVG's midpoint. */
       .stage { position: absolute; left: 0; top: 50%; width: 100%; height: auto; aspect-ratio: 5 / 4; transform: translateY(var(--hairline-stage-offset)); }
+      /* the copy shown on a project card's hover fill: project-colored faces, paper lines */
+      .stage > svg.filled { pointer-events: none; background: var(--project-ink, var(--accent-ink)); clip-path: inset(0 100% 0 0);
+        --hl-plate: var(--project-ink, var(--accent-ink)); --hl-hi: var(--sys-color-background); --hl-edge: var(--sys-color-background);
+        --hl-mid: color-mix(in srgb, var(--sys-color-background) 80%, var(--project-ink, var(--accent-ink)));
+        --hl-lo: color-mix(in srgb, var(--sys-color-background) 55%, var(--project-ink, var(--accent-ink))); }
       .stage:focus-visible { outline: var(--sys-space-hairline) solid var(--sys-color-focus); outline-offset: var(--sys-space-xs); }
       .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
       ::slotted(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -80,7 +85,9 @@ class HairlineCover extends HTMLElement {
       stage.addEventListener('blur', blur);
       stage.addEventListener('keydown', keydown);
       stage.addEventListener('pointermove', pointer, true);
+      const stopMirror = this.mirrorFill(stage, svg);
       this.removeInput = () => {
+        stopMirror();
         stage.removeEventListener('focus', focus);
         stage.removeEventListener('blur', blur);
         stage.removeEventListener('keydown', keydown);
@@ -104,6 +111,43 @@ class HairlineCover extends HTMLElement {
       shadow.querySelector('slot').hidden = false;
       console.warn('Hairline cover could not load; showing project image.', error);
     }
+  }
+
+  // On a project card the color sweeps in behind the drawing (components/ProjectCard). A copy of the drawing in the
+  // filled colors lies on top and is uncovered exactly as far as the sweep has come, so no frame is see-through or jumps.
+  mirrorFill(stage, svg) {
+    const card = this.closest('.project-card');
+    if (!card) return () => {};
+    const filled = svg.cloneNode(false);
+    filled.classList.add('filled');
+    stage.appendChild(filled);
+    let frame = 0;
+    let drawn = '';
+    const draw = () => {
+      const sweep = getComputedStyle(card, '::before').transform;
+      const progress = sweep === 'none' ? 1 : new DOMMatrix(sweep).a;
+      const active = progress > 0.001;
+      const markup = active ? svg.innerHTML : '';
+      if (markup !== drawn) filled.innerHTML = drawn = markup;
+      const box = card.getBoundingClientRect();
+      const own = filled.getBoundingClientRect();
+      const shown = Math.min(own.width, Math.max(0, box.left + box.width * progress - own.left));
+      filled.style.clipPath = `inset(0 ${own.width - shown}px 0 0)`;
+      // keeps following while the card is filled (the drawing moves) and until the sweep has left
+      frame = active || card.matches(':hover, :focus-within, .is-focus') ? requestAnimationFrame(draw) : 0;
+    };
+    const start = () => { if (!frame) frame = requestAnimationFrame(draw); };
+    const events = ['pointerenter', 'pointerleave', 'focusin', 'focusout'];
+    events.forEach((type) => card.addEventListener(type, start));
+    const watch = new MutationObserver(start); // touch screens fill a card with a class, not with hover
+    watch.observe(card, { attributes: true, attributeFilter: ['class'] });
+    if (card.matches(':hover, .is-focus')) start();
+    return () => {
+      cancelAnimationFrame(frame);
+      watch.disconnect();
+      events.forEach((type) => card.removeEventListener(type, start));
+      filled.remove();
+    };
   }
 
   disconnectedCallback() {

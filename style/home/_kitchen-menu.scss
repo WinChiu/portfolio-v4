@@ -9,17 +9,16 @@
 .kitchenMenu__dishColumns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--kitchen-column-gap); }
 /* Course heading: the course name in the display serif, then the rule. */
 .kitchenMenu__courseHead { display: flex; align-items: flex-end; gap: var(--sys-space-lg); padding-bottom: var(--sys-space-md); }
-.kitchenMenu__courseZh { font-size: var(--sys-font-size-title-md); line-height: var(--sys-line-height-heading); font-weight: var(--sys-font-weight-medium); }
-.kitchenMenu__courseEn { font-family: var(--sys-font-family-display); font-size: clamp(2rem, 4vw, 3rem); line-height: 1; letter-spacing: var(--sys-letter-spacing-display); color: var(--sys-color-text); font-weight: var(--sys-font-weight-regular); }
+.kitchenMenu__courseEn { font-family: var(--sys-font-family-title-strong); font-size: var(--sys-font-size-section-title); line-height: var(--sys-line-height-tight); letter-spacing: var(--sys-letter-spacing-display); color: var(--sys-color-text); font-weight: var(--sys-font-weight-regular); }
 .kitchenMenu__courseLine { flex: 1; border-top: var(--sys-rule-width-thin) solid var(--sys-color-border); margin-bottom: 0.5rem; }
 .kitchenMenu__peek {
   position: fixed; top: 0; left: 0; z-index: var(--sys-z-peek); pointer-events: none;
   width: var(--comp-kitchen-peek-width); background: var(--sys-color-background-soft);
   /* photo and shadow appear and disappear together, with no animation */
-  box-shadow: var(--comp-shadow-offset-kitchen); opacity: 0;
+  box-shadow: var(--sys-shadow-floating); opacity: 0;
 }
 .kitchenMenu__peek img { width: 100%; aspect-ratio: 1; object-fit: cover; }
-.kitchenMenu__peekHint { background: var(--sys-color-chapter-kitchen); color: var(--sys-color-background); padding: var(--comp-kitchen-peek-hint-padding-block) var(--sys-space-14); font-size: var(--sys-font-size-small); line-height: var(--sys-line-height-body); }
+.kitchenMenu__peekHint { background: var(--sys-color-chapter-kitchen); color: var(--sys-color-background); padding: var(--comp-kitchen-peek-hint-padding-block) var(--sys-space-sm); font-size: var(--sys-font-size-small); line-height: var(--sys-line-height-body); }
 .kitchenMenu__peek.is-on { opacity: 1; }
 /* Touch screens: the photo card of the dish nearest the middle of the screen (see utility/kitchenMenu.js). */
 .kitchenMenu__dock {
@@ -38,58 +37,89 @@
 .kitchenMenu__scrim { position: absolute; inset: 0; background: var(--sys-color-scrim); opacity: 0; transition: opacity var(--sys-motion-duration-standard) var(--sys-motion-ease-smooth); }
 .kitchenMenu__sheet {
   position: absolute; inset-block: 0; right: 0; width: min(var(--comp-kitchen-recipe-width), 100%);
-  background: var(--sys-color-background); border-left: var(--sys-border-hairline); overflow-y: auto;
-  padding: var(--sys-space-3xl) var(--sys-space-5xl) var(--sys-space-6xl);
-  display: flex; flex-direction: column; gap: var(--sys-space-3xl);
-  transform: translateX(100%); transition: transform var(--sys-motion-duration-slow) var(--sys-motion-ease-smooth);
+  background: var(--sys-color-background); overflow-y: auto; scrollbar-width: none;
+  --sheet-side: var(--sys-space-5xl);
+  padding: var(--sys-space-3xl) var(--sheet-side) var(--sys-space-6xl);
+  container-type: inline-size;
+  transform: translateX(100%); transition: transform var(--sys-motion-duration-standard) var(--sys-motion-ease-smooth);
   --accent-ink: var(--sys-color-chapter-kitchen);
 }
+/* no scrollbar or edge line, so the solid band reaches both sides; the sheet only takes focus to hold it inside the
+   dialog (its buttons keep their own focus ring), so it draws no outline itself */
+.kitchenMenu__sheet::-webkit-scrollbar { display: none; }
+.kitchenMenu__sheet:focus, .kitchenMenu__sheet:focus-visible { outline: none; }
 .kitchenMenu__overlay.is-open .kitchenMenu__scrim { opacity: 1; }
 .kitchenMenu__overlay.is-open .kitchenMenu__sheet { transform: none; }
-.kitchenMenu__sheetTop { display: flex; justify-content: space-between; align-items: center; flex: 0 0 auto; }
+.kitchenMenu__overlay { overflow: hidden; }
+.kitchenMenu__sheetIn { display: flex; flex-direction: column; gap: var(--sys-space-3xl); min-height: 100%; }
+
+/* Top row: the dish's number and course on a solid card, the three buttons at the same height. */
+.kitchenMenu__sheetTop { --bar-height: var(--sys-space-4xl); display: flex; justify-content: space-between; align-items: center; gap: var(--sys-space-md); }
+.kitchenMenu__sheetTop .kitchenMenu__label { display: flex; align-items: center; gap: var(--sys-space-md); height: var(--bar-height); padding-inline: var(--sys-space-lg); background: var(--accent-ink); color: var(--sys-color-background); font-weight: var(--sys-font-weight-medium); }
+.kitchenMenu__label > span + span { border-left: var(--sys-rule-width-thin) solid var(--sys-color-background); padding-left: var(--sys-space-md); }
 .kitchenMenu__nav { display: flex; gap: var(--sys-space-md); align-items: center; }
 .kitchenMenu__iconBtn {
   all: unset; box-sizing: border-box; cursor: pointer;
-  width: var(--sys-font-size-title-md); height: var(--sys-font-size-title-md); display: grid; place-items: center;
-  border: var(--sys-border-hairline); color: var(--sys-color-text-muted);
+  width: var(--bar-height); height: var(--bar-height); display: grid; place-items: center;
+  border: var(--sys-rule-width-thin) solid var(--accent-ink); color: var(--accent-ink);
   transition: background var(--sys-motion-duration-fast) var(--sys-motion-ease-smooth), color var(--sys-motion-duration-fast) var(--sys-motion-ease-smooth);
 }
-.kitchenMenu__iconBtn svg { width: var(--sys-font-size-title-sm); height: var(--sys-font-size-title-sm); display: block; }
-.kitchenMenu__iconBtn:hover { background: var(--sys-color-text); color: var(--sys-color-background); }
+.kitchenMenu__iconBtn:hover { background: var(--accent-ink); color: var(--sys-color-background); }
 .kitchenMenu__iconBtn:focus-visible { outline: var(--sys-space-hairline) solid var(--accent-ink); outline-offset: var(--sys-space-3xs); }
-.kitchenMenu__photo { box-shadow: var(--comp-shadow-offset-kitchen); }
-.kitchenMenu__photo img { width: 100%; aspect-ratio: 1; object-fit: cover; }
-.kitchenMenu__sZh { font-family: var(--sys-font-family-body); font-size: var(--comp-kitchen-recipe-name-size); line-height: var(--sys-line-height-heading); font-weight: var(--sys-font-weight-medium); }
-/* the English name is set like a menu: the display serif in italic, in ink */
-.kitchenMenu__sEn { font-family: var(--sys-font-family-display); font-style: italic; font-size: var(--sys-font-size-title-sm); line-height: var(--sys-line-height-heading); font-weight: var(--sys-font-weight-regular); color: var(--sys-color-text); margin-top: var(--sys-space-pull-sm); }
-.kitchenMenu__meta { display: flex; flex-wrap: wrap; gap: var(--sys-space-xs) var(--sys-space-xl); }
-.kitchenMenu__meta > div { flex: 1 1 0; min-width: max-content; display: flex; align-items: center; gap: var(--sys-space-2xl); }
-.kitchenMenu__meta dt { font-family: var(--sys-font-family-mono); font-size: var(--sys-font-size-small); line-height: var(--sys-line-height-body); color: var(--sys-color-text-muted); }
-.kitchenMenu__meta dd { font-size: var(--sys-font-size-small); line-height: var(--sys-line-height-relaxed); }
-.kitchenMenu__sNote { font-family: var(--sys-font-family-hand); font-size: var(--sys-font-size-title-sm); line-height: var(--sys-line-height-tight); text-align: center; padding: var(--sys-space-7xl) var(--sys-space-0); flex: 0 0 auto; }
+.kitchenMenu__icon { width: var(--sys-font-size-title-sm); height: var(--sys-font-size-title-sm); display: block; }
+
+/* Opening: the square photo on the left; on its right the dish name, with the quote (flames and the note) filling the
+   rest of the photo's height. */
+.kitchenMenu__hero { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 1fr auto; gap: var(--sys-space-lg) var(--sys-space-xl); }
+.kitchenMenu__photo { grid-row: 1 / 3; align-self: start; }
+.kitchenMenu__photo img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.kitchenMenu__quote { align-self: end; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--sys-space-sm); padding: var(--sys-space-md); text-align: center; background: color-mix(in srgb, var(--accent-ink) 10%, var(--sys-color-background)); }
+.kitchenMenu__quote .effort-meter { gap: var(--sys-space-xs); }
+.kitchenMenu__quote .effort-meter svg { width: var(--sys-space-lg); height: var(--sys-space-xl); }
+.kitchenMenu__quote .effort-meter__flame--off path { stroke-width: 0.6; }
+.kitchenMenu__sNote { font-family: var(--sys-font-family-hand); font-size: var(--sys-font-size-title-sm); line-height: var(--sys-line-height-heading); text-wrap: balance; }
 .kitchenMenu__sNote:empty { display: none; }
-.kitchenMenu__cols { display: flex; flex-direction: column; gap: var(--sys-space-5xl); flex: 0 0 auto; }
-.kitchenMenu__h { display: flex; align-items: center; gap: var(--sys-space-md); font-family: var(--sys-font-family-mono); font-size: var(--sys-font-size-small); line-height: var(--sys-line-height-body); font-weight: var(--sys-font-weight-regular); color: var(--sys-color-text); }
-.kitchenMenu__h::after { content: ''; flex: 1; height: var(--sys-rule-width-thin); background: var(--sys-color-border); }
-.kitchenMenu__ings, .kitchenMenu__steps { list-style: none; }
+.kitchenMenu__time { font-size: var(--sys-font-size-small); line-height: var(--sys-line-height-body); }
+.kitchenMenu__name { align-self: end; min-width: 0; display: flex; flex-direction: column; gap: var(--sys-space-xs); }
+.kitchenMenu__sZh { font-family: var(--sys-font-family-body); font-size: var(--sys-font-size-title-md); line-height: var(--sys-line-height-heading); font-weight: var(--sys-font-weight-medium); }
+/* the English name uses the narrow face of the menu's dish names, a step lighter than the Chinese one */
+.kitchenMenu__sEn { font-family: var(--sys-font-family-mono); font-size: var(--sys-font-size-title-xs); line-height: var(--sys-line-height-body); color: var(--sys-color-text-muted); }
+
+/* Ingredients on a solid band reaching both edges of the sheet, the method on paper; both headings the same size. */
+.kitchenMenu__blocks { flex: 1 0 auto; display: flex; flex-direction: column; }
+.kitchenMenu__block { display: flex; flex-direction: column; gap: var(--sys-space-3xl); padding-block: var(--sys-space-56); }
+.kitchenMenu__h { font-family: var(--sys-font-family-body); font-size: var(--sys-font-size-title-lg); line-height: var(--sys-line-height-heading); font-weight: var(--sys-font-weight-medium); color: var(--sys-color-text); }
+.kitchenMenu__block--ings { margin-inline: calc(var(--sheet-side) * -1); padding-inline: var(--sheet-side); background: var(--accent-ink); color: var(--sys-color-background); }
+.kitchenMenu__block--ings :is(.kitchenMenu__h, li, .kitchenMenu__qty) { color: var(--sys-color-background); }
+.kitchenMenu__block--ings .leader { border-color: color-mix(in srgb, var(--sys-color-background) 40%, var(--sys-color-transparent)); }
+.kitchenMenu__ings, .kitchenMenu__steps { list-style: none; padding: var(--sys-space-0); }
 .kitchenMenu__ings { display: flex; flex-direction: column; gap: var(--sys-space-sm); }
-.kitchenMenu__ings li { display: flex; align-items: center; gap: var(--sys-space-sm); font-size: var(--sys-font-size-small); line-height: var(--sys-line-height-relaxed); color: var(--sys-color-text-muted); }
-.kitchenMenu__ings .mono { color: var(--sys-color-text); white-space: nowrap; text-align: right; }
-.kitchenMenu__steps li { position: relative; }
-.kitchenMenu__steps li:not(:last-child)::before { content: ''; position: absolute; left: var(--sys-font-size-title-xs); top: var(--sys-font-size-title-md); bottom: var(--sys-radius-sm); width: var(--sys-rule-width-thin); background: var(--sys-color-border); transform: translateX(var(--sys-rule-nudge)); }
+.kitchenMenu__ings li { display: flex; align-items: center; gap: var(--sys-space-sm); font-size: var(--sys-font-size-small); line-height: var(--sys-line-height-body); }
+.kitchenMenu__qty { font-family: var(--sys-font-family-mono); white-space: nowrap; }
 .kitchenMenu__stepRow {
   display: grid; grid-template-columns: var(--sys-space-4xl) minmax(0, 1fr); gap: var(--sys-space-md); align-items: start;
-  width: 100%; min-height: var(--sys-space-6xl); text-align: left;
-  font-size: var(--sys-font-size-small); line-height: var(--sys-line-height-relaxed); color: var(--sys-color-text);
+  font-size: var(--sys-font-size-small); line-height: var(--sys-line-height-body); color: var(--sys-color-text);
   padding-bottom: var(--sys-space-xl);
 }
-.kitchenMenu__steps li:last-child .kitchenMenu__stepRow { min-height: var(--sys-space-4xl); padding-bottom: var(--sys-space-0); }
-.kitchenMenu__node { height: var(--sys-font-size-title-sm); display: grid; place-items: center; font-family: var(--sys-font-family-mono); font-size: var(--sys-font-size-small); line-height: var(--sys-line-height-body); background: var(--sys-color-background); color: var(--sys-color-text); transition: color var(--sys-motion-duration-fast) var(--sys-motion-ease-smooth); }
+.kitchenMenu__steps li:last-child .kitchenMenu__stepRow { padding-bottom: var(--sys-space-0); }
+.kitchenMenu__node { font-family: var(--sys-font-family-mono); font-size: var(--sys-font-size-small); line-height: var(--sys-line-height-body); }
 /* Dish without a recipe yet: an empty state with a picture instead of a bare line of text. */
-.kitchenMenu__empty { display: flex; flex-direction: column; align-items: center; gap: var(--sys-space-sm); padding: var(--sys-space-3xl) var(--sys-space-0); text-align: center; }
-.kitchenMenu__emptyArt { display: block; width: min(var(--sys-space-160), 60%); height: auto; margin-bottom: var(--sys-space-sm); }
-.kitchenMenu__comingSoon { margin: var(--sys-space-0); font-size: var(--sys-font-size-title-xs); line-height: var(--sys-line-height-heading); font-weight: var(--sys-font-weight-medium); color: var(--sys-color-text); }
-.kitchenMenu__emptyHint { margin: var(--sys-space-0); font-size: var(--sys-font-size-small); line-height: var(--sys-line-height-relaxed); color: var(--sys-color-text-muted); }
+/* No recipe: the sheet is exactly one screen (nothing to scroll to) and the picture and two lines sit in the middle of
+   the room under the quote. The sheet runs past the screen by --overlay-spare, plus the browser's bars on phones, so
+   that much is padded off the bottom first. */
+.kitchenMenu__sheet:has(.kitchenMenu__empty) { overflow: hidden; padding-bottom: calc(var(--sys-space-lg) + var(--overlay-spare) + 100lvh - 100dvh); }
+.kitchenMenu__sheet:has(.kitchenMenu__empty) .kitchenMenu__sheetIn { height: 100%; }
+.kitchenMenu__sheet:has(.kitchenMenu__empty) .kitchenMenu__blocks { flex: 1 1 0; min-height: 0; }
+.kitchenMenu__empty { flex: 1 1 0; min-height: 0; justify-content: center; align-items: center; gap: var(--sys-space-sm); padding-block: var(--sys-space-0); text-align: center; }
+.kitchenMenu__emptyArt { display: block; flex: 0 1 auto; min-height: var(--sys-space-80); width: var(--sys-space-160); height: var(--sys-space-160); object-fit: contain; margin-bottom: var(--sys-space-sm); }
+.kitchenMenu__comingSoon { font-size: var(--sys-font-size-title-xs); line-height: var(--sys-line-height-heading); font-weight: var(--sys-font-weight-medium); color: var(--sys-color-text); }
+.kitchenMenu__emptyHint { font-size: var(--sys-font-size-small); line-height: var(--sys-line-height-body); color: var(--sys-color-text-muted); }
+
+/* Widest sheet: the ingredients run in two columns (down the first, then the second). */
+@container (min-width: 38rem) {
+  .kitchenMenu__ings { display: block; column-count: 2; column-gap: var(--sys-space-5xl); }
+  .kitchenMenu__ings li { break-inside: avoid; margin-bottom: var(--sys-space-sm); }
+}
 @media (min-width: 48.0625rem) and (max-width: 72rem) {
   .kitchenMenu__menu { --kitchen-column-gap: var(--sys-space-4xl); }
 }
@@ -100,56 +130,24 @@
   .kitchenMenu__column { gap: var(--sys-space-5xl); }
   .kitchenMenu__dishColumns { grid-template-columns: minmax(0, 1fr); }
   /* the sheet is as tall as the largest viewport; keep its last lines clear of the browser's bottom bar */
-  .kitchenMenu__sheet { width: 100%; padding: var(--sys-space-md) var(--sys-space-lg) calc(var(--sys-space-5xl) + var(--sys-space-7xl) + var(--overlay-spare)); border-left: 0; gap: var(--sys-space-xl); }
-  .kitchenMenu__photo { box-shadow: var(--comp-shadow-offset-kitchen-phone); margin-right: var(--sys-space-2xs); }
+  .kitchenMenu__sheet { --sheet-side: var(--sys-space-lg); width: 100%; padding-block: var(--sys-space-md) calc(var(--sys-space-5xl) + var(--sys-space-7xl) + var(--overlay-spare)); }
+  .kitchenMenu__sheetIn { gap: var(--sys-space-xl); }
+  /* phones: photo with the name at its bottom right, then the quote as a wide band under both */
+  .kitchenMenu__hero { grid-template-rows: auto auto; gap: var(--sys-space-md); }
+  .kitchenMenu__photo { grid-row: 1; }
+  .kitchenMenu__name { grid-row: 1; }
   .kitchenMenu__sZh { font-size: var(--sys-font-size-title-sm); }
-  .kitchenMenu__sEn { font-size: var(--sys-font-size-body-lg); line-height: var(--sys-line-height-body); }
-  .kitchenMenu__meta { gap: var(--sys-space-xs) var(--sys-space-lg); }
-  .kitchenMenu__sNote { font-size: var(--sys-font-size-title-sm); padding: var(--sys-space-6xl) var(--sys-space-0); }
+  .kitchenMenu__sEn { font-size: var(--sys-font-size-small); }
+  .kitchenMenu__quote { grid-column: 1 / -1; gap: var(--sys-space-sm); padding: var(--sys-space-md); }
+  .kitchenMenu__quote .effort-meter svg { width: var(--sys-space-md); height: var(--sys-space-lg); }
+  .kitchenMenu__sNote { font-size: var(--sys-font-size-title-xs); }
+  /* narrow phones: a long course name must not push the close button off the sheet */
+  .kitchenMenu__sheetTop .kitchenMenu__label { gap: var(--sys-space-sm); padding-inline: var(--sys-space-md); }
+  .kitchenMenu__label > span + span { padding-left: var(--sys-space-sm); }
+  .kitchenMenu__nav { gap: var(--sys-space-xs); }
 }
-.kitchenMenu__sheet { display: block; }
-.kitchenMenu__sheetIn, .kitchenMenu__hero, .kitchenMenu__hero > div:last-child { display: flex; flex-direction: column; gap: var(--sys-space-3xl); }
-.kitchenMenu__hero > div:last-child { gap: var(--sys-space-md); }
-.kitchenMenu__sheet .leader { display: none; }
-.kitchenMenu__ings .leader { display: block; }
-.kitchenMenu__metaRow { display: flex; align-items: center; gap: var(--sys-space-2xl); }
-.kitchenMenu__meta dd { margin: var(--sys-space-0); }
-.kitchenMenu__meta dd:has(.effort-meter) { display: flex; align-items: center; } /* flames centred on their label */
-/* the course name is set exactly like its "Course" label */
-.kitchenMenu__meta .kitchenMenu__metaRow:first-child dd { font-family: var(--sys-font-family-mono); font-size: var(--mono-size); letter-spacing: var(--mono-track); line-height: var(--sys-line-height-body); color: var(--sys-color-text-muted); }
-.kitchenMenu__h { margin-bottom: var(--sys-space-xl); }
-.kitchenMenu__qty { font-family: var(--sys-font-family-mono); color: var(--sys-color-text); white-space: nowrap; }
-.kitchenMenu__icon { width: var(--sys-font-size-title-sm); height: var(--sys-font-size-title-sm); }
-.kitchenMenu__ings, .kitchenMenu__steps { padding: var(--sys-space-0); }
-.kitchenMenu__photo { flex-shrink: 0; }
-.kitchenMenu__photo img { display: block; }
-@media (max-width: 48rem) {
-  .kitchenMenu__sheetIn, .kitchenMenu__hero { gap: var(--sys-space-xl); }
-}
-.kitchenMenu__overlay { overflow: hidden; }
-.kitchenMenu__courseZh { font-family: var(--sys-font-family-body); }
-
-/* Recipe sheet: when the sheet itself is wide enough, the photo goes on the left and the name, note and facts on the
-   right. (Judged by the sheet's width, not the window's, so a narrow desktop window gets it too; a phone-width
-   sheet keeps the photo on top.) */
-.kitchenMenu__sheet { container-type: inline-size; }
-@container (min-width: 26rem) {
-  .kitchenMenu__hero { flex-direction: row; align-items: stretch; gap: var(--sys-space-56); }
-  .kitchenMenu__photo { flex: 0 0 44%; align-self: flex-start; }
-  /* the name and facts sit at the bottom of the photo's height */
-  .kitchenMenu__hero > div:last-child { flex: 1 1 0; min-width: 0; justify-content: flex-end; }
-  .kitchenMenu__hero .kitchenMenu__meta { flex-direction: column; flex-wrap: nowrap; gap: var(--sys-space-xs); margin-bottom: var(--sys-space-pull-xs); } /* the last row's leading: ends level with the photo */
-  .kitchenMenu__hero .kitchenMenu__meta > div { flex: 0 0 auto; min-width: 0; }
-}
-
-/* Widest sheet: the ingredients run in two columns (down the first, then the second). */
-@container (min-width: 38rem) {
-  .kitchenMenu__ings { display: block; column-count: 2; column-gap: var(--sys-space-5xl); }
-  .kitchenMenu__ings li { break-inside: avoid; margin-bottom: var(--sys-space-sm); }
-}
-/* phones: each label sits at the left edge and its value at the right, the room between them taking up the rest */
-@media (max-width: 48rem) {
-  .kitchenMenu__hero .kitchenMenu__meta { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
-  .kitchenMenu__hero .kitchenMenu__meta > .kitchenMenu__metaRow { flex: 0 0 auto; width: 100%; min-width: 0; }
-  .kitchenMenu__hero .kitchenMenu__metaRow dd { margin-left: var(--sys-space-auto); }
+@media (max-height: 38rem) {
+  .kitchenMenu__sheet:has(.kitchenMenu__empty) { overflow-y: auto; }
+  .kitchenMenu__sheet:has(.kitchenMenu__empty) .kitchenMenu__sheetIn { height: auto; }
+  .kitchenMenu__sheet:has(.kitchenMenu__empty) :is(.kitchenMenu__blocks, .kitchenMenu__empty) { flex: 0 0 auto; }
 }

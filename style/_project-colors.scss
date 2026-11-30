@@ -1,0 +1,12 @@
+// Each project's own color, shared by its page (style/work/_theme.scss) and its card on the home Work list.
+$project-colors: (
+  designSystem: var(--sys-color-chapter-work),
+  pos: var(--sys-color-chapter-life),
+  bizpro: var(--sys-color-chapter-kitchen),
+  childcare: var(--sys-color-project-sage),
+  forest: var(--sys-color-project-sage),
+  gongChi: var(--sys-color-project-plum),
+  keepwell: var(--sys-color-chapter-about),
+  rfid: var(--sys-color-chapter-about),
+  ba: var(--sys-color-chapter-about),
+);

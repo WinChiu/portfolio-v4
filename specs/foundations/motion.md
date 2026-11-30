@@ -1,5 +1,5 @@
 # Motion
 
-Use six durations only: `stagger` for sequencing, `fast` for direct feedback, `standard` for ordinary UI transitions, `slow` for zoom and deliberate movement, `loading` for loader dismissal, and `entrance` for staged page reveals. No UI transition may exceed `entrance`.
+Durations (`--sys-motion-duration-*`): `stagger` for sequencing, `fast` for direct feedback, `standard` for ordinary UI transitions, `long` and `curtain` for entrances and page turns, `loading` for the loader.
 
-Use `--motion-ease-standard` for direct feedback, `--motion-ease-emphasized` for entrances, and `--motion-ease-drawing` for SVG strokes. Prefer complete `--transition-*` tokens when one matches the interaction. Reduced-motion behavior must preserve visibility and state.
+Easing: `--sys-motion-ease-smooth` for everything except the page curtain, which uses `--sys-motion-ease-curtain`. Reduced-motion behavior must preserve visibility and state.
