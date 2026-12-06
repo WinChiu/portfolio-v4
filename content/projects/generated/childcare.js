@@ -462,12 +462,16 @@ const project = {
                 "type": "linkParagraph",
                 "href": "https://winchiu.medium.com/%E5%AF%A6%E7%BF%92%E5%BF%83%E5%BE%97-%E6%88%91%E5%9C%A8%E5%94%90%E9%B3%B3%E8%BE%A6%E5%85%AC%E5%AE%A4%E5%AF%A6%E7%BF%92%E3%84%9D-%E5%85%AC%E5%85%B1%E6%95%B8%E4%BD%8D%E5%89%B5%E6%96%B0%E7%A9%BA%E9%96%93-pdis-x-ray-5-0-%E8%A6%8B%E7%BF%92%E8%A8%88%E7%95%AB-%E4%B8%8A-69c5ff8146a0",
                 "target": "_blank",
+                "image": "../../img/projects/childcare/image-cc-reflection1.webp",
+                "site": "winchiu.medium.com",
                 "html": "Internship Reflection: I Interned at Audrey Tang's Office!? PDIS x\n                                                                                                        Ray 5.0 Fellowship Program (Part 1)"
               },
               {
                 "type": "linkParagraph",
                 "href": "https://winchiu.medium.com/%E5%AF%A6%E7%BF%92%E5%BF%83%E5%BE%97-%E6%9B%B2%E7%B5%82%E4%BA%BA%E6%95%A3-%E6%9C%80%E7%B5%82%E6%88%91%E5%80%91%E7%95%99%E4%B8%8B%E4%BA%86%E4%BB%80%E9%BA%BC-%E5%85%AC%E5%85%B1%E6%95%B8%E4%BD%8D%E5%89%B5%E6%96%B0%E7%A9%BA%E9%96%93-pdis-x-ray-5-0-%E8%A6%8B%E7%BF%92%E8%A8%88%E7%95%AB-%E4%B8%8B-c993ad5c2417",
                 "target": "_blank",
+                "image": "../../img/projects/childcare/image-cc-reflection2.webp",
+                "site": "winchiu.medium.com",
                 "html": "Internship Reflection: After the Curtain Falls, What Did We Leave Behind? PDIS x\n                                                                                                        Ray 5.0 Fellowship Program (Part 2)"
               }
             ]
@@ -849,12 +853,18 @@ const project = {
                 "type": "linkParagraph",
                 "href": "https://winchiu.medium.com/%E5%AF%A6%E7%BF%92%E5%BF%83%E5%BE%97-%E6%88%91%E5%9C%A8%E5%94%90%E9%B3%B3%E8%BE%A6%E5%85%AC%E5%AE%A4%E5%AF%A6%E7%BF%92%E3%84%9D-%E5%85%AC%E5%85%B1%E6%95%B8%E4%BD%8D%E5%89%B5%E6%96%B0%E7%A9%BA%E9%96%93-pdis-x-ray-5-0-%E8%A6%8B%E7%BF%92%E8%A8%88%E7%95%AB-%E4%B8%8A-69c5ff8146a0",
                 "target": "_blank",
+                "image": "../../img/projects/childcare/image-cc-reflection1.webp",
+                "site": "winchiu.medium.com",
+                "description": "本篇將介紹 「公共數位創新空間 PDIS x Ray 5.0 見習計畫」的內容與面試的經過，還有我們在７月份所做的事情與心得～",
                 "html": "《 實習心得 》 我在唐鳳辦公室實習ㄝ！？公共數位創新空間 PDIS x\n                                                                                                        Ray 5.0 見習計畫（上）"
               },
               {
                 "type": "linkParagraph",
                 "href": "https://winchiu.medium.com/%E5%AF%A6%E7%BF%92%E5%BF%83%E5%BE%97-%E6%9B%B2%E7%B5%82%E4%BA%BA%E6%95%A3-%E6%9C%80%E7%B5%82%E6%88%91%E5%80%91%E7%95%99%E4%B8%8B%E4%BA%86%E4%BB%80%E9%BA%BC-%E5%85%AC%E5%85%B1%E6%95%B8%E4%BD%8D%E5%89%B5%E6%96%B0%E7%A9%BA%E9%96%93-pdis-x-ray-5-0-%E8%A6%8B%E7%BF%92%E8%A8%88%E7%95%AB-%E4%B8%8B-c993ad5c2417",
                 "target": "_blank",
+                "image": "../../img/projects/childcare/image-cc-reflection2.webp",
+                "site": "winchiu.medium.com",
+                "description": "嗨 ～ 我是國立臺灣大學經濟學系大四的邱威辰！在 上一篇，簡介了 PDIS 與 ray 5.0 計畫的內容、第一個月的實習內容與研究政府網站的難處。",
                 "html": "《 實習心得 》 曲終人散 ~ 最終我們留下了什麼？公共數位創新空間\n                                                                                                        PDIS x Ray 5.0 見習計畫（下）"
               }
             ]

@@ -1,7 +1,7 @@
 // Cursor: a warm grey dot in a thin ring, for mouse and trackpad only. Shape says what is underneath:
 //   idle      dot, and a ring that trails it
 //   link      the ring folds into a larger solid dot: anything clickable
-//   card      a disc with an up-right arrow: a whole project card on the Work list, or "Next project"
+//   card      a disc with an up-right arrow: a whole project card on the Work list, "Next project", or a bookmark to another site
 //   nav       a smaller disc in the chapter's color with an arrow pointing to the side that chapter bar sits on
 //   drag      a disc with four arcs: a photo card that can be thrown
 //   linkedin  a rounded square with "in": an experience row on About
@@ -33,7 +33,7 @@
 
   // for one element the first match counts, so the targets that are links themselves are listed before "link"
   const TARGETS = [
-    ['card', '.next'],
+    ['card', '.next, .ui-bookmark'],
     ['idle', ':is(.chapter-bar, .home-bar)[aria-current]'], // the chapter already on screen is nowhere to go
     ['nav', '.chapter-bar, .home-bar'],
     ['linkedin', '.jobs .block__jobDescription'],

@@ -55,6 +55,17 @@ function renderContentItem(item) {
   <p class="project-module__text body">${item.text}</p>
 </div>`;
     case 'linkParagraph':
+      if (item.image) {
+        // a bookmark: the linked page's own title, description and preview image
+        return `<a class="ui-bookmark" href="${item.href}"${item.target ? ` target="${item.target}" rel="noopener"` : ''}>
+  <span class="ui-bookmark__body">
+    <span class="ui-bookmark__title body">${item.html}</span>${item.description ? `
+    <span class="ui-bookmark__desc body">${item.description}</span>` : ''}
+    <span class="ui-bookmark__site mono">${item.site || ''}</span>
+  </span>
+  <span class="ui-bookmark__media"><img src="${item.image}" alt="" loading="lazy" /></span>
+</a>`;
+      }
       return `<a class="ui-link" href="${item.href}"${item.target ? ` target="${item.target}"` : ''}>
   <p class="${normalizeContentClass(item.className, 'project-module__text body')}">${item.html}</p>
 </a>`;
