@@ -97,7 +97,7 @@
 .kitchenMenu__ings li { display: flex; align-items: center; gap: var(--sys-space-sm); font-size: var(--sys-font-size-small); line-height: var(--sys-line-height-body); }
 .kitchenMenu__qty { font-family: var(--sys-font-family-mono); white-space: nowrap; }
 .kitchenMenu__stepRow {
-  display: grid; grid-template-columns: var(--sys-space-4xl) minmax(0, 1fr); gap: var(--sys-space-md); align-items: start;
+  display: grid; grid-template-columns: var(--sys-space-xl) minmax(0, 1fr); gap: var(--sys-space-md); align-items: start;
   font-size: var(--sys-font-size-small); line-height: var(--sys-line-height-body); color: var(--sys-color-text);
   padding-bottom: var(--sys-space-xl);
 }

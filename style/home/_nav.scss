@@ -39,7 +39,7 @@
   &::after {
     content: '';
     position: absolute;
-    inset: auto var(--sys-space-0) calc(-1 * var(--line-w)) var(--sys-space-0);
+    inset: 100% var(--sys-space-0) auto var(--sys-space-0); // by the bar's edge, not --line-w (see the wide bars below)
     border-bottom: var(--sys-border-hairline);
   }
 
@@ -151,7 +151,14 @@ html:has(.home-page.is-paged) { overscroll-behavior-y: none; }
       border-top: 0;
       border-left: var(--sys-border-hairline);
 
-      &::after { display: none; }
+      // the line on the other side lies just outside the bar, exactly over its neighbour's line, so a bar that moves on
+      // its own during a page turn still has a line on each side. It is placed by the bar's edge (left: 100%), not by
+      // --line-w: a hairline is drawn thinner than --line-w on scaled screens, and an offset by it would show two lines.
+      &::after {
+        inset: var(--sys-space-0) auto var(--sys-space-0) 100%;
+        border-bottom: 0;
+        border-right: var(--sys-border-hairline);
+      }
 
       // the name reads top to bottom, turned a quarter; the number stays upright
       span:last-child { writing-mode: vertical-rl; }
@@ -161,6 +168,12 @@ html:has(.home-page.is-paged) { overscroll-behavior-y: none; }
         left: calc((var(--bar) + 1) * var(--comp-nav-width-home));
         border-left: 0;
         border-right: var(--sys-border-hairline);
+
+        &::after {
+          inset: var(--sys-space-0) 100% var(--sys-space-0) auto;
+          border-right: 0;
+          border-left: var(--sys-border-hairline);
+        }
       }
     }
   }
@@ -197,7 +210,7 @@ html:has(.home-page.is-paged) { overscroll-behavior-y: none; }
     .home-bar::after {
       content: '';
       position: absolute;
-      inset: auto var(--sys-space-0) calc(-1 * var(--line-w)) var(--sys-space-0);
+      inset: 100% var(--sys-space-0) auto var(--sys-space-0); // by the bar's edge, not --line-w (see the wide bars below)
       border-bottom: var(--sys-border-hairline);
     }
   }
@@ -345,6 +358,15 @@ html[data-turn='back'][data-axis='y']::view-transition-old(root) {
   clip-path: inset(var(--turn-clip) 0 0 0);
   animation-name: page-turn-out-y;
 }
+// The custom cursor reads the live page behind it, which a page turn covers with still pictures: it is left out of the
+// turn, and the system pointer stands in until the turn is over.
+html[data-turn] .cursor { visibility: hidden; }
+html[data-turn].has-cursor,
+html[data-turn].has-cursor * { cursor: auto !important; }
+// a turn the mouse wheel drives (data-scrub) moves evenly with the wheel; the script eases it as it follows
+html[data-scrub]::view-transition-group(*),
+html[data-scrub]::view-transition-new(root),
+html[data-scrub]::view-transition-old(root) { animation-timing-function: linear !important; }
 @keyframes page-turn-in-x {
   from { transform: translateX(var(--turn-distance)); }
 }

@@ -1,8 +1,8 @@
 // Chapter navigation.
 //
 // The hero and each chapter are separate pages, one shown at a time. Pushing on past the bottom of a page (past the top,
-// to go back) a little further turns it: the page and its bar slide across by themselves,
-// so a bar ends up on the side reached or the side ahead and never rests in between. Over 1024px the bars are vertical (left
+// to go back) turns it. With a mouse wheel the page and its bar follow the wheel, smoothed like the page's own scroll,
+// and may rest part-way; keys, links and swipes slide them across by themselves. Over 1024px the bars are vertical (left
 // and right), below that horizontal (top and bottom). Phones, and very short narrow screens, keep one long page
 // instead (the sections follow one another and scroll straight through); there this only marks the current one.
 (() => {
@@ -60,14 +60,12 @@
   const body = document.body;
   const wide = matchMedia('(min-width: 64.0625rem)'); // vertical bars
   const paged = matchMedia('(min-width: 64.0625rem), (min-width: 48.0625rem) and (min-height: 30.0625rem)');
-  const QUIET_MS = 220; // a pause this long ends a wheel gesture (trackpad momentum keeps sending events)
-  const PULL_WHEEL = 200; // wheel travel past an edge that turns the page (about two notches of a mouse wheel)
+  const PULL_WHEEL = 200; // with reduced motion, wheel travel past an edge that swaps the page (about two notches)
   const PULL_TOUCH = 110; // finger travel for the same
   const PULL_STEP = 120; // most one wheel event can add, so a single hard flick is not enough
   const PULL_RELEASE_MS = 420; // after this long without a push the count starts over
-  const PULL_ABSORB = 600; // wheel travel at the edge ignored for the gesture that scrolled there (about five notches)
-  const PUSH = 40; // within a gesture that scrolled to the edge, smaller or fading steps are momentum, not a push
   const NEAR = 24; // px from the edge at which the page counts as there (the glide's last few pixels)
+  const SCRUB_RATE = 1; // px a mouse-wheel turn moves the page per px of wheel travel: the same as scrolling
   const root = document.documentElement;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0;
@@ -123,8 +121,11 @@
     window.ScrollTrigger?.refresh();
   }
 
-  function show(index, { end = false } = {}) {
-    if (turning || index === current || index < 0 || index >= pages.length) return;
+  const setHash = (index) => history.replaceState(null, '', index ? bars[index - 1].getAttribute('href') : location.pathname + location.search);
+
+  // With `scrubbed`, the turn is started but left paused at its beginning for the wheel to move (see startScrub).
+  function show(index, { end = false, scrubbed = false } = {}) {
+    if (turning || index === current || index < 0 || index >= pages.length) return null;
     const from = current;
     const swap = () => {
       jump(0);
@@ -132,10 +133,10 @@
       render();
       relayout();
       jump(end ? root.scrollHeight - window.innerHeight : 0);
-      history.replaceState(null, '', index ? bars[index - 1].getAttribute('href') : location.pathname + location.search);
+      setHash(index);
     };
     // no slide for reduced motion, or where view transitions are not supported
-    if (reduced.matches || !document.startViewTransition) { swap(); clearPull(); return; }
+    if (reduced.matches || !document.startViewTransition) { swap(); clearPull(); return null; }
     clearTimeout(release);
     const vertical = wide.matches;
     // on phones the chapter bars are hidden and only the single menu bar stays put
@@ -149,9 +150,91 @@
     root.style.setProperty('--turn-distance', `${(vertical ? body.getBoundingClientRect().right : window.innerHeight) - barsTaken * size}px`);
     root.style.setProperty('--turn-clip', `${clipped * size}px`);
     turning = true;
-    const done = () => { turning = false; delete root.dataset.turn; clearPull(); };
-    document.startViewTransition(swap).finished.then(done, done);
+    if (scrubbed) root.dataset.scrub = '';
+    const done = () => { turning = false; delete root.dataset.turn; delete root.dataset.scrub; clearPull(); };
+    const transition = document.startViewTransition(swap);
+    transition.finished.then(done, done);
+    return transition;
   }
+
+  // A mouse-wheel turn follows the wheel: the page and its bar move as far as the wheel is turned, either way, and stay
+  // wherever the wheel leaves them. They glide after the wheel the way the page itself scrolls (Lenis's lerp). Reaching
+  // the far side completes the turn; reaching the side it began on puts that page back.
+  let scrub = null;
+  const canScrub = () => !reduced.matches && Boolean(document.startViewTransition);
+  function startScrub(direction) {
+    const from = current;
+    const fromTop = window.scrollY;
+    const transition = show(current + direction, { end: direction < 0, scrubbed: true });
+    if (!transition) return false;
+    const distance = Math.max(1, parseFloat(root.style.getPropertyValue('--turn-distance')) || window.innerWidth);
+    scrub = { direction, from, fromTop, transition, distance, target: 0, shown: 0, animations: null, frame: 0, last: 0 };
+    const own = scrub;
+    transition.ready.then(() => {
+      if (scrub !== own) return;
+      own.animations = document.getAnimations().filter((animation) => animation.effect?.pseudoElement?.startsWith('::view-transition'));
+      own.animations.forEach((animation) => animation.pause());
+      scrubFrame();
+    }, () => {});
+    transition.finished.finally(() => {
+      if (scrub !== own) return;
+      cancelAnimationFrame(own.frame);
+      scrub = null;
+    });
+    return true;
+  }
+  // `travel`: wheel px, positive toward the page ahead
+  function moveScrub(travel) {
+    scrub.target = Math.min(1, Math.max(0, scrub.target + (travel * SCRUB_RATE) / scrub.distance));
+    scrubFrame();
+  }
+  // sends a paused turn the rest of the way, forward (1) or back (0)
+  function settleScrub(side) {
+    scrub.target = side;
+    scrubFrame();
+  }
+  function scrubFrame() {
+    if (scrub && !scrub.frame) scrub.frame = requestAnimationFrame(scrubStep);
+  }
+  function scrubStep(now) {
+    const s = scrub;
+    if (!s) return;
+    s.frame = 0;
+    // the same easing Lenis gives the page, kept even when frames come unevenly
+    const lerp = window.lenis?.options.lerp || 0.2;
+    const frames = s.last ? Math.min(4, (now - s.last) / (1000 / 60)) : 1;
+    s.last = now;
+    s.shown += (s.target - s.shown) * (1 - (1 - lerp) ** frames);
+    const settled = Math.abs(s.target - s.shown) < 0.002;
+    if (settled) s.shown = s.target;
+    if (!s.animations) { scrubFrame(); return; } // the turn has not started drawing yet
+    s.animations.forEach((animation) => { animation.currentTime = s.shown * animation.effect.getComputedTiming().duration; });
+    if (!settled) scrubFrame();
+    else {
+      s.last = 0;
+      if (s.shown === 1 || s.shown === 0) endScrub();
+    }
+  }
+  function endScrub() {
+    const s = scrub;
+    scrub = null;
+    if (s.shown < 1) {
+      // slid all the way back: the page it began on returns in the same frame the transition is dropped
+      current = s.from;
+      render();
+      relayout();
+      jump(s.fromTop);
+      setHash(s.from);
+    }
+    s.transition.skipTransition();
+  }
+  // While a turn rests part-way the page under it cannot be used: a click sends it to the nearer side.
+  document.addEventListener('click', (event) => {
+    if (!scrub) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    settleScrub(scrub.target >= 0.5 ? 1 : 0);
+  }, true);
 
   const atTop = () => window.scrollY <= NEAR;
   const atBottom = () => window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - NEAR;
@@ -181,49 +264,59 @@
   // Dialogs and zoomed images scroll by themselves.
   const inOverlay = (target) => Boolean(target.closest?.('.kitchenMenu__overlay, [data-zoom-clone], .home-menu'));
 
-  // Only pushes made at the edge count. A gesture that begins there counts at once. The one that scrolled to the edge
-  // first has some of its travel soaked up, so a hard spin stops at the bottom with the end of the page in view while a
-  // wheel kept turning still gets through; fading trackpad momentum never counts.
-  // (Registered after utility/lifeStrip.js, which takes the wheel first while the Life strip still has somewhere to go.)
-  let lastWheel = 0;
-  let lastSize = 0;
-  let began = 0; // the direction of the edge this gesture began at, if any
-  let absorbed = 0; // wheel travel at an edge soaked up from a gesture that did not begin there
+  // The wheel turns the page as soon as the page is at its edge, with no pause and nothing soaked up: wheel travel past the
+  // edge Lenis is still gliding to is kept and carried into the turn once the page arrives, so scrolling runs straight on
+  // into the next page. (Registered after utility/lifeStrip.js, which takes the wheel first while the Life strip still
+  // has somewhere to go.)
+  const carry = { direction: 0, travel: 0, frame: 0 };
+  const dropCarry = () => { cancelAnimationFrame(carry.frame); carry.frame = 0; carry.direction = 0; carry.travel = 0; };
+  function carryOn() {
+    carry.frame = 0;
+    if (!carry.direction || scrub || turning) { dropCarry(); return; }
+    if (!canTurn(carry.direction)) { carry.frame = requestAnimationFrame(carryOn); return; }
+    const { direction, travel } = carry;
+    dropCarry();
+    if (startScrub(direction)) moveScrub(travel);
+  }
+  // the page is at its edge, or Lenis is on its way there
+  const headingTo = (direction) => {
+    const lenis = window.lenis;
+    if (!lenis || canTurn(direction)) return canTurn(direction);
+    return direction > 0
+      ? current < pages.length - 1 && lenis.targetScroll >= lenis.limit - 1
+      : current > 0 && lenis.targetScroll <= 1;
+  };
   window.addEventListener('wheel', (event) => {
     if (!paged.matches || event.ctrlKey || inOverlay(event.target)) return;
+    const size = Math.abs(event.deltaY) * (event.deltaMode === 1 ? 33 : 1);
+    const direction = Math.sign(event.deltaY);
+    const vertical = direction !== 0 && Math.abs(event.deltaY) >= Math.abs(event.deltaX);
+    if (scrub) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if (vertical) moveScrub(size * direction * scrub.direction);
+      return;
+    }
     if (turning) {
       event.preventDefault();
       event.stopImmediatePropagation();
       return;
     }
-    const now = event.timeStamp;
-    const size = Math.abs(event.deltaY) * (event.deltaMode === 1 ? 33 : 1);
-    const direction = Math.sign(event.deltaY);
-    const fresh = now - lastWheel > QUIET_MS;
-    const pushing = size >= PUSH && size >= lastSize;
-    lastWheel = now;
-    lastSize = size;
-    const vertical = direction !== 0 && Math.abs(event.deltaY) >= Math.abs(event.deltaX);
-    if (fresh) {
-      began = vertical && canTurn(direction) ? direction : 0;
-      absorbed = 0;
-    }
-    if (!vertical || !canTurn(direction)) {
-      if (vertical && pull.amount) clearPull();
+    if (!vertical) return;
+    if (!canScrub()) {
+      // reduced motion: a short push at the edge swaps the page at once
+      if (!canTurn(direction)) { if (pull.amount) clearPull(); return; }
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if (addPull(direction, Math.min(size, PULL_STEP) / PULL_WHEEL)) turn(direction);
       return;
     }
-    if (began !== direction) {
-      if (!pushing) return;
-      absorbed += Math.min(size, PULL_STEP);
-      if (absorbed <= PULL_ABSORB) return;
-    }
+    if (!headingTo(direction)) { if (carry.direction) dropCarry(); return; }
     event.preventDefault();
     event.stopImmediatePropagation();
-    if (addPull(direction, Math.min(size, PULL_STEP) / PULL_WHEEL)) {
-      began = 0;
-      absorbed = 0;
-      turn(direction);
-    }
+    if (carry.direction !== direction) { dropCarry(); carry.direction = direction; }
+    carry.travel += size;
+    if (!carry.frame) carryOn();
   }, { passive: false, capture: true });
 
   let touchStart = null;
@@ -264,6 +357,11 @@
     const down = event.key === 'PageDown' || event.key === 'ArrowDown' || (event.key === ' ' && !event.shiftKey);
     const up = event.key === 'PageUp' || event.key === 'ArrowUp' || (event.key === ' ' && event.shiftKey);
     const direction = down ? 1 : up ? -1 : 0;
+    if (scrub && direction) {
+      event.preventDefault();
+      settleScrub(direction === scrub.direction ? 1 : 0);
+      return;
+    }
     if (!canTurn(direction)) return;
     event.preventDefault();
     turn(direction);

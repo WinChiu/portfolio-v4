@@ -1234,7 +1234,7 @@ body :is(.mono, .tabs button, .button--outline, .job__company, .kitchenMenu__nod
 .chapter-bar::after {
   content: "";
   position: absolute;
-  inset: auto var(--sys-space-0) calc(-1 * var(--line-w)) var(--sys-space-0);
+  inset: 100% var(--sys-space-0) auto var(--sys-space-0);
   border-bottom: var(--sys-border-hairline);
 }
 .chapter-bar:hover {
@@ -1373,7 +1373,9 @@ html:has(.home-page.is-paged) {
     border-left: var(--sys-border-hairline);
   }
   .home-page.is-paged .chapter-bar::after {
-    display: none;
+    inset: var(--sys-space-0) auto var(--sys-space-0) 100%;
+    border-bottom: 0;
+    border-right: var(--sys-border-hairline);
   }
   .home-page.is-paged .chapter-bar span:last-child {
     writing-mode: vertical-rl;
@@ -1383,6 +1385,11 @@ html:has(.home-page.is-paged) {
     left: calc((var(--bar) + 1) * var(--comp-nav-width-home));
     border-left: 0;
     border-right: var(--sys-border-hairline);
+  }
+  .home-page.is-paged .chapter-bar.is-passed::after {
+    inset: var(--sys-space-0) 100% var(--sys-space-0) auto;
+    border-right: 0;
+    border-left: var(--sys-border-hairline);
   }
 }
 @media (max-width: 64rem) {
@@ -1411,7 +1418,7 @@ html:has(.home-page.is-paged) {
   .home-page.is-paged .home-bar::after {
     content: "";
     position: absolute;
-    inset: auto var(--sys-space-0) calc(-1 * var(--line-w)) var(--sys-space-0);
+    inset: 100% var(--sys-space-0) auto var(--sys-space-0);
     border-bottom: var(--sys-border-hairline);
   }
 }
@@ -1597,6 +1604,21 @@ html[data-turn=forward][data-axis=y]::view-transition-new(root) {
 html[data-turn=back][data-axis=y]::view-transition-old(root) {
   clip-path: inset(var(--turn-clip) 0 0 0);
   animation-name: page-turn-out-y;
+}
+
+html[data-turn] .cursor {
+  visibility: hidden;
+}
+
+html[data-turn].has-cursor,
+html[data-turn].has-cursor * {
+  cursor: auto !important;
+}
+
+html[data-scrub]::view-transition-group(*),
+html[data-scrub]::view-transition-new(root),
+html[data-scrub]::view-transition-old(root) {
+  animation-timing-function: linear !important;
 }
 
 @keyframes page-turn-in-x {
@@ -2530,7 +2552,7 @@ html[data-turn=back][data-axis=y]::view-transition-old(root) {
 
 .kitchenMenu__stepRow {
   display: grid;
-  grid-template-columns: var(--sys-space-4xl) minmax(0, 1fr);
+  grid-template-columns: var(--sys-space-xl) minmax(0, 1fr);
   gap: var(--sys-space-md);
   align-items: start;
   font-size: var(--sys-font-size-small);
