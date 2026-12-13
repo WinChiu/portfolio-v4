@@ -3,7 +3,7 @@
 // The hero and each chapter are shown one page at a time (.is-paged, set by utility/homeNavigation.js), and a bar is
 // either on the side already reached or on the side still ahead, never in between. Over 1024px the bars are vertical
 // strips on the left and right; below that they are full-width bars at the top and bottom. --passed is how many are
-// reached. Turning a page slides the new one and its bar across (a view transition); the slide always runs to the end.
+// reached. Turning a page slides the live chapter and its bar across.
 // Very short narrow screens are the exception: one long page, with the bars scrolling along.
 //
 // --home-bar is a horizontal bar's height, --home-stack the height all of them take together, --home-tabs-top the
@@ -17,6 +17,8 @@
   --home-side-right: var(--comp-nav-none);
   --home-side-bottom: var(--home-bar);
 }
+
+.chapter-viewport { display: contents; }
 
 .chapter-bar {
   position: sticky;
@@ -102,7 +104,7 @@ html:has(.home-page.is-paged) { overscroll-behavior-y: none; }
 
   // The other pages wait far below the screen: out of sight and of the tab order, adding no scroll height, and too far
   // down for their scroll reveals to fire before they are shown.
-  :is(section.hero, section.chapter):not(.is-current) {
+  .chapter-viewport:not(.is-turn-page) > :is(section.hero, section.chapter):not(.is-current) {
     position: fixed;
     top: 10000vh;
     left: var(--sys-space-0);
@@ -151,14 +153,15 @@ html:has(.home-page.is-paged) { overscroll-behavior-y: none; }
       border-top: 0;
       border-left: var(--sys-border-hairline);
 
-      // the line on the other side lies just outside the bar, exactly over its neighbour's line, so a bar that moves on
-      // its own during a page turn still has a line on each side. It is placed by the bar's edge (left: 100%), not by
-      // --line-w: a hairline is drawn thinner than --line-w on scaled screens, and an offset by it would show two lines.
+      // Each seam belongs to one bar. Only the detached edge of a moving stack needs an extra rule.
       &::after {
+        content: none;
         inset: var(--sys-space-0) auto var(--sys-space-0) 100%;
         border-bottom: 0;
         border-right: var(--sys-border-hairline);
       }
+
+      &.is-turn-edge::after { content: ''; }
 
       // the name reads top to bottom, turned a quarter; the number stays upright
       span:last-child { writing-mode: vertical-rl; }
@@ -316,68 +319,27 @@ html:has(.home-page.is-paged) { overscroll-behavior-y: none; }
   .home-menu__list { transition: none; }
 }
 
-// ---- the page turn. The bars are named groups, so each glides to its new side; the rest of the page is the root
-// snapshot. Forward, the new page comes in from the right behind its bar; back, the old one leaves to the right.
-// --turn-distance is how far a bar travels, --turn-clip the bar area cut off the sliding page (both set by the script).
-html[data-turn] {
-  // the sliding page stays out of the scrollbar's strip, and is solid so the page under it does not show through
-  &::view-transition-group(root) { clip-path: inset(0 var(--turn-gutter, 0) 0 0); }
-  &::view-transition-old(root),
-  &::view-transition-new(root) { background: var(--sys-color-background); }
+// Each chapter keeps its own scroll position while the page and bars move.
+html[data-turn] { overflow-x: clip; }
+.home-page.is-paged {
+  main { min-height: var(--turn-height, auto); }
+  .chapter-viewport.is-turn-page {
+    position: fixed;
+    display: block;
+    inset: var(--turn-top) auto var(--turn-bottom) var(--turn-left);
+    width: var(--turn-width);
+    z-index: var(--sys-z-content);
+    overflow: hidden;
+    background: var(--sys-color-background);
+    --home-tabs-top: var(--sys-space-0);
+    --home-stack: calc(var(--turn-top) + var(--turn-bottom));
 
-  &::view-transition-group(*) {
-    animation-duration: var(--sys-motion-duration-curtain);
-    animation-timing-function: var(--sys-motion-ease-smooth);
+    &.is-turn-front { z-index: var(--sys-z-raised); }
   }
 
-  &::view-transition-old(*),
-  &::view-transition-new(*) {
-    animation: none;
-    mix-blend-mode: normal;
+  main > .chapter-bar.chapter-bar.is-turning-bar {
+    z-index: calc(var(--sys-z-sticky) + var(--sys-z-tabs));
   }
-
-  // a bar shows only its new look while it travels
-  &::view-transition-old(*):not(:only-child) { opacity: 0; }
-  &::view-transition-old(root):not(:only-child) { opacity: 1; }
-}
-html[data-turn='forward']::view-transition-new(root) {
-  clip-path: inset(0 0 0 var(--turn-clip));
-  animation: page-turn-in-x var(--sys-motion-duration-curtain) var(--sys-motion-ease-smooth) both;
-}
-html[data-turn='back']::view-transition-old(root) {
-  z-index: var(--sys-z-content);
-  clip-path: inset(0 0 0 var(--turn-clip));
-  animation: page-turn-out-x var(--sys-motion-duration-curtain) var(--sys-motion-ease-smooth) both;
-}
-// horizontal bars: the same turn, upwards
-html[data-turn='forward'][data-axis='y']::view-transition-new(root) {
-  clip-path: inset(var(--turn-clip) 0 0 0);
-  animation-name: page-turn-in-y;
-}
-html[data-turn='back'][data-axis='y']::view-transition-old(root) {
-  clip-path: inset(var(--turn-clip) 0 0 0);
-  animation-name: page-turn-out-y;
-}
-// The custom cursor reads the live page behind it, which a page turn covers with still pictures: it is left out of the
-// turn, and the system pointer stands in until the turn is over.
-html[data-turn] .cursor { visibility: hidden; }
-html[data-turn].has-cursor,
-html[data-turn].has-cursor * { cursor: auto !important; }
-// a turn the mouse wheel drives (data-scrub) moves evenly with the wheel; the script eases it as it follows
-html[data-scrub]::view-transition-group(*),
-html[data-scrub]::view-transition-new(root),
-html[data-scrub]::view-transition-old(root) { animation-timing-function: linear !important; }
-@keyframes page-turn-in-x {
-  from { transform: translateX(var(--turn-distance)); }
-}
-@keyframes page-turn-out-x {
-  to { transform: translateX(var(--turn-distance)); }
-}
-@keyframes page-turn-in-y {
-  from { transform: translateY(var(--turn-distance)); }
-}
-@keyframes page-turn-out-y {
-  to { transform: translateY(var(--turn-distance)); }
 }
 
 // ---- phones: the home bar's type matches the project pages' bar ("Back", the section button and the menu rows)

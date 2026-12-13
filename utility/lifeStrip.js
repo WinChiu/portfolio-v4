@@ -91,7 +91,8 @@
       wheelFrame = requestAnimationFrame(glide);
     };
     window.addEventListener('wheel', (event) => {
-      if (animation || offPage() || !mouse.matches || event.ctrlKey || Math.abs(event.deltaY) < Math.abs(event.deltaX)) return;
+      if (animation || offPage() || document.documentElement.hasAttribute('data-turn')
+        || !mouse.matches || event.ctrlKey || Math.abs(event.deltaY) < Math.abs(event.deltaX)) return;
       if (event.target.closest && event.target.closest('.kitchenMenu__sheet, [data-zoom-clone]')) return;
       const left = viewport.scrollLeft;
       const wantsRight = event.deltaY > 0 && atBottom() && left < maxLeft() - 1;

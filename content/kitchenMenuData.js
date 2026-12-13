@@ -1,5 +1,5 @@
-// Generated from content/kitchen-menu.csv by scripts/build-kitchen-menu.js.
-// Do not edit by hand: edit the CSV and run `npm run build:kitchen`.
+// Generated from content/kitchen-menu.csv and content/kitchen-icons.json.
+// Do not edit by hand. Run `npm run build:kitchen`.
 window.__KITCHEN_MENU__ = [
   {
     "course": "main",
@@ -32,7 +32,192 @@ window.__KITCHEN_MENU__ = [
     "effort": 1,
     "imageSrc": "/img/web/dish/image-dish-braised-pork-rice.webp",
     "imageAltEn": "Braised pork rice",
-    "imageClass": "kitchen__photo--focus-1"
+    "imageClass": "kitchen__photo--focus-1",
+    "ingredients": [
+      {
+        "name": "Pork belly strips",
+        "icon": "pork",
+        "qty": "1 kg"
+      },
+      {
+        "name": "Shallots",
+        "icon": "red_onion",
+        "qty": "6"
+      },
+      {
+        "name": "Garlic",
+        "icon": "garlic",
+        "qty": "6 cloves"
+      },
+      {
+        "name": "Scallions",
+        "icon": "scallion",
+        "qty": "2"
+      },
+      {
+        "name": "Dark brown sugar",
+        "icon": "brown_sugar",
+        "qty": "1 spoonful"
+      },
+      {
+        "name": "Oyster sauce",
+        "icon": "oyster_sauce",
+        "qty": "2 spoonfuls"
+      },
+      {
+        "name": "Soy sauce",
+        "icon": "soy_sauce",
+        "qty": "A splash"
+      },
+      {
+        "name": "Rice wine",
+        "icon": "wine_white",
+        "qty": "As needed"
+      },
+      {
+        "name": "Water",
+        "icon": "water",
+        "qty": "To cover"
+      },
+      {
+        "name": "Ground white pepper",
+        "icon": "white_pepper",
+        "qty": "To taste"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Render the pork fat",
+        "text": "Cook the pork belly strips in a pressure cooker with the lid off until the fat renders and the meat is opaque on the outside.",
+        "food": [
+          {
+            "name": "Pork belly strips",
+            "icon": "pork",
+            "qty": "1 kg"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Pressure cooker",
+            "icon": "stock_pot"
+          },
+          {
+            "name": "Wooden spoon",
+            "icon": "wooden_spoon"
+          }
+        ]
+      },
+      {
+        "title": "Fry the aromatics",
+        "text": "Fry the shallots in the pork fat until fragrant. Stir in the garlic, scallions and brown sugar.",
+        "food": [
+          {
+            "name": "Shallots",
+            "icon": "red_onion",
+            "qty": "6"
+          },
+          {
+            "name": "Garlic",
+            "icon": "garlic",
+            "qty": "6 cloves"
+          },
+          {
+            "name": "Scallions",
+            "icon": "scallion",
+            "qty": "2"
+          },
+          {
+            "name": "Dark brown sugar",
+            "icon": "brown_sugar",
+            "qty": "1 spoonful"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Pressure cooker",
+            "icon": "stock_pot"
+          },
+          {
+            "name": "Wooden spoon",
+            "icon": "wooden_spoon"
+          }
+        ]
+      },
+      {
+        "title": "Caramelize the sauces",
+        "text": "Add the oyster sauce and a splash of soy sauce. Stir-fry until fragrant.",
+        "food": [
+          {
+            "name": "Oyster sauce",
+            "icon": "oyster_sauce",
+            "qty": "2 spoonfuls"
+          },
+          {
+            "name": "Soy sauce",
+            "icon": "soy_sauce",
+            "qty": "A splash"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Pressure cooker",
+            "icon": "stock_pot"
+          },
+          {
+            "name": "Wooden spoon",
+            "icon": "wooden_spoon"
+          }
+        ]
+      },
+      {
+        "title": "Add the braising liquid",
+        "text": "Pour in the rice wine, then add just enough water to cover the pork.",
+        "food": [
+          {
+            "name": "Rice wine",
+            "icon": "wine_white",
+            "qty": "As needed"
+          },
+          {
+            "name": "Water",
+            "icon": "water",
+            "qty": "To cover"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Pressure cooker",
+            "icon": "stock_pot"
+          }
+        ]
+      },
+      {
+        "title": "Braise the pork",
+        "text": "Sprinkle in the white pepper. Cover and cook for 25 minutes.",
+        "food": [
+          {
+            "name": "Ground white pepper",
+            "icon": "white_pepper",
+            "qty": "To taste"
+          },
+          {
+            "name": "Pork belly strips",
+            "icon": "pork",
+            "qty": "1 kg"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Pressure cooker",
+            "icon": "stock_pot"
+          },
+          {
+            "name": "Kitchen timer",
+            "icon": "kitchen_timer"
+          }
+        ]
+      }
+    ]
   },
   {
     "course": "snack",
@@ -54,7 +239,237 @@ window.__KITCHEN_MENU__ = [
     "effort": 2,
     "imageSrc": "/img/web/dish/image-dish-sweet-and-sour-pork.webp",
     "imageAltEn": "Sweet and sour pork",
-    "imageClass": "kitchen__photo--focus-2"
+    "imageClass": "kitchen__photo--focus-2",
+    "ingredients": [
+      {
+        "name": "Pork loin strips",
+        "icon": "pork",
+        "qty": "500 g"
+      },
+      {
+        "name": "Sweet potato starch",
+        "icon": "cornstarch",
+        "qty": "90 g"
+      },
+      {
+        "name": "Soy sauce",
+        "icon": "soy_sauce",
+        "qty": "1 tbsp"
+      },
+      {
+        "name": "Ketchup",
+        "icon": "ketchup",
+        "qty": "6 tbsp"
+      },
+      {
+        "name": "Sugar",
+        "icon": "sugar",
+        "qty": "1½ tbsp"
+      },
+      {
+        "name": "White vinegar",
+        "icon": "white_wine_vinegar",
+        "qty": "1½ tbsp"
+      },
+      {
+        "name": "Ground white pepper",
+        "icon": "white_pepper",
+        "qty": "To taste"
+      },
+      {
+        "name": "Salt",
+        "icon": "salt",
+        "qty": "To taste"
+      },
+      {
+        "name": "Sesame seeds",
+        "icon": "sesame_seeds",
+        "qty": "To taste"
+      },
+      {
+        "name": "Egg",
+        "icon": "eggs",
+        "qty": "1"
+      },
+      {
+        "name": "Cooking oil",
+        "icon": "vegetable_oil",
+        "qty": "As needed"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Coat the pork",
+        "text": "In a bowl, mix the pork strips with the egg, salt, white pepper, some of the soy sauce and the sweet potato starch. Reserve the remaining soy sauce for the glaze.",
+        "food": [
+          {
+            "name": "Pork loin strips",
+            "icon": "pork",
+            "qty": "500 g"
+          },
+          {
+            "name": "Egg",
+            "icon": "eggs",
+            "qty": "1"
+          },
+          {
+            "name": "Salt",
+            "icon": "salt",
+            "qty": "To taste"
+          },
+          {
+            "name": "Ground white pepper",
+            "icon": "white_pepper",
+            "qty": "To taste"
+          },
+          {
+            "name": "Soy sauce",
+            "icon": "soy_sauce"
+          },
+          {
+            "name": "Sweet potato starch",
+            "icon": "cornstarch",
+            "qty": "90 g"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Bowl",
+            "icon": "bowl"
+          },
+          {
+            "name": "Chopsticks",
+            "icon": "chopsticks"
+          }
+        ]
+      },
+      {
+        "title": "Fry in batches",
+        "text": "Heat oil in a wok. Add the coated strips one at a time so they stay separate. Fry in batches and lift out to drain.",
+        "food": [
+          {
+            "name": "Pork loin strips",
+            "icon": "pork",
+            "qty": "500 g"
+          },
+          {
+            "name": "Cooking oil",
+            "icon": "vegetable_oil",
+            "qty": "As needed"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Wok",
+            "icon": "wok"
+          },
+          {
+            "name": "Chopsticks",
+            "icon": "chopsticks"
+          },
+          {
+            "name": "Strainer",
+            "icon": "strainer"
+          }
+        ]
+      },
+      {
+        "title": "Fry again for crunch",
+        "text": "Skim the crumbs from the oil. Raise the heat and fry the pork a second time until crisp, then drain.",
+        "food": [
+          {
+            "name": "Pork loin strips",
+            "icon": "pork",
+            "qty": "500 g"
+          },
+          {
+            "name": "Cooking oil",
+            "icon": "vegetable_oil",
+            "qty": "As needed"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Wok",
+            "icon": "wok"
+          },
+          {
+            "name": "Strainer",
+            "icon": "strainer"
+          }
+        ]
+      },
+      {
+        "title": "Make the sweet and sour glaze",
+        "text": "Heat a little oil in the wok. Stir in the ketchup, vinegar, remaining soy sauce and sugar.",
+        "food": [
+          {
+            "name": "Cooking oil",
+            "icon": "vegetable_oil",
+            "qty": "As needed"
+          },
+          {
+            "name": "Ketchup",
+            "icon": "ketchup",
+            "qty": "6 tbsp"
+          },
+          {
+            "name": "White vinegar",
+            "icon": "white_wine_vinegar",
+            "qty": "1½ tbsp"
+          },
+          {
+            "name": "Soy sauce",
+            "icon": "soy_sauce"
+          },
+          {
+            "name": "Sugar",
+            "icon": "sugar",
+            "qty": "1½ tbsp"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Wok",
+            "icon": "wok"
+          },
+          {
+            "name": "Wooden spoon",
+            "icon": "wooden_spoon"
+          }
+        ]
+      },
+      {
+        "title": "Glaze and serve",
+        "text": "Toss the pork in the glaze until evenly coated. Sprinkle with sesame seeds to taste and serve.",
+        "food": [
+          {
+            "name": "Pork loin strips",
+            "icon": "pork",
+            "qty": "500 g"
+          },
+          {
+            "name": "Sweet and sour glaze",
+            "icon": "ramekin"
+          },
+          {
+            "name": "Sesame seeds",
+            "icon": "sesame_seeds",
+            "qty": "To taste"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Wok",
+            "icon": "wok"
+          },
+          {
+            "name": "Wooden spoon",
+            "icon": "wooden_spoon"
+          }
+        ]
+      }
+    ]
   },
   {
     "course": "noodle",
@@ -76,7 +491,252 @@ window.__KITCHEN_MENU__ = [
     "effort": 2,
     "imageSrc": "/img/web/dish/image-dish-three-cup-chicken.webp",
     "imageAltEn": "Three cup chicken",
-    "imageClass": "kitchen__photo--focus-1"
+    "imageClass": "kitchen__photo--focus-1",
+    "ingredients": [
+      {
+        "name": "Chicken legs",
+        "icon": "chicken",
+        "qty": "2"
+      },
+      {
+        "name": "Sesame oil",
+        "icon": "sesame_oil",
+        "qty": "30 g"
+      },
+      {
+        "name": "Ginger",
+        "icon": "ginger",
+        "qty": "40 g"
+      },
+      {
+        "name": "Thai basil",
+        "icon": "basil",
+        "qty": "15 g"
+      },
+      {
+        "name": "Soy sauce",
+        "icon": "soy_sauce",
+        "qty": "5 tbsp"
+      },
+      {
+        "name": "Rock sugar",
+        "icon": "sugar",
+        "qty": "30 g"
+      },
+      {
+        "name": "Water",
+        "icon": "water",
+        "qty": "4 tbsp"
+      },
+      {
+        "name": "Potato starch",
+        "icon": "cornstarch",
+        "qty": "1 tbsp"
+      },
+      {
+        "name": "Rice wine",
+        "icon": "wine_white",
+        "qty": "5 tbsp"
+      },
+      {
+        "name": "Chilies",
+        "icon": "chili_pepper",
+        "qty": "20 g"
+      },
+      {
+        "name": "Garlic",
+        "icon": "garlic",
+        "qty": "40 g"
+      },
+      {
+        "name": "Cooking oil",
+        "icon": "vegetable_oil",
+        "qty": "As needed"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Marinate the chicken",
+        "text": "Toss the chicken with the potato starch and a little of the soy sauce and rice wine. Reserve the rest for cooking.",
+        "food": [
+          {
+            "name": "Chicken legs",
+            "icon": "chicken",
+            "qty": "2"
+          },
+          {
+            "name": "Soy sauce",
+            "icon": "soy_sauce"
+          },
+          {
+            "name": "Rice wine",
+            "icon": "wine_white"
+          },
+          {
+            "name": "Potato starch",
+            "icon": "cornstarch",
+            "qty": "1 tbsp"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Bowl",
+            "icon": "bowl"
+          },
+          {
+            "name": "Chopsticks",
+            "icon": "chopsticks"
+          }
+        ]
+      },
+      {
+        "title": "Brown the chicken",
+        "text": "Heat a little oil in a wok. Sear the chicken until golden on both sides, then lift it out to drain.",
+        "food": [
+          {
+            "name": "Chicken legs",
+            "icon": "chicken",
+            "qty": "2"
+          },
+          {
+            "name": "Cooking oil",
+            "icon": "vegetable_oil",
+            "qty": "As needed"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Wok",
+            "icon": "wok"
+          },
+          {
+            "name": "Chopsticks",
+            "icon": "chopsticks"
+          }
+        ]
+      },
+      {
+        "title": "Caramelize the sugar",
+        "text": "Fry the ginger and garlic in the rendered chicken fat. Add the rock sugar and stir over low heat until golden.",
+        "food": [
+          {
+            "name": "Ginger",
+            "icon": "ginger",
+            "qty": "40 g"
+          },
+          {
+            "name": "Garlic",
+            "icon": "garlic",
+            "qty": "40 g"
+          },
+          {
+            "name": "Rock sugar",
+            "icon": "sugar",
+            "qty": "30 g"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Wok",
+            "icon": "wok"
+          },
+          {
+            "name": "Wooden spoon",
+            "icon": "wooden_spoon"
+          }
+        ]
+      },
+      {
+        "title": "Reduce the sauce",
+        "text": "Return the chicken to the wok. Add the sesame oil, remaining soy sauce, rice wine and water, saving a splash of wine for the finish. Simmer over low heat until the sauce thickens.",
+        "food": [
+          {
+            "name": "Chicken legs",
+            "icon": "chicken",
+            "qty": "2"
+          },
+          {
+            "name": "Sesame oil",
+            "icon": "sesame_oil",
+            "qty": "30 g"
+          },
+          {
+            "name": "Soy sauce",
+            "icon": "soy_sauce"
+          },
+          {
+            "name": "Rice wine",
+            "icon": "wine_white"
+          },
+          {
+            "name": "Water",
+            "icon": "water",
+            "qty": "4 tbsp"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Wok",
+            "icon": "wok"
+          },
+          {
+            "name": "Wooden spoon",
+            "icon": "wooden_spoon"
+          }
+        ]
+      },
+      {
+        "title": "Transfer to a clay pot",
+        "text": "Stir in the chilies. Transfer everything to a clay pot and cook until the chicken is done.",
+        "food": [
+          {
+            "name": "Chilies",
+            "icon": "chili_pepper",
+            "qty": "20 g"
+          },
+          {
+            "name": "Chicken legs",
+            "icon": "chicken",
+            "qty": "2"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Wok",
+            "icon": "wok"
+          },
+          {
+            "name": "Clay pot",
+            "icon": "casserole_dish"
+          },
+          {
+            "name": "Wooden spoon",
+            "icon": "wooden_spoon"
+          }
+        ]
+      },
+      {
+        "title": "Finish with basil",
+        "text": "Add the basil, cover the pot and drizzle in the last splash of rice wine.",
+        "food": [
+          {
+            "name": "Thai basil",
+            "icon": "basil",
+            "qty": "15 g"
+          },
+          {
+            "name": "Rice wine",
+            "icon": "wine_white"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Clay pot",
+            "icon": "casserole_dish"
+          }
+        ]
+      }
+    ]
   },
   {
     "course": "main",
@@ -98,7 +758,291 @@ window.__KITCHEN_MENU__ = [
     "effort": 1,
     "imageSrc": "/img/web/dish/image-dish-stir-fried-pork-with-scallions.webp",
     "imageAltEn": "Stir fried pork with scallions",
-    "imageClass": "kitchen__photo--focus-3"
+    "imageClass": "kitchen__photo--focus-3",
+    "ingredients": [
+      {
+        "name": "Sliced pork loin",
+        "icon": "pork",
+        "qty": "300 g"
+      },
+      {
+        "name": "Salt",
+        "icon": "salt",
+        "qty": "⅛ tsp"
+      },
+      {
+        "name": "Ground white pepper",
+        "icon": "white_pepper",
+        "qty": "⅛ tsp"
+      },
+      {
+        "name": "Potato starch",
+        "icon": "cornstarch",
+        "qty": "1 tbsp"
+      },
+      {
+        "name": "Oil (marinade)",
+        "icon": "vegetable_oil",
+        "qty": "1 tsp"
+      },
+      {
+        "name": "Rice wine (marinade)",
+        "icon": "wine_white",
+        "qty": "1 tbsp"
+      },
+      {
+        "name": "Water (marinade)",
+        "icon": "water",
+        "qty": "4 tbsp"
+      },
+      {
+        "name": "Oyster sauce (marinade)",
+        "icon": "oyster_sauce",
+        "qty": "1 tbsp"
+      },
+      {
+        "name": "Soy sauce (marinade)",
+        "icon": "soy_sauce",
+        "qty": "1 tbsp"
+      },
+      {
+        "name": "Cooking oil",
+        "icon": "vegetable_oil",
+        "qty": "As needed"
+      },
+      {
+        "name": "Scallion whites",
+        "icon": "scallion",
+        "qty": "50 g"
+      },
+      {
+        "name": "Scallion greens",
+        "icon": "scallion",
+        "qty": "50 g"
+      },
+      {
+        "name": "Garlic",
+        "icon": "garlic",
+        "qty": "15 g"
+      },
+      {
+        "name": "Sliced chili",
+        "icon": "chili_pepper",
+        "qty": "10 g"
+      },
+      {
+        "name": "Onion",
+        "icon": "onion",
+        "qty": "100 g"
+      },
+      {
+        "name": "Rice wine",
+        "icon": "wine_white",
+        "qty": "½ tbsp"
+      },
+      {
+        "name": "Water",
+        "icon": "water",
+        "qty": "2 tbsp"
+      },
+      {
+        "name": "Oyster sauce",
+        "icon": "oyster_sauce",
+        "qty": "1 tbsp"
+      },
+      {
+        "name": "Soy sauce",
+        "icon": "soy_sauce",
+        "qty": "1 tbsp"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Marinate the pork",
+        "text": "Toss the pork with the rice wine, soy sauce, oyster sauce, pepper, salt and 2 tbsp of water. Mix in the starch, then add another 2 tbsp of water and the oil. Set aside.",
+        "food": [
+          {
+            "name": "Sliced pork loin",
+            "icon": "pork",
+            "qty": "300 g"
+          },
+          {
+            "name": "Rice wine (marinade)",
+            "icon": "wine_white",
+            "qty": "1 tbsp"
+          },
+          {
+            "name": "Soy sauce (marinade)",
+            "icon": "soy_sauce",
+            "qty": "1 tbsp"
+          },
+          {
+            "name": "Oyster sauce (marinade)",
+            "icon": "oyster_sauce",
+            "qty": "1 tbsp"
+          },
+          {
+            "name": "Ground white pepper",
+            "icon": "white_pepper",
+            "qty": "⅛ tsp"
+          },
+          {
+            "name": "Salt",
+            "icon": "salt",
+            "qty": "⅛ tsp"
+          },
+          {
+            "name": "Water (marinade)",
+            "icon": "water",
+            "qty": "4 tbsp"
+          },
+          {
+            "name": "Potato starch",
+            "icon": "cornstarch",
+            "qty": "1 tbsp"
+          },
+          {
+            "name": "Oil (marinade)",
+            "icon": "vegetable_oil",
+            "qty": "1 tsp"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Bowl",
+            "icon": "bowl"
+          },
+          {
+            "name": "Chopsticks",
+            "icon": "chopsticks"
+          }
+        ]
+      },
+      {
+        "title": "Sear the pork",
+        "text": "Heat oil in a wok. Stir-fry the pork until halfway cooked, then lift it out and let it drain.",
+        "food": [
+          {
+            "name": "Sliced pork loin",
+            "icon": "pork",
+            "qty": "300 g"
+          },
+          {
+            "name": "Cooking oil",
+            "icon": "vegetable_oil",
+            "qty": "As needed"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Wok",
+            "icon": "wok"
+          },
+          {
+            "name": "Strainer",
+            "icon": "strainer"
+          }
+        ]
+      },
+      {
+        "title": "Fry the aromatics",
+        "text": "Use the oil left in the wok to stir-fry the onion, garlic and scallion whites until fragrant.",
+        "food": [
+          {
+            "name": "Onion",
+            "icon": "onion",
+            "qty": "100 g"
+          },
+          {
+            "name": "Garlic",
+            "icon": "garlic",
+            "qty": "15 g"
+          },
+          {
+            "name": "Scallion whites",
+            "icon": "scallion",
+            "qty": "50 g"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Wok",
+            "icon": "wok"
+          },
+          {
+            "name": "Wooden spoon",
+            "icon": "wooden_spoon"
+          }
+        ]
+      },
+      {
+        "title": "Return the pork to the wok",
+        "text": "Add the pork back to the wok with the rice wine, soy sauce, oyster sauce and 2 tbsp of water.",
+        "food": [
+          {
+            "name": "Sliced pork loin",
+            "icon": "pork",
+            "qty": "300 g"
+          },
+          {
+            "name": "Rice wine",
+            "icon": "wine_white",
+            "qty": "½ tbsp"
+          },
+          {
+            "name": "Soy sauce",
+            "icon": "soy_sauce",
+            "qty": "1 tbsp"
+          },
+          {
+            "name": "Oyster sauce",
+            "icon": "oyster_sauce",
+            "qty": "1 tbsp"
+          },
+          {
+            "name": "Water",
+            "icon": "water",
+            "qty": "2 tbsp"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Wok",
+            "icon": "wok"
+          },
+          {
+            "name": "Wooden spoon",
+            "icon": "wooden_spoon"
+          }
+        ]
+      },
+      {
+        "title": "Finish with scallion greens",
+        "text": "Add the scallion greens and sliced chili. Stir-fry until the pork is cooked through and serve.",
+        "food": [
+          {
+            "name": "Scallion greens",
+            "icon": "scallion",
+            "qty": "50 g"
+          },
+          {
+            "name": "Sliced chili",
+            "icon": "chili_pepper",
+            "qty": "10 g"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Wok",
+            "icon": "wok"
+          },
+          {
+            "name": "Wooden spoon",
+            "icon": "wooden_spoon"
+          }
+        ]
+      }
+    ]
   },
   {
     "course": "main",
@@ -168,48 +1112,212 @@ window.__KITCHEN_MENU__ = [
     "ingredients": [
       {
         "name": "Boneless chicken thigh",
+        "icon": "chicken",
         "qty": "1 piece"
       },
       {
         "name": "Mushrooms",
+        "icon": "mushroom",
         "qty": "10"
       },
       {
         "name": "Onion",
+        "icon": "onion",
         "qty": "1/2"
       },
       {
         "name": "Minced garlic",
+        "icon": "garlic",
         "qty": "1 tbsp"
       },
       {
         "name": "Olive oil",
+        "icon": "olive_oil",
         "qty": "As needed"
       },
       {
         "name": "Kimchi",
+        "icon": "kimchi",
         "qty": "As needed"
       },
       {
         "name": "Water",
+        "icon": "water",
         "qty": "As needed"
       },
       {
         "name": "Heavy cream",
+        "icon": "heavy_cream",
         "qty": "As needed"
       },
       {
         "name": "Parsley",
+        "icon": "parsley",
         "qty": "2 sprigs"
       }
     ],
     "steps": [
-      "Cut a few shallow slits in the chicken thigh so it curls less as it cooks.",
-      "Pan-fry the chicken until crisp. Flip it and cook until nearly done.",
-      "In the same pan, fry the onion, garlic, and mushrooms in olive oil until fragrant.",
-      "Stir in the kimchi and add water. Return the chicken to the pan, cover, and simmer over low heat.",
-      "Add the cream. Once the chicken is cooked through, take it out and slice it. Turn up the heat to reduce the sauce.",
-      "Add the chopped parsley. Once the sauce is as thick as you like, serve it with the chicken."
+      {
+        "title": "Score the chicken",
+        "text": "Cut a few shallow slits in the chicken thigh so it curls less as it cooks.",
+        "food": [
+          {
+            "name": "Boneless chicken thigh",
+            "icon": "chicken",
+            "qty": "1 piece"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Chef’s knife",
+            "icon": "chef_knife"
+          },
+          {
+            "name": "Cutting board",
+            "icon": "cutting_board"
+          }
+        ]
+      },
+      {
+        "title": "Pan-fry the chicken",
+        "text": "Pan-fry the chicken until crisp. Flip it and cook until nearly done.",
+        "food": [
+          {
+            "name": "Boneless chicken thigh",
+            "icon": "chicken",
+            "qty": "1 piece"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Frying pan",
+            "icon": "frying_pan"
+          },
+          {
+            "name": "Turner",
+            "icon": "fish_spatula"
+          }
+        ]
+      },
+      {
+        "title": "Sauté the vegetables",
+        "text": "In the same pan, fry the onion, garlic, and mushrooms in olive oil until fragrant.",
+        "food": [
+          {
+            "name": "Onion",
+            "icon": "onion",
+            "qty": "1/2"
+          },
+          {
+            "name": "Minced garlic",
+            "icon": "garlic",
+            "qty": "1 tbsp"
+          },
+          {
+            "name": "Mushrooms",
+            "icon": "mushroom",
+            "qty": "10"
+          },
+          {
+            "name": "Olive oil",
+            "icon": "olive_oil",
+            "qty": "As needed"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Frying pan",
+            "icon": "frying_pan"
+          },
+          {
+            "name": "Wooden spoon",
+            "icon": "wooden_spoon"
+          }
+        ]
+      },
+      {
+        "title": "Simmer with kimchi",
+        "text": "Stir in the kimchi and add water. Return the chicken to the pan, cover, and simmer over low heat.",
+        "food": [
+          {
+            "name": "Kimchi",
+            "icon": "kimchi",
+            "qty": "As needed"
+          },
+          {
+            "name": "Water",
+            "icon": "water",
+            "qty": "As needed"
+          },
+          {
+            "name": "Boneless chicken thigh",
+            "icon": "chicken",
+            "qty": "1 piece"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Frying pan",
+            "icon": "frying_pan"
+          },
+          {
+            "name": "Wooden spoon",
+            "icon": "wooden_spoon"
+          }
+        ]
+      },
+      {
+        "title": "Finish the sauce",
+        "text": "Add the cream. Once the chicken is cooked through, take it out and slice it. Turn up the heat to reduce the sauce.",
+        "food": [
+          {
+            "name": "Heavy cream",
+            "icon": "heavy_cream",
+            "qty": "As needed"
+          },
+          {
+            "name": "Boneless chicken thigh",
+            "icon": "chicken",
+            "qty": "1 piece"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Frying pan",
+            "icon": "frying_pan"
+          },
+          {
+            "name": "Chef’s knife",
+            "icon": "chef_knife"
+          },
+          {
+            "name": "Cutting board",
+            "icon": "cutting_board"
+          }
+        ]
+      },
+      {
+        "title": "Garnish and serve",
+        "text": "Add the chopped parsley. Once the sauce is as thick as you like, serve it with the chicken.",
+        "food": [
+          {
+            "name": "Parsley",
+            "icon": "parsley",
+            "qty": "2 sprigs"
+          },
+          {
+            "name": "Boneless chicken thigh",
+            "icon": "chicken",
+            "qty": "1 piece"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Wooden spoon",
+            "icon": "wooden_spoon"
+          }
+        ]
+      }
     ]
   },
   {
@@ -280,91 +1388,306 @@ window.__KITCHEN_MENU__ = [
     "ingredients": [
       {
         "name": "Water (batter)",
+        "icon": "water",
         "qty": "100 g"
       },
       {
         "name": "All-purpose flour",
+        "icon": "flour",
         "qty": "100 g"
       },
       {
         "name": "Cornstarch",
+        "icon": "cornstarch",
         "qty": "30 g"
       },
       {
         "name": "Eggs",
+        "icon": "eggs",
         "qty": "2"
       },
       {
         "name": "Sliced onion",
+        "icon": "onion",
         "qty": "50 g"
       },
       {
         "name": "Scallions (batter)",
+        "icon": "scallion",
         "qty": "100 g"
       },
       {
         "name": "Prawns",
+        "icon": "prawns",
         "qty": "50 g"
       },
       {
         "name": "Squid",
+        "icon": "squid",
         "qty": "50 g"
       },
       {
         "name": "Shucked oysters",
+        "icon": "oysters",
         "qty": "30 g"
       },
       {
         "name": "Large red chili",
+        "icon": "chili_pepper",
         "qty": "1"
       },
       {
         "name": "Shredded cabbage",
+        "icon": "cabbage",
         "qty": "20 g"
       },
       {
         "name": "Water (sauce)",
+        "icon": "water",
         "qty": "50 g"
       },
       {
         "name": "Sugar",
+        "icon": "sugar",
         "qty": "50 g"
       },
       {
         "name": "Soy sauce",
+        "icon": "soy_sauce",
         "qty": "100 g"
       },
       {
         "name": "White vinegar",
+        "icon": "white_wine_vinegar",
         "qty": "50 g"
       },
       {
         "name": "Chili powder",
+        "icon": "chili_powder",
         "qty": "5 g"
       },
       {
         "name": "Dark sesame oil",
+        "icon": "sesame_oil",
         "qty": "15 g"
       },
       {
         "name": "Scallions (sauce)",
+        "icon": "scallion",
         "qty": "15 g"
       },
       {
         "name": "Garlic",
+        "icon": "garlic",
         "qty": "5 g"
       },
       {
         "name": "White sesame seeds",
+        "icon": "sesame_seeds",
         "qty": "5 g"
       }
     ],
     "steps": [
-      "Mix the flour, cornstarch, eggs, and batter water to make a batter.",
-      "Stir the onion, scallions, prawns, squid, oysters, chili, and cabbage into the batter.",
-      "For the dipping sauce, mix the sauce water, sugar, soy sauce, vinegar, chili powder, sesame oil, scallions, garlic, and sesame seeds.",
-      "Fry the pancake in oil over low heat. Flip it, press it flat, and cook until done.",
-      "Serve the pancake with the dipping sauce."
+      {
+        "title": "Whisk the batter",
+        "text": "Mix the flour, cornstarch, eggs, and batter water to make a batter.",
+        "food": [
+          {
+            "name": "All-purpose flour",
+            "icon": "flour",
+            "qty": "100 g"
+          },
+          {
+            "name": "Cornstarch",
+            "icon": "cornstarch",
+            "qty": "30 g"
+          },
+          {
+            "name": "Eggs",
+            "icon": "eggs",
+            "qty": "2"
+          },
+          {
+            "name": "Water (batter)",
+            "icon": "water",
+            "qty": "100 g"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Bowl",
+            "icon": "bowl"
+          },
+          {
+            "name": "Whisk",
+            "icon": "whisk"
+          }
+        ]
+      },
+      {
+        "title": "Fold in the seafood and vegetables",
+        "text": "Stir the onion, scallions, prawns, squid, oysters, chili, and cabbage into the batter.",
+        "food": [
+          {
+            "name": "Batter",
+            "icon": "bowl"
+          },
+          {
+            "name": "Sliced onion",
+            "icon": "onion",
+            "qty": "50 g"
+          },
+          {
+            "name": "Scallions (batter)",
+            "icon": "scallion",
+            "qty": "100 g"
+          },
+          {
+            "name": "Prawns",
+            "icon": "prawns",
+            "qty": "50 g"
+          },
+          {
+            "name": "Squid",
+            "icon": "squid",
+            "qty": "50 g"
+          },
+          {
+            "name": "Shucked oysters",
+            "icon": "oysters",
+            "qty": "30 g"
+          },
+          {
+            "name": "Large red chili",
+            "icon": "chili_pepper",
+            "qty": "1"
+          },
+          {
+            "name": "Shredded cabbage",
+            "icon": "cabbage",
+            "qty": "20 g"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Bowl",
+            "icon": "bowl"
+          },
+          {
+            "name": "Silicone spatula",
+            "icon": "silicone_spatula"
+          }
+        ]
+      },
+      {
+        "title": "Mix the dipping sauce",
+        "text": "For the dipping sauce, mix the sauce water, sugar, soy sauce, vinegar, chili powder, sesame oil, scallions, garlic, and sesame seeds.",
+        "food": [
+          {
+            "name": "Water (sauce)",
+            "icon": "water",
+            "qty": "50 g"
+          },
+          {
+            "name": "Sugar",
+            "icon": "sugar",
+            "qty": "50 g"
+          },
+          {
+            "name": "Soy sauce",
+            "icon": "soy_sauce",
+            "qty": "100 g"
+          },
+          {
+            "name": "White vinegar",
+            "icon": "white_wine_vinegar",
+            "qty": "50 g"
+          },
+          {
+            "name": "Chili powder",
+            "icon": "chili_powder",
+            "qty": "5 g"
+          },
+          {
+            "name": "Dark sesame oil",
+            "icon": "sesame_oil",
+            "qty": "15 g"
+          },
+          {
+            "name": "Scallions (sauce)",
+            "icon": "scallion",
+            "qty": "15 g"
+          },
+          {
+            "name": "Garlic",
+            "icon": "garlic",
+            "qty": "5 g"
+          },
+          {
+            "name": "White sesame seeds",
+            "icon": "sesame_seeds",
+            "qty": "5 g"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Bowl",
+            "icon": "bowl"
+          },
+          {
+            "name": "Spoon",
+            "icon": "spoon"
+          }
+        ]
+      },
+      {
+        "title": "Fry the pancake",
+        "text": "Fry the pancake in oil over low heat. Flip it, press it flat, and cook until done.",
+        "food": [
+          {
+            "name": "Seafood batter",
+            "icon": "bowl"
+          },
+          {
+            "name": "Cooking oil",
+            "icon": "vegetable_oil"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Frying pan",
+            "icon": "frying_pan"
+          },
+          {
+            "name": "Turner",
+            "icon": "fish_spatula"
+          }
+        ]
+      },
+      {
+        "title": "Serve with the sauce",
+        "text": "Serve the pancake with the dipping sauce.",
+        "food": [
+          {
+            "name": "Seafood pancake",
+            "icon": "crepe_pan"
+          },
+          {
+            "name": "Dipping sauce",
+            "icon": "ramekin"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Turner",
+            "icon": "fish_spatula"
+          },
+          {
+            "name": "Bowl",
+            "icon": "bowl"
+          }
+        ]
+      }
     ]
   },
   {
@@ -523,68 +1846,283 @@ window.__KITCHEN_MENU__ = [
     "ingredients": [
       {
         "name": "Pork belly",
+        "icon": "pork",
         "qty": "325 g"
       },
       {
         "name": "Cooking oil",
+        "icon": "vegetable_oil",
         "qty": "1 tbsp"
       },
       {
         "name": "Scallions",
+        "icon": "scallion",
         "qty": "As needed"
       },
       {
         "name": "Garlic",
+        "icon": "garlic",
         "qty": "As needed"
       },
       {
         "name": "Preserved mustard greens",
+        "icon": "collard_greens",
         "qty": "1/2 bundle"
       },
       {
         "name": "Soy sauce",
+        "icon": "soy_sauce",
         "qty": "5 tbsp"
       },
       {
         "name": "Thick soy sauce",
+        "icon": "soy_sauce",
         "qty": "3 tbsp"
       },
       {
         "name": "Rice wine",
+        "icon": "wine_white",
         "qty": "3 tbsp"
       },
       {
         "name": "Ground white pepper",
+        "icon": "white_pepper",
         "qty": "1/2 tsp"
       },
       {
         "name": "Ground black pepper",
+        "icon": "black_pepper",
         "qty": "A pinch"
       },
       {
         "name": "Umami seasoning",
+        "icon": "dashi_powder",
         "qty": "2 tsp"
       },
       {
         "name": "Rock sugar",
+        "icon": "sugar",
         "qty": "3 tsp"
       },
       {
         "name": "Large chilies",
+        "icon": "chili_pepper",
         "qty": "2"
       },
       {
         "name": "Thinly sliced scallions",
+        "icon": "scallion",
         "qty": "As needed"
       }
     ],
     "steps": [
-      "Soak the preserved mustard greens in water for 20 minutes. Rinse them three times and set aside.",
-      "Slice the pork belly and fry it over medium heat until golden.",
-      "Use the rendered pork fat to fry the scallions and garlic. Add the mustard greens and stir-fry until fragrant.",
-      "Add the seasonings and bring to a boil. Reduce to medium-low heat and simmer for 15 minutes.",
-      "Put the pork and mustard greens in a bowl and lay the chilies on top. Steam in a rice cooker for 1 hour, using three rounds with 2 cups of water each.",
-      "Top with thinly sliced scallions and serve."
+      {
+        "title": "Soak and rinse the greens",
+        "text": "Soak the preserved mustard greens in water for 20 minutes. Rinse them three times and set aside.",
+        "food": [
+          {
+            "name": "Preserved mustard greens",
+            "icon": "collard_greens",
+            "qty": "1/2 bundle"
+          },
+          {
+            "name": "Water",
+            "icon": "water"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Bowl",
+            "icon": "bowl"
+          },
+          {
+            "name": "Colander",
+            "icon": "colander"
+          }
+        ]
+      },
+      {
+        "title": "Brown the pork belly",
+        "text": "Slice the pork belly and fry it over medium heat until golden.",
+        "food": [
+          {
+            "name": "Pork belly",
+            "icon": "pork",
+            "qty": "325 g"
+          },
+          {
+            "name": "Cooking oil",
+            "icon": "vegetable_oil",
+            "qty": "1 tbsp"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Chef’s knife",
+            "icon": "chef_knife"
+          },
+          {
+            "name": "Cutting board",
+            "icon": "cutting_board"
+          },
+          {
+            "name": "Wok",
+            "icon": "wok"
+          }
+        ]
+      },
+      {
+        "title": "Stir-fry the greens",
+        "text": "Use the rendered pork fat to fry the scallions and garlic. Add the mustard greens and stir-fry until fragrant.",
+        "food": [
+          {
+            "name": "Rendered pork fat",
+            "icon": "pork"
+          },
+          {
+            "name": "Scallions",
+            "icon": "scallion",
+            "qty": "As needed"
+          },
+          {
+            "name": "Garlic",
+            "icon": "garlic",
+            "qty": "As needed"
+          },
+          {
+            "name": "Preserved mustard greens",
+            "icon": "collard_greens",
+            "qty": "1/2 bundle"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Wok",
+            "icon": "wok"
+          },
+          {
+            "name": "Wooden spoon",
+            "icon": "wooden_spoon"
+          }
+        ]
+      },
+      {
+        "title": "Season and simmer",
+        "text": "Add the seasonings and bring to a boil. Reduce to medium-low heat and simmer for 15 minutes.",
+        "food": [
+          {
+            "name": "Soy sauce",
+            "icon": "soy_sauce",
+            "qty": "5 tbsp"
+          },
+          {
+            "name": "Thick soy sauce",
+            "icon": "soy_sauce",
+            "qty": "3 tbsp"
+          },
+          {
+            "name": "Rice wine",
+            "icon": "wine_white",
+            "qty": "3 tbsp"
+          },
+          {
+            "name": "Ground white pepper",
+            "icon": "white_pepper",
+            "qty": "1/2 tsp"
+          },
+          {
+            "name": "Ground black pepper",
+            "icon": "black_pepper",
+            "qty": "A pinch"
+          },
+          {
+            "name": "Umami seasoning",
+            "icon": "dashi_powder",
+            "qty": "2 tsp"
+          },
+          {
+            "name": "Rock sugar",
+            "icon": "sugar",
+            "qty": "3 tsp"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Wok",
+            "icon": "wok"
+          },
+          {
+            "name": "Wooden spoon",
+            "icon": "wooden_spoon"
+          }
+        ]
+      },
+      {
+        "title": "Steam the pork and greens",
+        "text": "Put the pork and mustard greens in a bowl and lay the chilies on top. Steam in a rice cooker for 1 hour, using three rounds with 2 cups of water each.",
+        "food": [
+          {
+            "name": "Pork belly",
+            "icon": "pork",
+            "qty": "325 g"
+          },
+          {
+            "name": "Preserved mustard greens",
+            "icon": "collard_greens",
+            "qty": "1/2 bundle"
+          },
+          {
+            "name": "Large chilies",
+            "icon": "chili_pepper",
+            "qty": "2"
+          },
+          {
+            "name": "Steaming water",
+            "icon": "water"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Bowl",
+            "icon": "bowl"
+          },
+          {
+            "name": "Rice cooker",
+            "icon": "rice_cooker"
+          }
+        ]
+      },
+      {
+        "title": "Garnish and serve",
+        "text": "Top with thinly sliced scallions and serve.",
+        "food": [
+          {
+            "name": "Thinly sliced scallions",
+            "icon": "scallion",
+            "qty": "As needed"
+          },
+          {
+            "name": "Pork belly",
+            "icon": "pork",
+            "qty": "325 g"
+          },
+          {
+            "name": "Preserved mustard greens",
+            "icon": "collard_greens",
+            "qty": "1/2 bundle"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Bowl",
+            "icon": "bowl"
+          },
+          {
+            "name": "Chopsticks",
+            "icon": "chopsticks"
+          }
+        ]
+      }
     ]
   },
   {
@@ -688,40 +2226,290 @@ window.__KITCHEN_MENU__ = [
     "ingredients": [
       {
         "name": "Tapioca starch",
+        "icon": "tapioca",
         "qty": "120 g"
       },
       {
         "name": "Potato starch",
+        "icon": "cornstarch",
         "qty": "20 g"
       },
       {
         "name": "Water (starch mixture)",
+        "icon": "water",
         "qty": "150 ml"
       },
       {
         "name": "Dark brown sugar",
+        "icon": "brown_sugar",
         "qty": "60 g"
       },
       {
         "name": "Light brown sugar",
+        "icon": "brown_sugar",
         "qty": "25 g"
       },
       {
         "name": "Water (syrup)",
+        "icon": "water",
         "qty": "300 ml"
       }
     ],
     "steps": [
-      "Lightly grease a heatproof dish with olive oil.",
-      "Mix the tapioca starch and potato starch with 150 ml of water until smooth.",
-      "Bring both sugars and 300 ml of water to a boil over medium heat.",
-      "Pour in the starch mixture and stir.",
-      "Heat the mixture over a hot water bath until thick.",
-      "Pour it into the greased dish and steam in a rice cooker with 1 1/2 cups of water.",
-      "When the cooker switches off, leave the lid closed for 15 minutes.",
-      "Take the dish out and let the jelly cool.",
-      "Remove the jelly from the dish. Dip a knife in ice water and cut the jelly into strips.",
-      "Cut the strips into bite-size pieces and soak them in ice water."
+      {
+        "title": "Grease the dish",
+        "text": "Lightly grease a heatproof dish with olive oil.",
+        "food": [
+          {
+            "name": "Olive oil",
+            "icon": "olive_oil"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Baking dish",
+            "icon": "baking_dish"
+          },
+          {
+            "name": "Pastry brush",
+            "icon": "pastry_brush"
+          }
+        ]
+      },
+      {
+        "title": "Mix the starches",
+        "text": "Mix the tapioca starch and potato starch with 150 ml of water until smooth.",
+        "food": [
+          {
+            "name": "Tapioca starch",
+            "icon": "tapioca",
+            "qty": "120 g"
+          },
+          {
+            "name": "Potato starch",
+            "icon": "cornstarch",
+            "qty": "20 g"
+          },
+          {
+            "name": "Water (starch mixture)",
+            "icon": "water",
+            "qty": "150 ml"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Bowl",
+            "icon": "bowl"
+          },
+          {
+            "name": "Whisk",
+            "icon": "whisk"
+          }
+        ]
+      },
+      {
+        "title": "Make the syrup",
+        "text": "Bring both sugars and 300 ml of water to a boil over medium heat.",
+        "food": [
+          {
+            "name": "Dark brown sugar",
+            "icon": "brown_sugar",
+            "qty": "60 g"
+          },
+          {
+            "name": "Light brown sugar",
+            "icon": "brown_sugar",
+            "qty": "25 g"
+          },
+          {
+            "name": "Water (syrup)",
+            "icon": "water",
+            "qty": "300 ml"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Saucepan",
+            "icon": "saucepan"
+          },
+          {
+            "name": "Wooden spoon",
+            "icon": "wooden_spoon"
+          }
+        ]
+      },
+      {
+        "title": "Stir in the starch mixture",
+        "text": "Pour in the starch mixture and stir.",
+        "food": [
+          {
+            "name": "Starch mixture",
+            "icon": "bowl"
+          },
+          {
+            "name": "Brown sugar syrup",
+            "icon": "maple_syrup"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Saucepan",
+            "icon": "saucepan"
+          },
+          {
+            "name": "Wooden spoon",
+            "icon": "wooden_spoon"
+          }
+        ]
+      },
+      {
+        "title": "Thicken over a water bath",
+        "text": "Heat the mixture over a hot water bath until thick.",
+        "food": [
+          {
+            "name": "Jelly mixture",
+            "icon": "bowl"
+          },
+          {
+            "name": "Water",
+            "icon": "water"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Pot",
+            "icon": "pot"
+          },
+          {
+            "name": "Saucepan",
+            "icon": "saucepan"
+          },
+          {
+            "name": "Wooden spoon",
+            "icon": "wooden_spoon"
+          }
+        ]
+      },
+      {
+        "title": "Steam the jelly",
+        "text": "Pour it into the greased dish and steam in a rice cooker with 1 1/2 cups of water.",
+        "food": [
+          {
+            "name": "Jelly mixture",
+            "icon": "bowl"
+          },
+          {
+            "name": "Steaming water",
+            "icon": "water"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Baking dish",
+            "icon": "baking_dish"
+          },
+          {
+            "name": "Rice cooker",
+            "icon": "rice_cooker"
+          }
+        ]
+      },
+      {
+        "title": "Rest with the lid closed",
+        "text": "When the cooker switches off, leave the lid closed for 15 minutes.",
+        "food": [
+          {
+            "name": "Brown sugar jelly",
+            "icon": "gelatin"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Rice cooker",
+            "icon": "rice_cooker"
+          },
+          {
+            "name": "Kitchen timer",
+            "icon": "kitchen_timer"
+          }
+        ]
+      },
+      {
+        "title": "Cool the jelly",
+        "text": "Take the dish out and let the jelly cool.",
+        "food": [
+          {
+            "name": "Brown sugar jelly",
+            "icon": "gelatin"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Baking dish",
+            "icon": "baking_dish"
+          },
+          {
+            "name": "Oven mitts",
+            "icon": "oven_mitts"
+          }
+        ]
+      },
+      {
+        "title": "Slice into strips",
+        "text": "Remove the jelly from the dish. Dip a knife in ice water and cut the jelly into strips.",
+        "food": [
+          {
+            "name": "Brown sugar jelly",
+            "icon": "gelatin"
+          },
+          {
+            "name": "Ice water",
+            "icon": "water"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Chef’s knife",
+            "icon": "chef_knife"
+          },
+          {
+            "name": "Cutting board",
+            "icon": "cutting_board"
+          },
+          {
+            "name": "Bowl",
+            "icon": "bowl"
+          }
+        ]
+      },
+      {
+        "title": "Cut and chill",
+        "text": "Cut the strips into bite-size pieces and soak them in ice water.",
+        "food": [
+          {
+            "name": "Brown sugar jelly",
+            "icon": "gelatin"
+          },
+          {
+            "name": "Ice water",
+            "icon": "water"
+          }
+        ],
+        "tools": [
+          {
+            "name": "Chef’s knife",
+            "icon": "chef_knife"
+          },
+          {
+            "name": "Cutting board",
+            "icon": "cutting_board"
+          },
+          {
+            "name": "Bowl",
+            "icon": "bowl"
+          }
+        ]
+      }
     ]
   },
   {

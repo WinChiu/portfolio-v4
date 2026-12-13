@@ -2,7 +2,7 @@
 //
 // The hero and each chapter are separate pages, one shown at a time. Pushing on past the bottom of a page (past the top,
 // to go back) turns it. With a mouse wheel the page and its bar follow the wheel, smoothed like the page's own scroll,
-// and may rest part-way; keys, links and swipes slide them across by themselves. Over 1024px the bars are vertical (left
+// and can rest part-way; keys, links and swipes slide them across by themselves. Over 1024px the bars are vertical (left
 // and right), below that horizontal (top and bottom). Phones, and very short narrow screens, keep one long page
 // instead (the sections follow one another and scroll straight through); there this only marks the current one.
 (() => {
@@ -69,7 +69,10 @@
   const root = document.documentElement;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0;
-  let turning = false;
+  let activeTurn = null;
+  let scrub = null;
+  const viewports = pages.map((page) => page.parentElement);
+  const main = pages[0].closest('main');
 
   const markBar = (index) => bars.forEach((bar, i) => {
     if (i === index) bar.setAttribute('aria-current', 'location');
@@ -123,72 +126,114 @@
 
   const setHash = (index) => history.replaceState(null, '', index ? bars[index - 1].getAttribute('href') : location.pathname + location.search);
 
-  // With `scrubbed`, the turn is started but left paused at its beginning for the wheel to move (see startScrub).
-  function show(index, { end = false, scrubbed = false } = {}) {
-    if (turning || index === current || index < 0 || index >= pages.length) return null;
-    const from = current;
-    const swap = () => {
-      jump(0);
-      current = index;
-      render();
-      relayout();
-      jump(end ? root.scrollHeight - window.innerHeight : 0);
-      setHash(index);
-    };
-    // no slide for reduced motion, or where view transitions are not supported
-    if (reduced.matches || !document.startViewTransition) { swap(); clearPull(); return null; }
-    clearTimeout(release);
-    const vertical = wide.matches;
-    // on phones the chapter bars are hidden and only the single menu bar stays put
-    const size = vertical ? bars[0].offsetWidth : bars[0].offsetHeight || menu?.offsetHeight || 0;
-    root.dataset.turn = index > from ? 'forward' : 'back';
-    root.style.setProperty('--turn-gutter', `${Math.max(0, window.innerWidth - body.getBoundingClientRect().right)}px`);
-    root.dataset.axis = vertical ? 'x' : 'y';
-    // a horizontal bar crosses the whole screen from one slot to the other; vertical ones stop beside the stack
-    const barsTaken = vertical ? bars.length + 1 : 1;
-    const clipped = vertical ? Math.max(from, index) + 1 : 1;
-    root.style.setProperty('--turn-distance', `${(vertical ? body.getBoundingClientRect().right : window.innerHeight) - barsTaken * size}px`);
-    root.style.setProperty('--turn-clip', `${clipped * size}px`);
-    turning = true;
-    if (scrubbed) root.dataset.scrub = '';
-    const done = () => { turning = false; delete root.dataset.turn; delete root.dataset.scrub; clearPull(); };
-    const transition = document.startViewTransition(swap);
-    transition.finished.then(done, done);
-    return transition;
+  function arrive(index, top) {
+    jump(0);
+    current = index;
+    render();
+    relayout();
+    jump(top ?? root.scrollHeight - window.innerHeight);
+    setHash(index);
+    clearPull();
+    document.dispatchEvent(new Event('home:turn-end'));
   }
 
-  // A mouse-wheel turn follows the wheel: the page and its bar move as far as the wheel is turned, either way, and stay
-  // wherever the wheel leaves them. They glide after the wheel the way the page itself scrolls (Lenis's lerp). Reaching
-  // the far side completes the turn; reaching the side it began on puts that page back.
-  let scrub = null;
-  const canScrub = () => !reduced.matches && Boolean(document.startViewTransition);
-  function startScrub(direction) {
+  const translate = (vertical, distance) => vertical ? `${distance}px` : `0 ${distance}px`;
+  const canScrub = () => !reduced.matches;
+
+  // Both chapters stay live inside their own scrollports. Move the later one over the earlier one.
+  function show(index, { end = false, scrubbed = false } = {}) {
+    if (activeTurn || index === current || index < 0 || index >= pages.length) return null;
+    if (reduced.matches) { arrive(index, end ? null : 0); return null; }
     const from = current;
     const fromTop = window.scrollY;
-    const transition = show(current + direction, { end: direction < 0, scrubbed: true });
-    if (!transition) return false;
-    const distance = Math.max(1, parseFloat(root.style.getPropertyValue('--turn-distance')) || window.innerWidth);
-    scrub = { direction, from, fromTop, transition, distance, target: 0, shown: 0, animations: null, frame: 0, last: 0 };
-    const own = scrub;
-    transition.ready.then(() => {
-      if (scrub !== own) return;
-      own.animations = document.getAnimations().filter((animation) => animation.effect?.pseudoElement?.startsWith('::view-transition'));
-      own.animations.forEach((animation) => animation.pause());
-      scrubFrame();
-    }, () => {});
-    transition.finished.finally(() => {
-      if (scrub !== own) return;
-      cancelAnimationFrame(own.frame);
-      scrub = null;
+    const earlier = Math.min(from, index);
+    const later = Math.max(from, index);
+    const forward = index > from;
+    const vertical = wide.matches;
+    const { width, height } = bars[0].getBoundingClientRect();
+    const size = vertical ? width : height;
+    const bodyWidth = body.getBoundingClientRect().width;
+    const pageWidth = vertical ? bodyWidth - (bars.length + 1) * size : bodyWidth;
+    const distance = Math.max(1, vertical ? pageWidth : window.innerHeight - size);
+    const movingBars = vertical ? bars.slice(earlier, later) : [bars[later - 1]];
+    const turnEdge = vertical ? movingBars[forward ? movingBars.length - 1 : 0] : null;
+    const tracks = movingBars.map((element) => ({ element, start: 0, end: forward ? -distance : distance }));
+    tracks.push({ element: viewports[later], start: forward ? distance : 0, end: forward ? 0 : distance });
+
+    const state = { from, index, vertical, distance, tracks, movingBars, turnEdge, shown: 0, target: 0, frame: 0, last: 0 };
+    activeTurn = state;
+    clearPull();
+    main.style.setProperty('--turn-height', `${main.getBoundingClientRect().height}px`);
+    root.dataset.turn = forward ? 'forward' : 'back';
+    [from, index].forEach((pageIndex) => {
+      const pane = viewports[pageIndex];
+      pane.style.setProperty('--turn-left', `${vertical ? (pageIndex + 1) * size : 0}px`);
+      pane.style.setProperty('--turn-width', `${pageWidth}px`);
+      pane.style.setProperty('--turn-top', `${vertical ? 0 : size}px`);
+      pane.style.setProperty('--turn-bottom', `${vertical ? 0 : bottomRows(pageIndex) * size}px`);
+      pane.classList.add('is-turn-page');
     });
-    return true;
+    viewports[later].classList.add('is-turn-front');
+    movingBars.forEach((bar) => bar.classList.add('is-turning-bar'));
+    turnEdge?.classList.add('is-turn-edge');
+    viewports[from].scrollTop = fromTop;
+    const destination = viewports[index];
+    destination.scrollTop = end ? destination.scrollHeight : 0;
+    paintTurn(state);
+
+    if (!scrubbed) {
+      const styles = getComputedStyle(root);
+      const time = styles.getPropertyValue('--sys-motion-duration-curtain').trim();
+      const duration = parseFloat(time) * (time.endsWith('ms') ? 1 : 1000);
+      const easing = styles.getPropertyValue('--sys-motion-ease-smooth').trim();
+      state.animations = tracks.map(({ element, start, end: stop }) => element.animate(
+        [{ translate: translate(vertical, start) }, { translate: translate(vertical, stop) }],
+        { duration, easing, fill: 'forwards' },
+      ));
+      Promise.all(state.animations.map((animation) => animation.finished)).then(() => finishTurn(state, true), () => {});
+    }
+    return state;
+  }
+
+  function paintTurn(state) {
+    state.tracks.forEach(({ element, start, end }) => {
+      element.style.translate = translate(state.vertical, start + (end - start) * state.shown);
+    });
+  }
+
+  function finishTurn(state, commit) {
+    if (state !== activeTurn) return;
+    const index = commit ? state.index : state.from;
+    const top = viewports[index].scrollTop;
+    activeTurn = null;
+    scrub = null;
+    cancelAnimationFrame(state.frame);
+    state.animations?.forEach((animation) => animation.cancel());
+    state.tracks.forEach(({ element }) => element.style.removeProperty('translate'));
+    state.movingBars.forEach((bar) => bar.classList.remove('is-turning-bar'));
+    state.turnEdge?.classList.remove('is-turn-edge');
+    [state.from, state.index].forEach((pageIndex) => {
+      const pane = viewports[pageIndex];
+      pane.classList.remove('is-turn-page', 'is-turn-front');
+      ['left', 'width', 'top', 'bottom'].forEach((edge) => pane.style.removeProperty(`--turn-${edge}`));
+    });
+    delete root.dataset.turn;
+    main.style.removeProperty('--turn-height');
+    arrive(index, top);
+  }
+
+  // Wheel travel can stop anywhere and can be reversed.
+  function startScrub(direction) {
+    scrub = show(current + direction, { end: direction < 0, scrubbed: true });
+    if (scrub) scrub.direction = direction;
+    return Boolean(scrub);
   }
   // `travel`: wheel px, positive toward the page ahead
   function moveScrub(travel) {
     scrub.target = Math.min(1, Math.max(0, scrub.target + (travel * SCRUB_RATE) / scrub.distance));
     scrubFrame();
   }
-  // sends a paused turn the rest of the way, forward (1) or back (0)
+  // Sends the turn the rest of the way, forward (1) or back (0).
   function settleScrub(side) {
     scrub.target = side;
     scrubFrame();
@@ -207,34 +252,13 @@
     s.shown += (s.target - s.shown) * (1 - (1 - lerp) ** frames);
     const settled = Math.abs(s.target - s.shown) < 0.002;
     if (settled) s.shown = s.target;
-    if (!s.animations) { scrubFrame(); return; } // the turn has not started drawing yet
-    s.animations.forEach((animation) => { animation.currentTime = s.shown * animation.effect.getComputedTiming().duration; });
+    paintTurn(s);
     if (!settled) scrubFrame();
     else {
       s.last = 0;
-      if (s.shown === 1 || s.shown === 0) endScrub();
+      if (s.shown === 1 || s.shown === 0) finishTurn(s, s.shown === 1);
     }
   }
-  function endScrub() {
-    const s = scrub;
-    scrub = null;
-    if (s.shown < 1) {
-      // slid all the way back: the page it began on returns in the same frame the transition is dropped
-      current = s.from;
-      render();
-      relayout();
-      jump(s.fromTop);
-      setHash(s.from);
-    }
-    s.transition.skipTransition();
-  }
-  // While a turn rests part-way the page under it cannot be used: a click sends it to the nearer side.
-  document.addEventListener('click', (event) => {
-    if (!scrub) return;
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    settleScrub(scrub.target >= 0.5 ? 1 : 0);
-  }, true);
 
   const atTop = () => window.scrollY <= NEAR;
   const atBottom = () => window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - NEAR;
@@ -272,7 +296,7 @@
   const dropCarry = () => { cancelAnimationFrame(carry.frame); carry.frame = 0; carry.direction = 0; carry.travel = 0; };
   function carryOn() {
     carry.frame = 0;
-    if (!carry.direction || scrub || turning) { dropCarry(); return; }
+    if (!carry.direction || activeTurn || !paged.matches || !headingTo(carry.direction)) { dropCarry(); return; }
     if (!canTurn(carry.direction)) { carry.frame = requestAnimationFrame(carryOn); return; }
     const { direction, travel } = carry;
     dropCarry();
@@ -297,7 +321,7 @@
       if (vertical) moveScrub(size * direction * scrub.direction);
       return;
     }
-    if (turning) {
+    if (activeTurn) {
       event.preventDefault();
       event.stopImmediatePropagation();
       return;
@@ -321,7 +345,7 @@
 
   let touchStart = null;
   window.addEventListener('touchstart', (event) => {
-    touchStart = paged.matches && !turning && event.touches.length === 1 && !inOverlay(event.target)
+    touchStart = paged.matches && !activeTurn && event.touches.length === 1 && !inOverlay(event.target)
       ? { x: event.touches[0].clientX, y: event.touches[0].clientY, top: canTurn(-1), bottom: canTurn(1) }
       : null;
   }, { passive: true });
@@ -376,11 +400,18 @@
     if (index < 0) return;
     event.preventDefault();
     event.stopPropagation();
+    if (scrub && (index === scrub.from || index === scrub.index)) {
+      settleScrub(Number(index === scrub.index));
+      return;
+    }
+    if (activeTurn) finishTurn(activeTurn, false);
     show(index);
   }, true);
   window.addEventListener('hashchange', () => {
     const index = indexOfHash(location.hash);
-    if (paged.matches && index >= 0 && index !== current) show(index);
+    if (!paged.matches || index < 0) return;
+    if (activeTurn) finishTurn(activeTurn, false);
+    if (index !== current) show(index);
   });
 
   // The long page: the current chapter is the one in the middle of the screen.
@@ -401,14 +432,18 @@
   window.addEventListener('resize', schedule);
 
   function setMode() {
+    if (activeTurn) finishTurn(activeTurn, !scrub || scrub.target >= 0.5);
     body.classList.toggle('is-paged', paged.matches);
-    bars.forEach((bar, i) => { bar.style.viewTransitionName = paged.matches ? `chapter-bar-${i}` : ''; });
-    if (home) home.style.viewTransitionName = paged.matches ? 'chapter-bar-home' : '';
-    if (menu) menu.style.viewTransitionName = paged.matches ? 'home-menu' : '';
     if (paged.matches) render();
     relayout();
     schedule();
   }
+  window.addEventListener('resize', () => {
+    if (activeTurn) finishTurn(activeTurn, !scrub || scrub.target >= 0.5);
+  });
+  reduced.addEventListener('change', () => {
+    if (activeTurn && reduced.matches) finishTurn(activeTurn, !scrub || scrub.target >= 0.5);
+  });
   paged.addEventListener('change', setMode);
   wide.addEventListener('change', relayout);
   narrow.addEventListener('change', group);

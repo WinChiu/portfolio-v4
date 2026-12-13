@@ -1214,6 +1214,10 @@ body :is(.mono, .tabs button, .button--outline, .job__company, .kitchenMenu__nod
   --home-side-bottom: var(--home-bar);
 }
 
+.chapter-viewport {
+  display: contents;
+}
+
 .chapter-bar {
   position: sticky;
   top: calc(var(--bar) * var(--home-bar));
@@ -1323,7 +1327,7 @@ html:has(.home-page.is-paged) {
 .home-page.is-paged main {
   overflow-x: clip;
 }
-.home-page.is-paged :is(section.hero, section.chapter):not(.is-current) {
+.home-page.is-paged .chapter-viewport:not(.is-turn-page) > :is(section.hero, section.chapter):not(.is-current) {
   position: fixed;
   top: 10000vh;
   left: var(--sys-space-0);
@@ -1373,9 +1377,13 @@ html:has(.home-page.is-paged) {
     border-left: var(--sys-border-hairline);
   }
   .home-page.is-paged .chapter-bar::after {
+    content: none;
     inset: var(--sys-space-0) auto var(--sys-space-0) 100%;
     border-bottom: 0;
     border-right: var(--sys-border-hairline);
+  }
+  .home-page.is-paged .chapter-bar.is-turn-edge::after {
+    content: "";
   }
   .home-page.is-paged .chapter-bar span:last-child {
     writing-mode: vertical-rl;
@@ -1564,83 +1572,31 @@ html:has(.home-page.is-paged) {
     transition: none;
   }
 }
-html[data-turn]::view-transition-group(root) {
-  clip-path: inset(0 var(--turn-gutter, 0) 0 0);
-}
-html[data-turn]::view-transition-old(root), html[data-turn]::view-transition-new(root) {
-  background: var(--sys-color-background);
-}
-html[data-turn]::view-transition-group(*) {
-  animation-duration: var(--sys-motion-duration-curtain);
-  animation-timing-function: var(--sys-motion-ease-smooth);
-}
-html[data-turn]::view-transition-old(*), html[data-turn]::view-transition-new(*) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-html[data-turn]::view-transition-old(*):not(:only-child) {
-  opacity: 0;
-}
-html[data-turn]::view-transition-old(root):not(:only-child) {
-  opacity: 1;
+html[data-turn] {
+  overflow-x: clip;
 }
 
-html[data-turn=forward]::view-transition-new(root) {
-  clip-path: inset(0 0 0 var(--turn-clip));
-  animation: page-turn-in-x var(--sys-motion-duration-curtain) var(--sys-motion-ease-smooth) both;
+.home-page.is-paged main {
+  min-height: var(--turn-height, auto);
 }
-
-html[data-turn=back]::view-transition-old(root) {
+.home-page.is-paged .chapter-viewport.is-turn-page {
+  position: fixed;
+  display: block;
+  inset: var(--turn-top) auto var(--turn-bottom) var(--turn-left);
+  width: var(--turn-width);
   z-index: var(--sys-z-content);
-  clip-path: inset(0 0 0 var(--turn-clip));
-  animation: page-turn-out-x var(--sys-motion-duration-curtain) var(--sys-motion-ease-smooth) both;
+  overflow: hidden;
+  background: var(--sys-color-background);
+  --home-tabs-top: var(--sys-space-0);
+  --home-stack: calc(var(--turn-top) + var(--turn-bottom));
+}
+.home-page.is-paged .chapter-viewport.is-turn-page.is-turn-front {
+  z-index: var(--sys-z-raised);
+}
+.home-page.is-paged main > .chapter-bar.chapter-bar.is-turning-bar {
+  z-index: calc(var(--sys-z-sticky) + var(--sys-z-tabs));
 }
 
-html[data-turn=forward][data-axis=y]::view-transition-new(root) {
-  clip-path: inset(var(--turn-clip) 0 0 0);
-  animation-name: page-turn-in-y;
-}
-
-html[data-turn=back][data-axis=y]::view-transition-old(root) {
-  clip-path: inset(var(--turn-clip) 0 0 0);
-  animation-name: page-turn-out-y;
-}
-
-html[data-turn] .cursor {
-  visibility: hidden;
-}
-
-html[data-turn].has-cursor,
-html[data-turn].has-cursor * {
-  cursor: auto !important;
-}
-
-html[data-scrub]::view-transition-group(*),
-html[data-scrub]::view-transition-new(root),
-html[data-scrub]::view-transition-old(root) {
-  animation-timing-function: linear !important;
-}
-
-@keyframes page-turn-in-x {
-  from {
-    transform: translateX(var(--turn-distance));
-  }
-}
-@keyframes page-turn-out-x {
-  to {
-    transform: translateX(var(--turn-distance));
-  }
-}
-@keyframes page-turn-in-y {
-  from {
-    transform: translateY(var(--turn-distance));
-  }
-}
-@keyframes page-turn-out-y {
-  to {
-    transform: translateY(var(--turn-distance));
-  }
-}
 @media (max-width: 48rem) {
   body .home-menu .home-menu__home {
     font-family: var(--sys-font-family-mono);
@@ -2343,6 +2299,17 @@ html[data-scrub]::view-transition-old(root) {
   min-height: 100%;
 }
 
+.kitchenMenu__credit {
+  margin-block-start: auto;
+  color: var(--sys-color-text-muted);
+  font-size: var(--sys-font-size-caption);
+  line-height: var(--sys-line-height-body);
+  text-align: center;
+}
+.kitchenMenu__credit a {
+  text-decoration: underline;
+}
+
 /* Top row: the dish's number and course on a solid card, the three buttons at the same height. */
 .kitchenMenu__sheetTop {
   --bar-height: var(--sys-space-4xl);
@@ -2540,7 +2507,7 @@ html[data-scrub]::view-transition-old(root) {
 .kitchenMenu__ings li {
   display: flex;
   align-items: center;
-  gap: var(--sys-space-sm);
+  gap: var(--sys-space-xs);
   font-size: var(--sys-font-size-small);
   line-height: var(--sys-line-height-body);
 }
@@ -2550,25 +2517,132 @@ html[data-scrub]::view-transition-old(root) {
   white-space: nowrap;
 }
 
-.kitchenMenu__stepRow {
-  display: grid;
-  grid-template-columns: var(--sys-space-xl) minmax(0, 1fr);
-  gap: var(--sys-space-md);
-  align-items: start;
-  font-size: var(--sys-font-size-small);
-  line-height: var(--sys-line-height-body);
-  color: var(--sys-color-text);
-  padding-bottom: var(--sys-space-xl);
+.kitchenMenu__recipeIcon {
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
 }
 
-.kitchenMenu__steps li:last-child .kitchenMenu__stepRow {
-  padding-bottom: var(--sys-space-0);
+.kitchenMenu__methodHead, .kitchenMenu__labels, .kitchenMenu__resources, .kitchenMenu__group, .kitchenMenu__resource {
+  display: flex;
+  align-items: center;
+  gap: var(--sys-space-xs);
+}
+
+.kitchenMenu__methodHead {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.kitchenMenu__labels {
+  background: none;
+  border: 0;
+  padding: var(--sys-space-sm) 0;
+  cursor: pointer;
+  color: var(--sys-color-text);
+  font: inherit;
+  font-size: var(--sys-font-size-small);
+}
+.kitchenMenu__labels::after {
+  content: "";
+  width: 1.875rem;
+  height: 1.125rem;
+  border-radius: 1rem;
+  background: radial-gradient(circle at 30%, var(--sys-color-background) 32%, transparent 35%) var(--sys-color-text-muted);
+}
+.kitchenMenu__labels[aria-pressed=true]::after {
+  background: radial-gradient(circle at 70%, var(--sys-color-background) 32%, transparent 35%) var(--accent-ink);
+}
+.kitchenMenu__labels:focus-visible {
+  outline: var(--sys-space-hairline) solid var(--accent-ink);
+}
+
+.kitchenMenu__step {
+  display: grid;
+  grid-template-columns: var(--sys-space-xl) minmax(0, 1fr);
+  column-gap: var(--sys-space-md);
+  align-items: center;
+  color: var(--sys-color-text);
+  font-size: var(--sys-font-size-body);
+  line-height: var(--sys-line-height-body);
+}
+.kitchenMenu__step h4 {
+  font: inherit;
+  font-size: var(--sys-font-size-title-xs);
+  line-height: var(--sys-line-height-heading);
+  font-weight: var(--sys-font-weight-medium);
+}
+.kitchenMenu__step p, .kitchenMenu__step .kitchenMenu__resources {
+  grid-column: 2;
+}
+.kitchenMenu__step p {
+  margin: var(--sys-space-xs) 0 var(--sys-space-sm);
+  max-width: 55ch;
+}
+.kitchenMenu__step + .kitchenMenu__step {
+  margin-top: var(--sys-space-xl);
+  padding-top: var(--sys-space-xl);
+  border-top: var(--sys-rule-width-thin) solid var(--sys-color-border);
 }
 
 .kitchenMenu__node {
   font-family: var(--sys-font-family-mono);
+  font-weight: var(--sys-font-weight-medium);
+}
+
+.kitchenMenu__resources {
+  gap: var(--sys-space-sm);
+  flex-wrap: wrap;
   font-size: var(--sys-font-size-small);
-  line-height: var(--sys-line-height-body);
+}
+
+.kitchenMenu__group {
+  flex-wrap: wrap;
+}
+
+/* Allow individual ingredients to wrap while keeping the utensils together. */
+.kitchenMenu__block--method:has([aria-pressed=false]) .kitchenMenu__resources {
+  gap: var(--sys-space-xs);
+}
+.kitchenMenu__block--method:has([aria-pressed=false]) .kitchenMenu__group:first-child {
+  display: contents;
+}
+
+.kitchenMenu__group + .kitchenMenu__group {
+  border-left: var(--sys-rule-width-thin) solid color-mix(in srgb, currentColor 40%, transparent);
+  padding-left: var(--sys-space-sm);
+}
+
+.kitchenMenu__resource span {
+  display: none;
+}
+
+.kitchenMenu__block--method:has([aria-pressed=true]) .kitchenMenu__resources {
+  flex-direction: column;
+  align-items: stretch;
+}
+.kitchenMenu__block--method:has([aria-pressed=true]) .kitchenMenu__group {
+  border: 0;
+  padding: 0;
+  gap: var(--sys-space-xs) var(--sys-space-md);
+}
+.kitchenMenu__block--method:has([aria-pressed=true]) .kitchenMenu__group::before {
+  content: attr(aria-label);
+  width: 3rem;
+  color: var(--sys-color-text);
+}
+.kitchenMenu__block--method:has([aria-pressed=true]) .kitchenMenu__resource span {
+  display: inline;
+}
+@container (max-width: 32rem) {
+  .kitchenMenu__block--method:has([aria-pressed=true]) .kitchenMenu__group {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: var(--sys-space-xs);
+  }
+  .kitchenMenu__block--method:has([aria-pressed=true]) .kitchenMenu__resource {
+    grid-column: 2;
+  }
 }
 
 /* Dish without a recipe yet: an empty state with a picture instead of a bare line of text. */

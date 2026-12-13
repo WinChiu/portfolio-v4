@@ -52,6 +52,15 @@
 .kitchenMenu__overlay.is-open .kitchenMenu__sheet { transform: none; }
 .kitchenMenu__overlay { overflow: hidden; }
 .kitchenMenu__sheetIn { display: flex; flex-direction: column; gap: var(--sys-space-3xl); min-height: 100%; }
+.kitchenMenu__credit {
+  margin-block-start: auto;
+  color: var(--sys-color-text-muted);
+  font-size: var(--sys-font-size-caption);
+  line-height: var(--sys-line-height-body);
+  text-align: center;
+
+  a { text-decoration: underline; }
+}
 
 /* Top row: the dish's number and course on a solid card, the three buttons at the same height. */
 .kitchenMenu__sheetTop { --bar-height: var(--sys-space-4xl); display: flex; justify-content: space-between; align-items: center; gap: var(--sys-space-md); }
@@ -94,15 +103,61 @@
 .kitchenMenu__block--ings .leader { border-color: color-mix(in srgb, var(--sys-color-background) 40%, var(--sys-color-transparent)); }
 .kitchenMenu__ings, .kitchenMenu__steps { list-style: none; padding: var(--sys-space-0); }
 .kitchenMenu__ings { display: flex; flex-direction: column; gap: var(--sys-space-sm); }
-.kitchenMenu__ings li { display: flex; align-items: center; gap: var(--sys-space-sm); font-size: var(--sys-font-size-small); line-height: var(--sys-line-height-body); }
+.kitchenMenu__ings li { display: flex; align-items: center; gap: var(--sys-space-xs); font-size: var(--sys-font-size-small); line-height: var(--sys-line-height-body); }
 .kitchenMenu__qty { font-family: var(--sys-font-family-mono); white-space: nowrap; }
-.kitchenMenu__stepRow {
-  display: grid; grid-template-columns: var(--sys-space-xl) minmax(0, 1fr); gap: var(--sys-space-md); align-items: start;
-  font-size: var(--sys-font-size-small); line-height: var(--sys-line-height-body); color: var(--sys-color-text);
-  padding-bottom: var(--sys-space-xl);
+.kitchenMenu__recipeIcon { flex: none; width: 1.75rem; height: 1.75rem; }
+.kitchenMenu__methodHead, .kitchenMenu__labels, .kitchenMenu__resources, .kitchenMenu__group, .kitchenMenu__resource {
+  display: flex; align-items: center; gap: var(--sys-space-xs);
 }
-.kitchenMenu__steps li:last-child .kitchenMenu__stepRow { padding-bottom: var(--sys-space-0); }
-.kitchenMenu__node { font-family: var(--sys-font-family-mono); font-size: var(--sys-font-size-small); line-height: var(--sys-line-height-body); }
+.kitchenMenu__methodHead { justify-content: space-between; flex-wrap: wrap; }
+.kitchenMenu__labels {
+  background: none; border: 0; padding: var(--sys-space-sm) 0; cursor: pointer;
+  color: var(--sys-color-text); font: inherit; font-size: var(--sys-font-size-small);
+  &::after {
+    content: ''; width: 1.875rem; height: 1.125rem; border-radius: 1rem;
+    background: radial-gradient(circle at 30%, var(--sys-color-background) 32%, transparent 35%) var(--sys-color-text-muted);
+  }
+  &[aria-pressed=true]::after {
+    background: radial-gradient(circle at 70%, var(--sys-color-background) 32%, transparent 35%) var(--accent-ink);
+  }
+  &:focus-visible { outline: var(--sys-space-hairline) solid var(--accent-ink); }
+}
+.kitchenMenu__step {
+  display: grid; grid-template-columns: var(--sys-space-xl) minmax(0, 1fr); column-gap: var(--sys-space-md); align-items: center;
+  color: var(--sys-color-text); font-size: var(--sys-font-size-body); line-height: var(--sys-line-height-body);
+  h4 { font: inherit; font-size: var(--sys-font-size-title-xs); line-height: var(--sys-line-height-heading); font-weight: var(--sys-font-weight-medium); }
+  p, .kitchenMenu__resources { grid-column: 2; }
+  p { margin: var(--sys-space-xs) 0 var(--sys-space-sm); max-width: 55ch; }
+  & + & {
+    margin-top: var(--sys-space-xl); padding-top: var(--sys-space-xl);
+    border-top: var(--sys-rule-width-thin) solid var(--sys-color-border);
+  }
+}
+.kitchenMenu__node { font-family: var(--sys-font-family-mono); font-weight: var(--sys-font-weight-medium); }
+.kitchenMenu__resources { gap: var(--sys-space-sm); flex-wrap: wrap; font-size: var(--sys-font-size-small); }
+.kitchenMenu__group { flex-wrap: wrap; }
+/* Allow individual ingredients to wrap while keeping the utensils together. */
+.kitchenMenu__block--method:has([aria-pressed=false]) {
+  .kitchenMenu__resources { gap: var(--sys-space-xs); }
+  .kitchenMenu__group:first-child { display: contents; }
+}
+.kitchenMenu__group + .kitchenMenu__group {
+  border-left: var(--sys-rule-width-thin) solid color-mix(in srgb, currentColor 40%, transparent);
+  padding-left: var(--sys-space-sm);
+}
+.kitchenMenu__resource span { display: none; }
+.kitchenMenu__block--method:has([aria-pressed=true]) {
+  .kitchenMenu__resources { flex-direction: column; align-items: stretch; }
+  .kitchenMenu__group {
+    border: 0; padding: 0; gap: var(--sys-space-xs) var(--sys-space-md);
+    &::before { content: attr(aria-label); width: 3rem; color: var(--sys-color-text); }
+  }
+  .kitchenMenu__resource span { display: inline; }
+  @container (max-width: 32rem) {
+    .kitchenMenu__group { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: var(--sys-space-xs); }
+    .kitchenMenu__resource { grid-column: 2; }
+  }
+}
 /* Dish without a recipe yet: an empty state with a picture instead of a bare line of text. */
 /* No recipe: the sheet is exactly one screen (nothing to scroll to) and the picture and two lines sit in the middle of
    the room under the quote. The sheet runs past the screen by --overlay-spare, plus the browser's bars on phones, so

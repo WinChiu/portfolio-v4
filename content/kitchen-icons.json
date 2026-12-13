@@ -1,0 +1,379 @@
+{
+  "foods": {
+    "Batter": "bowl",
+    "Seafood batter": "bowl",
+    "Cooking oil": "vegetable_oil",
+    "Seafood pancake": "crepe_pan",
+    "Dipping sauce": "ramekin",
+    "Water": "water",
+    "Rendered pork fat": "pork",
+    "Steaming water": "water",
+    "Olive oil": "olive_oil",
+    "Starch mixture": "bowl",
+    "Brown sugar syrup": "maple_syrup",
+    "Jelly mixture": "bowl",
+    "Brown sugar jelly": "gelatin",
+    "Ice water": "water",
+    "Boneless chicken thigh": "chicken",
+    "Mushrooms": "mushroom",
+    "Onion": "onion",
+    "Minced garlic": "garlic",
+    "Kimchi": "kimchi",
+    "Heavy cream": "heavy_cream",
+    "Parsley": "parsley",
+    "Water (batter)": "water",
+    "All-purpose flour": "flour",
+    "Cornstarch": "cornstarch",
+    "Eggs": "eggs",
+    "Sliced onion": "onion",
+    "Scallions (batter)": "scallion",
+    "Prawns": "prawns",
+    "Squid": "squid",
+    "Shucked oysters": "oysters",
+    "Large red chili": "chili_pepper",
+    "Shredded cabbage": "cabbage",
+    "Water (sauce)": "water",
+    "Sugar": "sugar",
+    "Soy sauce": "soy_sauce",
+    "White vinegar": "white_wine_vinegar",
+    "Chili powder": "chili_powder",
+    "Dark sesame oil": "sesame_oil",
+    "Scallions (sauce)": "scallion",
+    "Garlic": "garlic",
+    "White sesame seeds": "sesame_seeds",
+    "Pork belly": "pork",
+    "Scallions": "scallion",
+    "Preserved mustard greens": "collard_greens",
+    "Thick soy sauce": "soy_sauce",
+    "Rice wine": "wine_white",
+    "Ground white pepper": "white_pepper",
+    "Ground black pepper": "black_pepper",
+    "Umami seasoning": "dashi_powder",
+    "Rock sugar": "sugar",
+    "Large chilies": "chili_pepper",
+    "Thinly sliced scallions": "scallion",
+    "Tapioca starch": "tapioca",
+    "Potato starch": "cornstarch",
+    "Water (starch mixture)": "water",
+    "Dark brown sugar": "brown_sugar",
+    "Light brown sugar": "brown_sugar",
+    "Water (syrup)": "water",
+    "Pork belly strips": "pork",
+    "Shallots": "red_onion",
+    "Oyster sauce": "oyster_sauce",
+    "Pork loin strips": "pork",
+    "Sweet potato starch": "cornstarch",
+    "Ketchup": "ketchup",
+    "Salt": "salt",
+    "Sesame seeds": "sesame_seeds",
+    "Egg": "eggs",
+    "Sweet and sour glaze": "ramekin",
+    "Sliced pork loin": "pork",
+    "Oil (marinade)": "vegetable_oil",
+    "Rice wine (marinade)": "wine_white",
+    "Water (marinade)": "water",
+    "Oyster sauce (marinade)": "oyster_sauce",
+    "Soy sauce (marinade)": "soy_sauce",
+    "Scallion whites": "scallion",
+    "Scallion greens": "scallion",
+    "Sliced chili": "chili_pepper",
+    "Chicken legs": "chicken",
+    "Sesame oil": "sesame_oil",
+    "Ginger": "ginger",
+    "Thai basil": "basil",
+    "Chilies": "chili_pepper"
+  },
+  "tools": {
+    "chef_knife": "Chef’s knife",
+    "cutting_board": "Cutting board",
+    "frying_pan": "Frying pan",
+    "fish_spatula": "Turner",
+    "wooden_spoon": "Wooden spoon",
+    "bowl": "Bowl",
+    "whisk": "Whisk",
+    "silicone_spatula": "Silicone spatula",
+    "spoon": "Spoon",
+    "colander": "Colander",
+    "wok": "Wok",
+    "rice_cooker": "Rice cooker",
+    "chopsticks": "Chopsticks",
+    "baking_dish": "Baking dish",
+    "pastry_brush": "Pastry brush",
+    "saucepan": "Saucepan",
+    "pot": "Pot",
+    "kitchen_timer": "Kitchen timer",
+    "oven_mitts": "Oven mitts",
+    "stock_pot": "Pressure cooker",
+    "strainer": "Strainer",
+    "casserole_dish": "Clay pot"
+  },
+  "recipes": {
+    "泡菜雞排洋風定食": [
+      {
+        "title": "Score the chicken",
+        "food": ["Boneless chicken thigh"],
+        "tools": ["chef_knife", "cutting_board"]
+      },
+      {
+        "title": "Pan-fry the chicken",
+        "food": ["Boneless chicken thigh"],
+        "tools": ["frying_pan", "fish_spatula"]
+      },
+      {
+        "title": "Sauté the vegetables",
+        "food": ["Onion", "Minced garlic", "Mushrooms", "Olive oil"],
+        "tools": ["frying_pan", "wooden_spoon"]
+      },
+      {
+        "title": "Simmer with kimchi",
+        "food": ["Kimchi", "Water", "Boneless chicken thigh"],
+        "tools": ["frying_pan", "wooden_spoon"]
+      },
+      {
+        "title": "Finish the sauce",
+        "food": ["Heavy cream", "Boneless chicken thigh"],
+        "tools": ["frying_pan", "chef_knife", "cutting_board"]
+      },
+      {
+        "title": "Garnish and serve",
+        "food": ["Parsley", "Boneless chicken thigh"],
+        "tools": ["wooden_spoon"]
+      }
+    ],
+    "海鮮煎餅": [
+      {
+        "title": "Whisk the batter",
+        "food": ["All-purpose flour", "Cornstarch", "Eggs", "Water (batter)"],
+        "tools": ["bowl", "whisk"]
+      },
+      {
+        "title": "Fold in the seafood and vegetables",
+        "food": ["Batter", "Sliced onion", "Scallions (batter)", "Prawns", "Squid", "Shucked oysters", "Large red chili", "Shredded cabbage"],
+        "tools": ["bowl", "silicone_spatula"]
+      },
+      {
+        "title": "Mix the dipping sauce",
+        "food": ["Water (sauce)", "Sugar", "Soy sauce", "White vinegar", "Chili powder", "Dark sesame oil", "Scallions (sauce)", "Garlic", "White sesame seeds"],
+        "tools": ["bowl", "spoon"]
+      },
+      {
+        "title": "Fry the pancake",
+        "food": ["Seafood batter", "Cooking oil"],
+        "tools": ["frying_pan", "fish_spatula"]
+      },
+      {
+        "title": "Serve with the sauce",
+        "food": ["Seafood pancake", "Dipping sauce"],
+        "tools": ["fish_spatula", "bowl"]
+      }
+    ],
+    "梅干扣肉": [
+      {
+        "title": "Soak and rinse the greens",
+        "food": ["Preserved mustard greens", "Water"],
+        "tools": ["bowl", "colander"]
+      },
+      {
+        "title": "Brown the pork belly",
+        "food": ["Pork belly", "Cooking oil"],
+        "tools": ["chef_knife", "cutting_board", "wok"]
+      },
+      {
+        "title": "Stir-fry the greens",
+        "food": ["Rendered pork fat", "Scallions", "Garlic", "Preserved mustard greens"],
+        "tools": ["wok", "wooden_spoon"]
+      },
+      {
+        "title": "Season and simmer",
+        "food": ["Soy sauce", "Thick soy sauce", "Rice wine", "Ground white pepper", "Ground black pepper", "Umami seasoning", "Rock sugar"],
+        "tools": ["wok", "wooden_spoon"]
+      },
+      {
+        "title": "Steam the pork and greens",
+        "food": ["Pork belly", "Preserved mustard greens", "Large chilies", "Steaming water"],
+        "tools": ["bowl", "rice_cooker"]
+      },
+      {
+        "title": "Garnish and serve",
+        "food": ["Thinly sliced scallions", "Pork belly", "Preserved mustard greens"],
+        "tools": ["bowl", "chopsticks"]
+      }
+    ],
+    "黑糖粉粿": [
+      {
+        "title": "Grease the dish",
+        "food": ["Olive oil"],
+        "tools": ["baking_dish", "pastry_brush"]
+      },
+      {
+        "title": "Mix the starches",
+        "food": ["Tapioca starch", "Potato starch", "Water (starch mixture)"],
+        "tools": ["bowl", "whisk"]
+      },
+      {
+        "title": "Make the syrup",
+        "food": ["Dark brown sugar", "Light brown sugar", "Water (syrup)"],
+        "tools": ["saucepan", "wooden_spoon"]
+      },
+      {
+        "title": "Stir in the starch mixture",
+        "food": ["Starch mixture", "Brown sugar syrup"],
+        "tools": ["saucepan", "wooden_spoon"]
+      },
+      {
+        "title": "Thicken over a water bath",
+        "food": ["Jelly mixture", "Water"],
+        "tools": ["pot", "saucepan", "wooden_spoon"]
+      },
+      {
+        "title": "Steam the jelly",
+        "food": ["Jelly mixture", "Steaming water"],
+        "tools": ["baking_dish", "rice_cooker"]
+      },
+      {
+        "title": "Rest with the lid closed",
+        "food": ["Brown sugar jelly"],
+        "tools": ["rice_cooker", "kitchen_timer"]
+      },
+      {
+        "title": "Cool the jelly",
+        "food": ["Brown sugar jelly"],
+        "tools": ["baking_dish", "oven_mitts"]
+      },
+      {
+        "title": "Slice into strips",
+        "food": ["Brown sugar jelly", "Ice water"],
+        "tools": ["chef_knife", "cutting_board", "bowl"]
+      },
+      {
+        "title": "Cut and chill",
+        "food": ["Brown sugar jelly", "Ice water"],
+        "tools": ["chef_knife", "cutting_board", "bowl"]
+      }
+    ],
+    "滷肉飯": [
+      {
+        "title": "Render the pork fat",
+        "food": ["Pork belly strips"],
+        "tools": ["stock_pot", "wooden_spoon"]
+      },
+      {
+        "title": "Fry the aromatics",
+        "food": ["Shallots", "Garlic", "Scallions", "Dark brown sugar"],
+        "tools": ["stock_pot", "wooden_spoon"]
+      },
+      {
+        "title": "Caramelize the sauces",
+        "food": ["Oyster sauce", "Soy sauce"],
+        "tools": ["stock_pot", "wooden_spoon"]
+      },
+      {
+        "title": "Add the braising liquid",
+        "food": ["Rice wine", "Water"],
+        "tools": ["stock_pot"]
+      },
+      {
+        "title": "Braise the pork",
+        "food": ["Ground white pepper", "Pork belly strips"],
+        "tools": ["stock_pot", "kitchen_timer"]
+      }
+    ],
+    "糖醋里肌": [
+      {
+        "title": "Coat the pork",
+        "food": ["Pork loin strips", "Egg", "Salt", "Ground white pepper", "Soy sauce", "Sweet potato starch"],
+        "tools": ["bowl", "chopsticks"],
+        "divided": ["Soy sauce"]
+      },
+      {
+        "title": "Fry in batches",
+        "food": ["Pork loin strips", "Cooking oil"],
+        "tools": ["wok", "chopsticks", "strainer"]
+      },
+      {
+        "title": "Fry again for crunch",
+        "food": ["Pork loin strips", "Cooking oil"],
+        "tools": ["wok", "strainer"]
+      },
+      {
+        "title": "Make the sweet and sour glaze",
+        "food": ["Cooking oil", "Ketchup", "White vinegar", "Soy sauce", "Sugar"],
+        "tools": ["wok", "wooden_spoon"],
+        "divided": ["Soy sauce"]
+      },
+      {
+        "title": "Glaze and serve",
+        "food": ["Pork loin strips", "Sweet and sour glaze", "Sesame seeds"],
+        "tools": ["wok", "wooden_spoon"]
+      }
+    ],
+    "蔥爆豬肉": [
+      {
+        "title": "Marinate the pork",
+        "food": ["Sliced pork loin", "Rice wine (marinade)", "Soy sauce (marinade)", "Oyster sauce (marinade)", "Ground white pepper", "Salt", "Water (marinade)", "Potato starch", "Oil (marinade)"],
+        "tools": ["bowl", "chopsticks"]
+      },
+      {
+        "title": "Sear the pork",
+        "food": ["Sliced pork loin", "Cooking oil"],
+        "tools": ["wok", "strainer"]
+      },
+      {
+        "title": "Fry the aromatics",
+        "food": ["Onion", "Garlic", "Scallion whites"],
+        "tools": ["wok", "wooden_spoon"]
+      },
+      {
+        "title": "Return the pork to the wok",
+        "food": ["Sliced pork loin", "Rice wine", "Soy sauce", "Oyster sauce", "Water"],
+        "tools": ["wok", "wooden_spoon"]
+      },
+      {
+        "title": "Finish with scallion greens",
+        "food": ["Scallion greens", "Sliced chili"],
+        "tools": ["wok", "wooden_spoon"]
+      }
+    ],
+    "三杯雞": [
+      {
+        "title": "Marinate the chicken",
+        "food": ["Chicken legs", "Soy sauce", "Rice wine", "Potato starch"],
+        "tools": ["bowl", "chopsticks"],
+        "divided": ["Soy sauce", "Rice wine"]
+      },
+      {
+        "title": "Brown the chicken",
+        "food": ["Chicken legs", "Cooking oil"],
+        "tools": ["wok", "chopsticks"]
+      },
+      {
+        "title": "Caramelize the sugar",
+        "food": ["Ginger", "Garlic", "Rock sugar"],
+        "tools": ["wok", "wooden_spoon"]
+      },
+      {
+        "title": "Reduce the sauce",
+        "food": ["Chicken legs", "Sesame oil", "Soy sauce", "Rice wine", "Water"],
+        "tools": ["wok", "wooden_spoon"],
+        "divided": ["Soy sauce", "Rice wine"]
+      },
+      {
+        "title": "Transfer to a clay pot",
+        "food": ["Chilies", "Chicken legs"],
+        "tools": ["wok", "casserole_dish", "wooden_spoon"]
+      },
+      {
+        "title": "Finish with basil",
+        "food": ["Thai basil", "Rice wine"],
+        "tools": ["casserole_dish"],
+        "divided": ["Rice wine"]
+      }
+    ]
+  },
+  "sources": {
+    "滷肉飯": "https://youtu.be/h3Ork--nwK4",
+    "糖醋里肌": "https://youtu.be/z6fLumEeMnE",
+    "蔥爆豬肉": "https://youtu.be/dcl4r6Z8erI",
+    "三杯雞": "https://youtu.be/AJhbMXwDZAc"
+  }
+}

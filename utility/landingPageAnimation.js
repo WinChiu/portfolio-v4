@@ -52,6 +52,12 @@
       if (!list || !tabs) return;
       // where the tabs will stick: scrolling back brings a hidden phone bar out again (utility/navHide.js)
       const stuck = document.querySelector('.home-menu')?.offsetHeight || parseFloat(getComputedStyle(tabs).top) || 0;
+      const pane = list.closest('.chapter-viewport.is-turn-page');
+      if (pane) {
+        const top = list.getBoundingClientRect().top + pane.scrollTop - pane.getBoundingClientRect().top - tabs.offsetHeight;
+        if (pane.scrollTop > top) pane.scrollTo({ top, behavior: 'smooth' });
+        return;
+      }
       const first = Math.max(0, list.getBoundingClientRect().top + window.scrollY - stuck - tabs.offsetHeight);
       if (window.scrollY <= first) return;
       glideTo(first);

@@ -242,21 +242,28 @@
     show(event.clientX, event.clientY);
     read(event.target);
   }, { passive: true, capture: true });
+  document.addEventListener('pointerover', (event) => {
+    if (event.pointerType === 'mouse') refreshHover();
+  }, { passive: true, capture: true });
   document.addEventListener('pointerdown', () => { down = true; cursor.classList.add('is-down'); run(); }, true);
   document.addEventListener('pointerup', release, true);
   document.addEventListener('pointercancel', hide, true);
   document.addEventListener('pointerout', (event) => { if (!event.relatedTarget) hide(); });
   window.addEventListener('blur', hide);
-  // a turned home page moves the bars (and their arrows) under a still pointer, once the slide is over
-  document.addEventListener('home:page', () => setTimeout(() => {
-    if (cursor.classList.contains('is-visible')) { read(document.elementFromPoint(pointer.x, pointer.y)); run(); }
-  }, 700));
+  // A page turn moves hover targets under a still pointer.
+  function refreshHover() {
+    if (!cursor.classList.contains('is-visible')) return;
+    read(document.elementFromPoint(pointer.x, pointer.y));
+    run();
+  }
+  document.addEventListener('home:page', refreshHover);
+  document.addEventListener('home:turn-end', refreshHover);
   // scrolling moves the page under a still pointer
   document.addEventListener('scroll', () => {
     if (scrollFrame) return;
     scrollFrame = requestAnimationFrame(() => {
       scrollFrame = 0;
-      if (cursor.classList.contains('is-visible')) { read(document.elementFromPoint(pointer.x, pointer.y)); run(); }
+      refreshHover();
     });
   }, { passive: true, capture: true });
 

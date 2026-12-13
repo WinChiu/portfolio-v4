@@ -158,23 +158,23 @@
         <ol class="home-menu__list" id="home-menu-list"></ol>
       </nav>
       <a class="home-bar" href="#top"><span aria-hidden="true">00</span><span>${lang === 'zh' ? '首頁' : 'Home'}</span></a>
-      <section class="hero section--main">
+      <div class="chapter-viewport"><section class="hero section--main">
         ${UI.PhotoCard({ variant: 'portrait', src: resolveAssetPath(content.hero.imageSrc), alt: content.hero.imageAlt, caption: content.hero.caption })}
         <div class="hero__text">
           <h1 class="hero__big"><span class="line1">Product</span><span class="line2">Designer</span></h1>
           <p class="hero__intro" id="intro">${content.hero.description}</p>
         </div>
-      </section>
+      </section></div>
       ${renderChapterBar(0)}
-      <section class="chapter work c-work section--work" id="work">
+      <div class="chapter-viewport"><section class="chapter work c-work section--work" id="work">
         <div class="tabs block--switcher" role="group" aria-label="Project category">
           <button type="button" class="block__design selected is-selected is-on" aria-pressed="true"><h4>${content.workTabs.design}</h4></button>
           <button type="button" class="block__coding" aria-pressed="false"><h4>${content.workTabs.code}</h4></button>
         </div>
         <div id="project-list">${renderProjects(content.projects)}</div>
-      </section>
+      </section></div>
       ${renderChapterBar(1)}
-      <section class="chapter about c-about section--about" id="about">
+      <div class="chapter-viewport"><section class="chapter about c-about section--about" id="about">
         <div class="about__body">
           <figure class="about__photo media--avatar"><img loading="${later}" src="${resolveAssetPath(content.about.imageSrc)}" alt="${content.about.imageAlt}" /></figure>
           <div class="about__text"><div class="about__intro"><h2 class="chapter__title block__title">${content.about.title}</h2>
@@ -182,11 +182,11 @@
           </div>
           <div class="jobs block__jobs">${renderJobs(content.about.jobs)}</div>
         </div>
-      </section>
+      </section></div>
       ${renderChapterBar(2)}
-      ${renderKitchenMenuSection(content.kitchen)}
+      <div class="chapter-viewport">${renderKitchenMenuSection(content.kitchen)}</div>
       ${renderChapterBar(3)}
-      ${renderLifeSection(content.life)}
+      <div class="chapter-viewport">${renderLifeSection(content.life)}</div>
     </main>
   `;
 

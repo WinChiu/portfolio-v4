@@ -23,14 +23,47 @@
   let trigger = null;
   let savedScroll;
   let background = [];
+  let showLabels = false;
+
+  function recipeIcon(entry) {
+    return `<svg class="kitchenMenu__recipeIcon" aria-hidden="true"><use href="./img/kitchen-icons.svg#${escape(entry.icon)}"/></svg>`;
+  }
+
+  function resourceGroup(label, entries) {
+    const icons = entries.map((entry) => {
+      const description = escape(entry.qty && entry.qty !== 'As needed' ? `${entry.name} · ${entry.qty}` : entry.name);
+      return `<span class="kitchenMenu__resource" role="img" aria-label="${description}" title="${description}">${recipeIcon(entry)}<span>${description}</span></span>`;
+    });
+    return `<div class="kitchenMenu__group" role="group" aria-label="${label}">${icons.join('')}</div>`;
+  }
+
+  function renderStep(step, index) {
+    return `<li class="kitchenMenu__step">
+      <span class="kitchenMenu__node">${pad(index + 1)}</span>
+      <h4>${escape(step.title)}</h4>
+      <p>${escape(step.text)}</p>
+      <div class="kitchenMenu__resources">
+        ${resourceGroup('Food', step.food)}
+        ${resourceGroup('Tools', step.tools)}
+      </div>
+    </li>`;
+  }
 
   function render(index, focusAction) {
     current = (index + items.length) % items.length;
     const item = items[current];
     const course = courses.find((entry) => entry.key === item.course);
-    const block = (modifier, title, list) => `<div class="kitchenMenu__block kitchenMenu__block--${modifier}"><h3 class="kitchenMenu__h">${escape(title)}</h3>${list}</div>`;
-    const ingredients = item.ingredients?.length ? block('ings', labels.ingredients, `<ul class="kitchenMenu__ings">${item.ingredients.map((entry) => `<li class="kitchenMenu__ingRow"><span>${escape(entry.name)}</span>${leader}<span class="kitchenMenu__qty">${escape(entry.qty)}</span></li>`).join('')}</ul>`) : '';
-    const method = item.steps?.length ? block('method', labels.method, `<ol class="kitchenMenu__steps">${item.steps.map((step, i) => `<li class="kitchenMenu__step"><div class="kitchenMenu__stepRow"><span class="kitchenMenu__node">${pad(i + 1)}</span><span>${escape(step)}</span></div></li>`).join('')}</ol>`) : '';
+    const ingredients = item.ingredients?.length ? `<div class="kitchenMenu__block kitchenMenu__block--ings">
+      <h3 class="kitchenMenu__h">${escape(labels.ingredients)}</h3>
+      <ul class="kitchenMenu__ings">${item.ingredients.map((entry) => `<li class="kitchenMenu__ingRow">${recipeIcon(entry)}<span>${escape(entry.name)}</span>${leader}<span class="kitchenMenu__qty">${escape(entry.qty)}</span></li>`).join('')}</ul>
+    </div>` : '';
+    const method = item.steps?.length ? `<div class="kitchenMenu__block kitchenMenu__block--method">
+      <div class="kitchenMenu__methodHead">
+        <h3 class="kitchenMenu__h">${escape(labels.method)}</h3>
+        <button type="button" class="kitchenMenu__labels" aria-pressed="${showLabels}" aria-controls="recipe-steps">Show labels</button>
+      </div>
+      <ol class="kitchenMenu__steps" id="recipe-steps">${item.steps.map(renderStep).join('')}</ol>
+    </div>` : '';
     const empty = `<div class="kitchenMenu__block kitchenMenu__empty"><img class="kitchenMenu__emptyArt" src="./img/sketch-chef-slicing.svg" width="160" height="160" alt=""><p class="kitchenMenu__comingSoon">${escape(labels.comingSoon)}</p><p class="kitchenMenu__emptyHint">Cleaning up the kitchen</p></div>`;
     sheet.innerHTML = `<div class="kitchenMenu__sheetIn">
       <div class="kitchenMenu__sheetTop"><p class="kitchenMenu__label mono"><span>${pad(current + 1)}</span><span>${escape(course.en)}</span></p><div class="kitchenMenu__nav"><button type="button" class="kitchenMenu__iconBtn" data-go="-1" aria-label="${escape(labels.prev)}">${icon('chevronLeft')}</button><button type="button" class="kitchenMenu__iconBtn" data-go="1" aria-label="${escape(labels.next)}">${icon('chevronRight')}</button><button type="button" class="kitchenMenu__iconBtn kitchenMenu__close" aria-label="${escape(labels.close)}">${icon('x')}</button></div></div>
@@ -40,6 +73,7 @@
         <figure class="kitchenMenu__quote">${flames(item.effort)}<p class="kitchenMenu__sNote">${escape(item.note)}</p>${item.time ? `<figcaption class="kitchenMenu__time">${escape(labels.time)} ${escape(item.time)}</figcaption>` : ''}</figure>
       </div>
       <div class="kitchenMenu__blocks">${ingredients || method ? ingredients + method : empty}</div>
+      ${ingredients || method ? '<p class="kitchenMenu__credit">Icons by <a href="https://foodiconpack.com" target="_blank" rel="noopener noreferrer">Food Icon Pack</a>, CC BY 4.0</p>' : ''}
     </div>`;
     sheet.scrollTop = 0;
     (focusAction ? sheet.querySelector(focusAction) : sheet).focus({ preventScroll: true });
@@ -206,7 +240,8 @@
   const update = () => {
     let row = null;
     // the preview and the dock live in <body>: they must go when another page is shown (utility/homeNavigation.js)
-    const offPage = document.body.classList.contains('is-paged') && !section.classList.contains('is-current');
+    const offPage = document.body.classList.contains('is-paged') && !section.classList.contains('is-current')
+      && !section.closest('.is-turn-page');
     if (current === null && !offPage) {
       if (useDock()) {
         // Row positions are measured once (see measureRows) and compared with the scroll position, so scrolling
@@ -257,7 +292,7 @@
     });
     menuEl.addEventListener('mouseleave', () => { pointer = null; schedule(); });
   }
-  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('scroll', schedule, { passive: true, capture: true });
   if (window.lenis && window.lenis.on) window.lenis.on('scroll', schedule);
   window.addEventListener('resize', schedule);
   // turning a page moves nothing by scrolling, so look again here
@@ -275,6 +310,10 @@
     const button = event.target.closest('button');
     if (!button) return;
     if (button.matches('.kitchenMenu__close')) close();
+    else if (button.matches('.kitchenMenu__labels')) {
+      showLabels = !showLabels;
+      button.setAttribute('aria-pressed', String(showLabels));
+    }
     else if (button.hasAttribute('data-go')) render(current + Number(button.dataset.go), `[data-go="${button.dataset.go}"]`);
   });
   // Horizontal swipe on the sheet moves to the previous/next dish. Only a
@@ -301,8 +340,8 @@
       event.preventDefault();
       render(current + (event.key === 'ArrowLeft' ? -1 : 1));
     } else if (event.key === 'Tab') {
-      const buttons = [...sheet.querySelectorAll('button')];
-      const first = buttons[0], last = buttons[buttons.length - 1];
+      const controls = sheet.querySelectorAll('button, a[href]');
+      const first = controls[0], last = controls[controls.length - 1];
       if (event.shiftKey && (document.activeElement === first || document.activeElement === sheet)) { event.preventDefault(); last.focus(); }
       else if (!event.shiftKey && (document.activeElement === last || document.activeElement === sheet)) { event.preventDefault(); first.focus(); }
     }
